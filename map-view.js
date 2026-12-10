@@ -10,44 +10,48 @@ function layerBounds(metadata) {
   return [[west, south], [east, north]];
 }
 
-function createOverlayLayers(vectorLayers) {
+function createOverlayLayers(vectorLayers, {
+  sourceId = "atlas-layer",
+  prefix = "atlas-feature",
+  color = "#645de2",
+} = {}) {
   const layers = [];
   for (const [index, vectorLayer] of vectorLayers.entries()) {
     const shared = {
-      source: "atlas-layer",
+      source: sourceId,
       "source-layer": vectorLayer.id,
     };
-    const prefix = `atlas-feature-${index}`;
+    const layerPrefix = `${prefix}-${index}`;
     layers.push(
       {
         ...shared,
-        id: `${prefix}-fill`,
+        id: `${layerPrefix}-fill`,
         type: "fill",
         filter: ["==", ["geometry-type"], "Polygon"],
         paint: {
-          "fill-color": "#645de2",
+          "fill-color": color,
           "fill-opacity": 0.3,
-          "fill-outline-color": "#4640be",
+          "fill-outline-color": color,
         },
       },
       {
         ...shared,
-        id: `${prefix}-line`,
+        id: `${layerPrefix}-line`,
         type: "line",
         filter: ["==", ["geometry-type"], "LineString"],
         paint: {
-          "line-color": "#e05a47",
+          "line-color": color,
           "line-width": 2,
         },
       },
       {
         ...shared,
-        id: `${prefix}-point`,
+        id: `${layerPrefix}-point`,
         type: "circle",
         filter: ["==", ["geometry-type"], "Point"],
         paint: {
           "circle-radius": 5,
-          "circle-color": "#e05a47",
+          "circle-color": color,
           "circle-stroke-color": "#fff",
           "circle-stroke-width": 1.5,
         },
@@ -55,6 +59,51 @@ function createOverlayLayers(vectorLayers) {
     );
   }
   return layers;
+}
+
+function installVectorOverlay(map, protocol, {
+  archive,
+  tileUrl,
+  metadata,
+  sourceId,
+  color,
+}) {
+  const styles = createOverlayLayers(metadata.vector_layers, {
+    sourceId,
+    prefix: sourceId,
+    color,
+  });
+  protocol.add(archive);
+  try {
+    map.addSource(sourceId, {
+      type: "vector",
+      url: `pmtiles://${tileUrl}`,
+      attribution: "© BharatAtlas layer data",
+    });
+    for (const style of styles) map.addLayer(style);
+  } catch (error) {
+    for (const style of [...styles].reverse()) {
+      if (map.getLayer(style.id)) map.removeLayer(style.id);
+    }
+    if (map.getSource(sourceId)) map.removeSource(sourceId);
+    protocol.remove?.(archive);
+    throw error;
+  }
+  return styles;
+}
+
+function uninstallVectorOverlay(map, protocol, { archive, sourceId, styles }) {
+  for (const style of [...styles].reverse()) {
+    if (map.getLayer(style.id)) map.removeLayer(style.id);
+  }
+  if (map.getSource(sourceId)) map.removeSource(sourceId);
+  protocol.remove?.(archive);
+}
+
+function setVectorOverlayVisible(map, styles, visible) {
+  for (const style of styles) {
+    map.setLayoutProperty(style.id, "visibility", visible ? "visible" : "none");
+  }
 }
 
 function showMapMessage(message, isError = false) {
@@ -110,12 +159,8 @@ async function initializeAtlasMap(layer) {
     if (!Array.isArray(vectorLayers) || vectorLayers.length === 0) {
       throw new Error("This PMTiles file does not contain vector layers supported by the map viewer.");
     }
-    const overlayLayers = createOverlayLayers(vectorLayers);
-    const interactiveLayers = overlayLayers.map((item) => item.id);
-
     const protocol = new window.pmtiles.Protocol();
     window.maplibregl.addProtocol("pmtiles", protocol.tile);
-    protocol.add(archive);
     const map = new window.maplibregl.Map({
       container: mapElement,
       style: MAP_STYLE,
@@ -136,14 +181,15 @@ async function initializeAtlasMap(layer) {
 
     map.once("load", () => {
       try {
-        map.addSource("atlas-layer", {
-          type: "vector",
-          url: `pmtiles://${tileUrl}`,
-          attribution: "© BharatAtlas layer data",
+        const styles = installVectorOverlay(map, protocol, {
+          archive,
+          tileUrl,
+          metadata,
+          sourceId: "atlas-layer",
+          color: "#645de2",
         });
-        for (const overlayLayer of overlayLayers) map.addLayer(overlayLayer);
 
-        map.on("click", interactiveLayers, (event) => {
+        map.on("click", styles.map((style) => style.id), (event) => {
           const feature = event.features?.[0];
           if (!feature) return;
           new window.maplibregl.Popup({ maxWidth: "320px" })
@@ -151,10 +197,10 @@ async function initializeAtlasMap(layer) {
             .setDOMContent(featurePopup(feature, layer))
             .addTo(map);
         });
-        map.on("mouseenter", interactiveLayers, () => {
+        map.on("mouseenter", styles.map((style) => style.id), () => {
           map.getCanvas().style.cursor = "pointer";
         });
-        map.on("mouseleave", interactiveLayers, () => {
+        map.on("mouseleave", styles.map((style) => style.id), () => {
           map.getCanvas().style.cursor = "";
         });
 
@@ -175,3 +221,13 @@ async function initializeAtlasMap(layer) {
 }
 
 window.initializeAtlasMap = initializeAtlasMap;
+window.atlasMapUtils = {
+  layerBounds,
+  createOverlayLayers,
+  installVectorOverlay,
+  uninstallVectorOverlay,
+  setVectorOverlayVisible,
+  featurePopup,
+  mapStyle: MAP_STYLE,
+  indiaView: INDIA_VIEW,
+};

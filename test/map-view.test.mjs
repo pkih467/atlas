@@ -30,3 +30,57 @@ test("map overlay styles cover polygon, line and point vector layers", () => {
     ["districts", "districts", "districts", "facilities", "facilities", "facilities"],
   );
 });
+
+test("multiple vector overlays can be independently toggled and removed", () => {
+  const sources = new Map();
+  const layers = new Map();
+  const visibility = new Map();
+  const map = {
+    addSource: (id, source) => sources.set(id, source),
+    getSource: (id) => sources.get(id),
+    removeSource: (id) => sources.delete(id),
+    addLayer: (layer) => layers.set(layer.id, layer),
+    getLayer: (id) => layers.get(id),
+    removeLayer: (id) => layers.delete(id),
+    setLayoutProperty: (id, property, value) => visibility.set(id, [property, value]),
+  };
+  const registered = new Set();
+  const protocol = {
+    add: (archive) => registered.add(archive),
+    remove: (archive) => registered.delete(archive),
+  };
+  const metadata = { vector_layers: [{ id: "areas" }] };
+  const archiveA = {};
+  const archiveB = {};
+  const stylesA = context.installVectorOverlay(map, protocol, {
+    archive: archiveA,
+    tileUrl: "https://data.example/a.pmtiles",
+    metadata,
+    sourceId: "source-a",
+    color: "#645de2",
+  });
+  const stylesB = context.installVectorOverlay(map, protocol, {
+    archive: archiveB,
+    tileUrl: "https://data.example/b.pmtiles",
+    metadata,
+    sourceId: "source-b",
+    color: "#db644f",
+  });
+
+  assert.equal(sources.size, 2);
+  assert.equal(layers.size, 6);
+  assert.notEqual(stylesA[0].id, stylesB[0].id);
+  context.setVectorOverlayVisible(map, stylesA, false);
+  assert.deepEqual(JSON.parse(JSON.stringify(visibility.get(stylesA[0].id))), ["visibility", "none"]);
+  context.uninstallVectorOverlay(map, protocol, {
+    archive: archiveA,
+    sourceId: "source-a",
+    styles: stylesA,
+  });
+  assert.equal(sources.has("source-a"), false);
+  assert.equal(sources.has("source-b"), true);
+  assert.equal(layers.size, 3);
+  assert.equal(registered.has(archiveA), false);
+  assert.equal(registered.has(archiveB), true);
+  assert.equal(stylesB.length, 3);
+});

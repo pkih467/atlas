@@ -1,0 +1,361 @@
+const INDIA_BOUNDS = [[68, 6], [97, 37]];
+const LAYER_COLORS = ["#645de2", "#db644f", "#198f87", "#bf7c20", "#aa4c88", "#3b7aa1"];
+
+const availableElement = document.querySelector("#available-layers");
+const searchElement = document.querySelector("#map-layer-search");
+const selectedElement = document.querySelector("#selected-layers");
+const availableCount = document.querySelector("#available-count");
+const selectedCount = document.querySelector("#selected-count");
+const mapStatus = document.querySelector("#explorer-status");
+const mapElement = document.querySelector("#explorer-map");
+const zoomInput = document.querySelector("#map-zoom");
+const zoomOutput = document.querySelector("#map-zoom-value");
+
+let catalogLayers = [];
+let map;
+let protocol;
+let mapReady = false;
+let generation = 0;
+let colorIndex = 0;
+const selected = new Map();
+const pending = new Set();
+const mapUtils = () => window.atlasMapUtils;
+
+const pretty = (value) => String(value ?? "")
+  .replaceAll("_", " ")
+  .replaceAll("-", " ")
+  .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+const layerName = (layer) => layer.name || layer.level_meta?.label || pretty(layer.id);
+
+function setStatus(message, isError = false) {
+  mapStatus.textContent = message;
+  mapStatus.classList.toggle("error", isError);
+}
+
+function renderAvailable() {
+  const query = searchElement.value.trim().toLocaleLowerCase();
+  const layers = catalogLayers.filter((layer) => [
+    layer.id,
+    layerName(layer),
+    layer.category,
+    layer.source,
+    layer.level,
+    layer.notes,
+  ].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
+
+  availableCount.textContent = `${layers.length.toLocaleString()} of ${catalogLayers.length.toLocaleString()} layers`;
+  availableElement.replaceChildren();
+
+  for (const layer of layers) {
+    const item = document.createElement("article");
+    item.className = "available-layer";
+
+    const title = document.createElement("strong");
+    title.textContent = layerName(layer);
+    const detail = document.createElement("span");
+    detail.textContent = `${pretty(layer.category)} · ${layer.source || "Source unknown"}`;
+    const count = document.createElement("span");
+    count.textContent = Number.isFinite(layer.rows) ? `${layer.rows.toLocaleString()} features` : "Feature count unknown";
+
+    const button = document.createElement("button");
+    button.className = "add-layer-button";
+    button.type = "button";
+    button.dataset.layerId = layer.id;
+    const hasMap = Boolean(layer.downloads?.pmtiles?.url);
+    const isSelected = selected.has(layer.id);
+    const isPending = pending.has(layer.id);
+    button.disabled = !hasMap || !mapReady || isSelected || isPending;
+    button.textContent = !hasMap ? "No map" : isSelected ? "Added" : isPending ? "Loading…" : mapReady ? "Add to map" : "Map loading";
+    button.setAttribute("aria-label", `${button.textContent}: ${layerName(layer)}`);
+    button.addEventListener("click", () => addLayer(layer));
+
+    item.append(title, detail, count, button);
+    availableElement.append(item);
+  }
+}
+
+function makeLayerCheckbox(labelText, checked, onChange, className = "") {
+  const label = document.createElement("label");
+  label.className = `layer-toggle ${className}`.trim();
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.checked = checked;
+  input.addEventListener("change", () => onChange(input.checked));
+  const text = document.createElement("span");
+  text.textContent = labelText;
+  label.append(input, text);
+  return label;
+}
+
+function applyVisibility(entry) {
+  const utils = mapUtils();
+  for (const sublayer of entry.metadata.vector_layers) {
+    const enabled = entry.visible && entry.enabledSublayers.has(sublayer.id);
+    const styles = entry.styles.filter((style) => style["source-layer"] === sublayer.id);
+    utils.setVectorOverlayVisible(map, styles, enabled);
+  }
+}
+
+function renderSelected() {
+  selectedElement.replaceChildren();
+  selectedCount.textContent = String(selected.size);
+
+  if (selected.size === 0) {
+    const empty = document.createElement("p");
+    empty.className = "inline-status";
+    empty.textContent = "Choose a layer above to add it to the map.";
+    selectedElement.append(empty);
+    return;
+  }
+
+  for (const [layerId, entry] of selected) {
+    const section = document.createElement("section");
+    section.className = "selected-layer";
+
+    const heading = document.createElement("div");
+    heading.className = "selected-layer-heading";
+    const colorMark = document.createElement("span");
+    colorMark.className = "layer-color-mark";
+    colorMark.style.backgroundColor = entry.color;
+    const title = document.createElement("strong");
+    title.textContent = layerName(entry.layer);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-layer-button";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${layerName(entry.layer)} from map`);
+    remove.addEventListener("click", () => removeLayer(layerId));
+    heading.append(colorMark, title, remove);
+    section.append(heading);
+
+    section.append(makeLayerCheckbox("Show layer", entry.visible, (visible) => {
+      entry.visible = visible;
+      applyVisibility(entry);
+    }, "parent-toggle"));
+
+    const sublayers = document.createElement("div");
+    sublayers.className = "sublayer-list";
+    for (const sublayer of entry.metadata.vector_layers) {
+      const zoom = Number.isFinite(sublayer.maxzoom)
+        ? ` · zoom ${sublayer.minzoom ?? 0}–${sublayer.maxzoom}`
+        : "";
+      sublayers.append(makeLayerCheckbox(`${sublayer.id}${zoom}`, entry.enabledSublayers.has(sublayer.id), (enabled) => {
+        if (enabled) entry.enabledSublayers.add(sublayer.id);
+        else entry.enabledSublayers.delete(sublayer.id);
+        applyVisibility(entry);
+      }));
+    }
+
+    section.append(sublayers);
+    selectedElement.append(section);
+  }
+}
+
+function fitToIndia() {
+  if (!mapReady) return;
+  map.fitBounds(INDIA_BOUNDS, { padding: 48, maxZoom: 4.5 });
+}
+
+function fitToSelected() {
+  if (!mapReady) return;
+  const bounds = [...selected.values()]
+    .map((entry) => entry.bounds)
+    .filter(Boolean);
+  if (bounds.length === 0) {
+    fitToIndia();
+    setStatus(selected.size ? "Bounds are unavailable for the selected layers; showing India." : "Showing India.");
+    return;
+  }
+
+  const west = Math.min(...bounds.map((bound) => bound[0][0]));
+  const south = Math.min(...bounds.map((bound) => bound[0][1]));
+  const east = Math.max(...bounds.map((bound) => bound[1][0]));
+  const north = Math.max(...bounds.map((bound) => bound[1][1]));
+  map.fitBounds([[west, south], [east, north]], { padding: 48, maxZoom: 12 });
+}
+
+function attachFeatureInteractions(entry) {
+  const styleIds = entry.styles.map((style) => style.id);
+  const click = (event) => {
+    const feature = event.features?.[0];
+    if (!feature) return;
+    const sublayer = feature.layer?.["source-layer"] || entry.layer.id;
+    const popupLayer = { ...entry.layer, name: `${layerName(entry.layer)} · ${sublayer}` };
+    new window.maplibregl.Popup({ maxWidth: "320px" })
+      .setLngLat(event.lngLat)
+      .setDOMContent(mapUtils().featurePopup(feature, popupLayer))
+      .addTo(map);
+  };
+  const enter = () => { map.getCanvas().style.cursor = "pointer"; };
+  const leave = () => { map.getCanvas().style.cursor = ""; };
+  map.on("click", styleIds, click);
+  map.on("mouseenter", styleIds, enter);
+  map.on("mouseleave", styleIds, leave);
+  entry.handlers = { styleIds, click, enter, leave };
+}
+
+function removeLayer(layerId) {
+  const entry = selected.get(layerId);
+  if (!entry) return;
+  if (entry.handlers) {
+    map.off("click", entry.handlers.styleIds, entry.handlers.click);
+    map.off("mouseenter", entry.handlers.styleIds, entry.handlers.enter);
+    map.off("mouseleave", entry.handlers.styleIds, entry.handlers.leave);
+  }
+  mapUtils().uninstallVectorOverlay(map, protocol, entry);
+  selected.delete(layerId);
+  renderSelected();
+  renderAvailable();
+  setStatus(`${layerName(entry.layer)} removed from the map.`);
+}
+
+async function addLayer(layer) {
+  if (!mapReady || selected.has(layer.id) || pending.has(layer.id)) return;
+  const tileUrl = layer.downloads?.pmtiles?.url;
+  if (!tileUrl) return;
+
+  const currentGeneration = generation;
+  pending.add(layer.id);
+  renderAvailable();
+  setStatus(`Loading ${layerName(layer)} vector map…`);
+  let archive;
+  let sourceId;
+  let styles;
+  try {
+    archive = new window.pmtiles.PMTiles(tileUrl);
+    const metadata = await archive.getMetadata();
+    if (currentGeneration !== generation) return;
+    if (!Array.isArray(metadata.vector_layers) || metadata.vector_layers.length === 0) {
+      throw new Error("This PMTiles archive has no vector sublayers.");
+    }
+
+    const slug = layer.id.replace(/[^a-zA-Z0-9_-]/g, "-");
+    sourceId = `atlas-${slug}-${currentGeneration}-${colorIndex}`;
+    const color = LAYER_COLORS[colorIndex % LAYER_COLORS.length];
+    styles = mapUtils().installVectorOverlay(map, protocol, {
+      archive,
+      tileUrl,
+      metadata,
+      sourceId,
+      color,
+    });
+    const entry = {
+      layer,
+      archive,
+      metadata,
+      sourceId,
+      styles,
+      color,
+      bounds: mapUtils().layerBounds(metadata),
+      visible: true,
+      enabledSublayers: new Set(metadata.vector_layers.map((sublayer) => sublayer.id)),
+    };
+    selected.set(layer.id, entry);
+    colorIndex += 1;
+    attachFeatureInteractions(entry);
+    renderSelected();
+    fitToSelected();
+    setStatus(`${layerName(layer)} added. ${metadata.vector_layers.length} sublayer${metadata.vector_layers.length === 1 ? "" : "s"} enabled.`);
+  } catch (error) {
+    if (sourceId && styles) {
+      mapUtils().uninstallVectorOverlay(map, protocol, { archive, sourceId, styles });
+    }
+    if (currentGeneration === generation) setStatus(`Could not add ${layerName(layer)}: ${error.message}`, true);
+  } finally {
+    if (currentGeneration === generation) {
+      pending.delete(layer.id);
+      renderAvailable();
+    }
+  }
+}
+
+function resetMap() {
+  generation += 1;
+  pending.clear();
+  for (const layerId of [...selected.keys()]) removeLayer(layerId);
+  if (mapReady && protocol && window.maplibregl.removeProtocol) {
+    window.maplibregl.removeProtocol("pmtiles");
+    protocol = new window.pmtiles.Protocol();
+    window.maplibregl.addProtocol("pmtiles", protocol.tile);
+  }
+  searchElement.value = "";
+  colorIndex = 0;
+  renderAvailable();
+  renderSelected();
+  fitToIndia();
+  setStatus("Map reset. Choose layers to start a new view.");
+}
+
+function initializeMap() {
+  if (!window.maplibregl || !window.pmtiles || !mapUtils()) {
+    mapElement.hidden = true;
+    setStatus("Map libraries failed to load. Check your connection and reload.", true);
+    return;
+  }
+
+  try {
+    protocol = new window.pmtiles.Protocol();
+    window.maplibregl.addProtocol("pmtiles", protocol.tile);
+    map = new window.maplibregl.Map({
+      container: mapElement,
+      style: mapUtils().mapStyle,
+      center: mapUtils().indiaView.center,
+      zoom: mapUtils().indiaView.zoom,
+      minZoom: 2,
+      maxZoom: 18,
+      attributionControl: true,
+    });
+    map.addControl(new window.maplibregl.NavigationControl(), "top-right");
+    map.addControl(new window.maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+
+    map.on("load", () => {
+      mapReady = true;
+      setStatus("Map ready. Add one or more layers, then zoom or click features for details.");
+      renderAvailable();
+      const layerId = new URLSearchParams(location.search).get("layer");
+      const initialLayer = catalogLayers.find((layer) => layer.id === layerId);
+      if (initialLayer) addLayer(initialLayer);
+    });
+    map.on("error", (event) => {
+      if (event.sourceId && [...selected.values()].some((entry) => entry.sourceId === event.sourceId)) {
+        setStatus(`A vector tile could not be loaded: ${event.error?.message || "request failed"}`, true);
+      } else if (!map.isStyleLoaded()) {
+        setStatus(`The basemap could not be loaded: ${event.error?.message || "request failed"}`, true);
+      }
+    });
+    map.on("zoom", () => {
+      zoomInput.value = String(map.getZoom());
+      zoomOutput.value = map.getZoom().toFixed(1);
+      zoomOutput.textContent = map.getZoom().toFixed(1);
+    });
+  } catch (error) {
+    mapElement.hidden = true;
+    setStatus(`Could not initialize the map: ${error.message}`, true);
+  }
+}
+
+searchElement.addEventListener("input", renderAvailable);
+document.querySelector("#reset-map").addEventListener("click", resetMap);
+document.querySelector("#fit-india").addEventListener("click", fitToIndia);
+document.querySelector("#fit-selected").addEventListener("click", fitToSelected);
+zoomInput.addEventListener("input", () => {
+  if (mapReady) map.setZoom(Number(zoomInput.value));
+});
+
+fetch("data/catalog.json")
+  .then((response) => {
+    if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
+    return response.json();
+  })
+  .then((catalog) => {
+    if (!Array.isArray(catalog.layers)) throw new Error("Catalog file has no layers list.");
+    catalogLayers = catalog.layers;
+    renderAvailable();
+    initializeMap();
+  })
+  .catch((error) => {
+    availableCount.textContent = error.message;
+    availableCount.classList.add("error");
+    initializeMap();
+  });

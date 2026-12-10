@@ -18,7 +18,7 @@ Open `http://localhost:4173`. To run the tests:
 npm test
 ```
 
-The site includes a searchable catalog with facets for metadata published by the upstream catalog, layer detail and schema pages, and API query examples. Layer detail pages render available PMTiles vector archives on an interactive map; the viewer uses MapLibre GL and an OpenFreeMap basemap, so an internet connection is required. Layers without vector archives show an explicit fallback. If the upstream catalog does not provide a field such as geometry type or geographic coverage, Atlas leaves it unknown and does not offer a filter for it.
+The site includes a searchable catalog with facets for metadata published by the upstream catalog, layer detail and schema pages, and API query examples. Layer detail pages render available PMTiles vector archives on an interactive map. The Map Explorer lets you add any number of layers, toggle each layer and vector sublayer, inspect feature attributes, zoom from macro to local detail, and reset the map. It uses MapLibre GL and an OpenFreeMap basemap, so an internet connection is required. Layers without vector archives cannot be added to the map. If the upstream catalog does not provide a field such as geometry type or geographic coverage, Atlas leaves it unknown and does not offer a filter for it.
 
 ## Catalog sync
 
