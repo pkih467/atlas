@@ -1,5 +1,7 @@
 const INDIA_BOUNDS = [[68, 6], [97, 37]];
 const LAYER_COLORS = ["#645de2", "#db644f", "#198f87", "#bf7c20", "#aa4c88", "#3b7aa1"];
+const LIVE_CATALOG_URL = "https://bharatlas.com/api/v1/layers";
+const CATALOG_PAGE_SIZE = 500;
 
 const availableElement = document.querySelector("#available-layers");
 const searchElement = document.querySelector("#map-layer-search");
@@ -10,6 +12,7 @@ const mapStatus = document.querySelector("#explorer-status");
 const mapElement = document.querySelector("#explorer-map");
 const zoomInput = document.querySelector("#map-zoom");
 const zoomOutput = document.querySelector("#map-zoom-value");
+const refreshButton = document.querySelector("#refresh-catalog");
 
 let catalogLayers = [];
 let map;
@@ -18,6 +21,9 @@ let mapReady = false;
 let usingNeutralStyle = false;
 let generation = 0;
 let colorIndex = 0;
+let catalogRefreshing = false;
+let catalogIsLive = false;
+let catalogRefreshError = "";
 const selected = new Map();
 const pending = new Set();
 const mapUtils = () => window.atlasMapUtils;
@@ -45,7 +51,11 @@ function renderAvailable() {
     layer.notes,
   ].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
 
-  availableCount.textContent = `${layers.length.toLocaleString()} of ${catalogLayers.length.toLocaleString()} layers`;
+  const catalogSource = catalogIsLive
+    ? "live BharatAtlas data"
+    : catalogRefreshError ? "saved catalog · refresh failed" : "saved catalog";
+  availableCount.textContent = `${layers.length.toLocaleString()} of ${catalogLayers.length.toLocaleString()} layers · ${catalogSource}`;
+  availableCount.title = catalogRefreshError;
   availableElement.replaceChildren();
 
   for (const layer of layers) {
@@ -66,7 +76,7 @@ function renderAvailable() {
     const hasMap = Boolean(layer.downloads?.pmtiles?.url);
     const isSelected = selected.has(layer.id);
     const isPending = pending.has(layer.id);
-    button.disabled = !hasMap || !mapReady || isSelected || isPending;
+    button.disabled = !hasMap || !mapReady || catalogRefreshing || isSelected || isPending;
     button.textContent = !hasMap ? "No map" : isSelected ? "Added" : isPending ? "Loading…" : mapReady ? "Add to map" : "Map loading";
     button.setAttribute("aria-label", `${button.textContent}: ${layerName(layer)}`);
     button.addEventListener("click", () => addLayer(layer));
@@ -211,6 +221,21 @@ function removeLayer(layerId) {
   setStatus(`${layerName(entry.layer)} removed from the map.`);
 }
 
+function resetProtocol() {
+  if (!mapReady || !protocol || !window.maplibregl.removeProtocol) return;
+  window.maplibregl.removeProtocol("pmtiles");
+  protocol = new window.pmtiles.Protocol();
+  window.maplibregl.addProtocol("pmtiles", protocol.tile);
+}
+
+function clearSelectedLayers() {
+  generation += 1;
+  pending.clear();
+  for (const layerId of [...selected.keys()]) removeLayer(layerId);
+  resetProtocol();
+  colorIndex = 0;
+}
+
 async function addLayer(layer) {
   if (!mapReady || selected.has(layer.id) || pending.has(layer.id)) return;
   const tileUrl = layer.downloads?.pmtiles?.url;
@@ -271,17 +296,89 @@ async function addLayer(layer) {
   }
 }
 
-function resetMap() {
-  generation += 1;
-  pending.clear();
-  for (const layerId of [...selected.keys()]) removeLayer(layerId);
-  if (mapReady && protocol && window.maplibregl.removeProtocol) {
-    window.maplibregl.removeProtocol("pmtiles");
-    protocol = new window.pmtiles.Protocol();
-    window.maplibregl.addProtocol("pmtiles", protocol.tile);
+async function fetchLiveCatalog() {
+  const layers = [];
+  let total;
+  for (let offset = 0; total === undefined || offset < total; offset += CATALOG_PAGE_SIZE) {
+    const url = new URL(LIVE_CATALOG_URL);
+    url.searchParams.set("limit", String(CATALOG_PAGE_SIZE));
+    url.searchParams.set("offset", String(offset));
+    const response = await fetch(url, {
+      headers: { accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) throw new Error(`BharatAtlas catalog request failed (${response.status}).`);
+    const page = await response.json();
+    if (!Array.isArray(page.data) || !Number.isInteger(page.total) || page.total < 0) {
+      throw new Error("BharatAtlas returned an invalid catalog response.");
+    }
+    if (total === undefined) total = page.total;
+    if (page.total !== total) throw new Error("The catalog changed during refresh. Try again.");
+    if (page.data.length === 0 && offset < total) throw new Error(`BharatAtlas returned an empty page at offset ${offset}.`);
+    if (page.data.some((layer) => !layer || typeof layer.id !== "string" || !layer.id.trim())) {
+      throw new Error("BharatAtlas returned a layer without a valid ID.");
+    }
+    layers.push(...page.data);
   }
+  if (layers.length !== total || new Set(layers.map((layer) => layer.id)).size !== layers.length) {
+    throw new Error("BharatAtlas returned an incomplete or duplicate catalog.");
+  }
+  return layers;
+}
+
+async function refreshCatalog({ reloadSelected = true, showStatus = true } = {}) {
+  if (catalogRefreshing) return false;
+  catalogRefreshing = true;
+  refreshButton.disabled = true;
+  renderAvailable();
+  if (showStatus) setStatus("Pulling the latest layer catalog from BharatAtlas…");
+
+  try {
+    const latestLayers = await fetchLiveCatalog();
+    catalogRefreshError = "";
+    const selectedIds = reloadSelected ? [...selected.keys()] : [];
+    const previousView = reloadSelected && mapReady
+      ? { center: map.getCenter(), zoom: map.getZoom() }
+      : null;
+
+    if (reloadSelected) clearSelectedLayers();
+    catalogLayers = latestLayers;
+    catalogIsLive = true;
+    renderAvailable();
+
+    let restored = 0;
+    let unavailable = 0;
+    const toRestore = selectedIds.map((id) => catalogLayers.find((layer) => layer.id === id));
+    unavailable = toRestore.filter((layer) => !layer?.downloads?.pmtiles?.url).length;
+    await Promise.all(toRestore
+      .filter((layer) => layer?.downloads?.pmtiles?.url)
+      .map((layer) => addLayer(layer)));
+    restored = selectedIds.filter((id) => selected.has(id)).length;
+    if (previousView) map.jumpTo(previousView);
+
+    const updatedAt = new Date().toLocaleTimeString();
+    availableCount.textContent = `${catalogLayers.length.toLocaleString()} layers · updated ${updatedAt}`;
+    if (showStatus) {
+      const failures = selectedIds.length - restored;
+      setStatus(`Updated ${catalogLayers.length} layers from BharatAtlas at ${updatedAt}.${failures ? ` ${failures} selected layer(s) could not be restored.` : ""}${unavailable ? ` ${unavailable} no longer have vector maps.` : ""}`, failures > 0);
+    }
+    return true;
+  } catch (error) {
+    const message = `Could not refresh BharatAtlas data; keeping the current catalog. ${error.message}`;
+    catalogRefreshError = error.message;
+    setStatus(message, true);
+    return false;
+  } finally {
+    catalogRefreshing = false;
+    refreshButton.disabled = !mapReady || catalogRefreshing;
+    renderAvailable();
+  }
+}
+
+function resetMap() {
+  clearSelectedLayers();
   searchElement.value = "";
-  colorIndex = 0;
   renderAvailable();
   renderSelected();
   fitToIndia();
@@ -313,9 +410,13 @@ function initializeMap() {
     map.on("style.load", () => {
       if (mapReady) return;
       mapReady = true;
+      refreshButton.disabled = catalogRefreshing;
       setStatus(usingNeutralStyle
         ? "Basemap unavailable; map ready on a neutral background. Add layers and click features for details."
         : "Map ready. Add one or more layers, then zoom or click features for details.");
+      if (catalogRefreshError) {
+        setStatus(`Map ready using the saved catalog. BharatAtlas refresh failed: ${catalogRefreshError}`, true);
+      }
       renderAvailable();
       const layerId = new URLSearchParams(location.search).get("layer");
       const initialLayer = catalogLayers.find((layer) => layer.id === layerId);
@@ -347,6 +448,7 @@ function initializeMap() {
 
 searchElement.addEventListener("input", renderAvailable);
 document.querySelector("#reset-map").addEventListener("click", resetMap);
+refreshButton.addEventListener("click", () => refreshCatalog());
 document.querySelector("#fit-india").addEventListener("click", fitToIndia);
 document.querySelector("#fit-selected").addEventListener("click", fitToSelected);
 zoomInput.addEventListener("input", () => {
@@ -361,8 +463,10 @@ fetch("data/catalog.json")
   .then((catalog) => {
     if (!Array.isArray(catalog.layers)) throw new Error("Catalog file has no layers list.");
     catalogLayers = catalog.layers;
+    catalogIsLive = false;
     renderAvailable();
     initializeMap();
+    refreshCatalog({ reloadSelected: true, showStatus: false });
   })
   .catch((error) => {
     availableCount.textContent = error.message;
