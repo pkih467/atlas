@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Layer details — Atlas</title>
+  <meta name="description" content="Inspect layer metadata, licences, schema and downloads.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Layers</a><a href="docs.html">API</a><a href="mcp.html">MCP</a></nav>
+  </header>
+  <main class="page">
+    <a href="index.html">← Back to layers</a>
+    <p id="layer-status" class="inline-status" role="status">Loading layer…</p>
+    <section id="layer-content" hidden>
+      <p class="eyebrow" id="layer-category"></p>
+      <h1 id="layer-title"></h1>
+      <p id="layer-description" class="lead"></p>
+      <dl id="layer-meta" class="detail-meta"></dl>
+
+      <h2>Downloads</h2>
+      <div id="layer-downloads" class="downloads"></div>
+      <p id="download-empty" class="inline-status" hidden>No download links are listed for this layer.</p>
+
+      <section class="panel">
+        <h2>Schema</h2>
+        <p>Inspect available column names and types before querying. The API may not publish a schema for every layer.</p>
+        <button id="load-schema" class="primary-button" type="button">Load schema</button>
+        <p id="schema-status" class="inline-status" role="status"></p>
+        <div id="schema-table" class="table-wrap"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Query rows</h2>
+        <p>Filters use exact, case-insensitive matches. Use the layer schema above to confirm field names. API response limits apply.</p>
+        <form id="query-form">
+          <div class="field-grid">
+            <label class="field">Where <input name="where" placeholder="e.g. stname=Karnataka"></label>
+            <label class="field">Select columns <input name="select" placeholder="e.g. dtname,dist_lgd"></label>
+            <label class="field">Group by <input name="group_by"></label>
+            <label class="field">Sum columns <input name="sum"></label>
+            <label class="field">Limit <input name="limit" type="number" min="1" max="1000" value="100"></label>
+          </div>
+          <div class="form-actions"><button class="primary-button" type="submit">Run query</button></div>
+        </form>
+        <p id="query-status" class="inline-status" role="status"></p>
+        <pre id="query-result" class="code result-output" hidden></pre>
+      </section>
+    </section>
+  </main>
+  <script src="view.js" defer></script>
+</body>
+</html>

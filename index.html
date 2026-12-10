@@ -4,46 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
-  <title>Bharatlas — India's open geo data</title>
-  <meta name="description" content="Explore, filter, download and locate India's open geospatial layers.">
+  <title>Atlas — India's open geo data</title>
+  <meta name="description" content="Explore India's open geospatial layers, filter metadata and download source datasets.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg">
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="index.html" aria-label="Bharatlas home"><span class="brand-mark"></span><span>bharatlas</span></a>
-    <nav>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
+    <nav aria-label="Main navigation">
       <a class="active" href="index.html">Layers</a>
-      <a href="preview.html">Preview</a>
       <a href="docs.html">API</a>
       <a href="mcp.html">MCP</a>
-      <a href="about.html">About</a>
     </nav>
   </header>
   <main>
     <section class="hero">
       <p class="eyebrow">OPEN GEO DATA · INDIA</p>
-      <h1>India's geographic data,<br><span>ready to explore.</span></h1>
-      <p class="lead">State to village boundaries, city wards, forests, rivers, health facilities and community layers — with filters, downloads and spatial queries.</p>
+      <h1>India's geography,<br><span>ready to explore.</span></h1>
+      <p class="lead">Browse boundaries, wards, health facilities, water, forests and more. Search layer metadata, inspect its source and licence, and download data from BharatAtlas.</p>
     </section>
 
     <section class="toolbar" aria-label="Catalog controls">
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg><input id="search" type="search" placeholder="Search layers" autocomplete="off"></label>
-      <div id="categoryFilters" class="filters"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+        <input id="search" type="search" placeholder="Search layers, sources and descriptions" autocomplete="off">
+      </label>
+      <div id="filters" class="filters"></div>
     </section>
 
-    <section>
-      <div class="section-heading"><h2 id="resultsTitle">All layers</h2><span id="resultCount"></span></div>
+    <section aria-labelledby="results-heading">
+      <div class="section-heading">
+        <h2 id="results-heading">Layers</h2>
+        <span id="result-count"></span>
+      </div>
+      <p id="catalog-status" class="catalog-status" role="status">Loading catalog…</p>
       <div id="catalog" class="catalog"></div>
-      <div id="empty" class="empty" hidden>No matching layers found.</div>
+      <div id="empty-state" class="empty" hidden>No matching layers found.</div>
     </section>
 
     <section class="community">
-      <div><p class="eyebrow">COMMUNITY</p><h2>Add a layer</h2><p>Upload GeoJSON, KML or GPX, validate it and submit an open-licensed map layer.</p></div>
-      <a class="button" href="submit.html">Submit data <span>→</span></a>
+      <div>
+        <p class="eyebrow">FOR DEVELOPERS</p>
+        <h2>Bring geography into your tools.</h2>
+        <p>Query the read-only BharatAtlas API directly or connect its data to an AI assistant with the MCP bridge.</p>
+      </div>
+      <a class="button" href="mcp.html">Connect MCP <span>→</span></a>
     </section>
   </main>
-  <footer><span>bharatlas</span><div><a href="about.html">About</a><a href="docs.html">API docs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></footer>
-  <script src="app.js"></script>
+  <footer>
+    <span>Atlas · metadata catalog</span>
+    <div><a href="docs.html">API documentation</a><a href="mcp.html">MCP bridge</a><a href="https://bharatlas.com">BharatAtlas source</a></div>
+  </footer>
+  <script src="app.js" defer></script>
 </body>
 </html>
