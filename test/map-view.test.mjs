@@ -18,6 +18,33 @@ test("map bounds parse PMTiles metadata and reject invalid extents", () => {
   assert.equal(context.layerBounds({ bounds: "10,20,5,30" }), null);
 });
 
+test("saved places load from browser storage only when their data is valid", () => {
+  const parseSavedPlaces = context.window.atlasMapUtils.parseSavedPlaces;
+  assert.deepEqual(JSON.parse(JSON.stringify(parseSavedPlaces(null))), []);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(parseSavedPlaces(JSON.stringify([{
+      id: "place-1",
+      name: "Library",
+      notes: "Meet here",
+      longitude: 77.2,
+      latitude: 28.6,
+    }])))),
+    [{
+      id: "place-1",
+      name: "Library",
+      notes: "Meet here",
+      longitude: 77.2,
+      latitude: 28.6,
+    }],
+  );
+  assert.throws(() => parseSavedPlaces("{"));
+  assert.throws(() => parseSavedPlaces(JSON.stringify([{ id: "bad", name: "Bad", notes: "", longitude: 181, latitude: 0 }])));
+  assert.throws(() => parseSavedPlaces(JSON.stringify([
+    { id: "duplicate", name: "One", notes: "", longitude: 0, latitude: 0 },
+    { id: "duplicate", name: "Two", notes: "", longitude: 1, latitude: 1 },
+  ])));
+});
+
 test("neutral basemap fallback has no external tile dependencies", () => {
   const style = context.window.atlasMapUtils.neutralMapStyle();
   assert.deepEqual(JSON.parse(JSON.stringify(Object.keys(style.sources))), []);

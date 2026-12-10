@@ -13,8 +13,19 @@ const mapElement = document.querySelector("#explorer-map");
 const zoomInput = document.querySelector("#map-zoom");
 const zoomOutput = document.querySelector("#map-zoom-value");
 const refreshButton = document.querySelector("#refresh-catalog");
+const addPlaceButton = document.querySelector("#add-place");
+const savedPlacesElement = document.querySelector("#saved-places");
+const savedPlaceCount = document.querySelector("#saved-place-count");
+const placeForm = document.querySelector("#saved-place-form");
+const placeFormHeading = document.querySelector("#place-form-heading");
+const placeNameInput = document.querySelector("#place-name");
+const placeNotesInput = document.querySelector("#place-notes");
+const placeCoordinates = document.querySelector("#place-coordinates");
+const savePlaceButton = document.querySelector("#save-place");
+const PLACES_STORAGE_KEY = "atlas.saved-places.v1";
 
 let catalogLayers = [];
+let savedPlaces = [];
 let map;
 let protocol;
 let mapReady = false;
@@ -24,8 +35,15 @@ let colorIndex = 0;
 let catalogRefreshing = false;
 let catalogIsLive = false;
 let catalogRefreshError = "";
+let placesStorageError = "";
+let pinPlacementActive = false;
+let pinPlacementClick = false;
+let editingPlaceId = null;
+let draftCoordinates = null;
+let placePopup;
 const selected = new Map();
 const pending = new Set();
+const placeMarkers = new Map();
 const mapUtils = () => window.atlasMapUtils;
 
 const pretty = (value) => String(value ?? "")
@@ -38,6 +56,229 @@ const layerName = (layer) => layer.name || layer.level_meta?.label || pretty(lay
 function setStatus(message, isError = false) {
   mapStatus.textContent = message;
   mapStatus.classList.toggle("error", isError);
+}
+
+function renderSavedPlaces() {
+  savedPlaceCount.textContent = String(savedPlaces.length);
+  savedPlacesElement.replaceChildren();
+
+  if (placesStorageError) {
+    const error = document.createElement("p");
+    error.className = "inline-status error";
+    error.textContent = placesStorageError;
+    savedPlacesElement.append(error);
+  }
+  if (savedPlaces.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "inline-status";
+    empty.textContent = "No saved places yet.";
+    savedPlacesElement.append(empty);
+    return;
+  }
+
+  for (const place of savedPlaces) {
+    const item = document.createElement("article");
+    item.className = "saved-place";
+    const heading = document.createElement("strong");
+    heading.textContent = place.name;
+    const coordinates = document.createElement("span");
+    coordinates.className = "saved-place-coordinates";
+    coordinates.textContent = `${place.latitude.toFixed(5)}, ${place.longitude.toFixed(5)}`;
+    item.append(heading, coordinates);
+    if (place.notes) {
+      const notes = document.createElement("p");
+      notes.className = "saved-place-note";
+      notes.textContent = place.notes;
+      item.append(notes);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "saved-place-actions";
+    for (const [label, action] of [
+      ["Show", () => focusSavedPlace(place)],
+      ["Edit", () => editSavedPlace(place)],
+      ["Delete", () => deleteSavedPlace(place.id)],
+    ]) {
+      const button = document.createElement("button");
+      button.className = "secondary-button";
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", action);
+      actions.append(button);
+    }
+    item.append(actions);
+    savedPlacesElement.append(item);
+  }
+}
+
+function renderPlaceMarkers() {
+  if (!mapReady) return;
+  for (const marker of placeMarkers.values()) marker.remove();
+  placeMarkers.clear();
+
+  for (const place of savedPlaces) {
+    const element = document.createElement("button");
+    element.className = "saved-place-marker";
+    element.type = "button";
+    element.title = place.name;
+    element.setAttribute("aria-label", `Show saved place: ${place.name}`);
+    element.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const current = savedPlaces.find((savedPlace) => savedPlace.id === place.id);
+      if (current) openPlacePopup(current);
+    });
+    const marker = new window.maplibregl.Marker({ element, anchor: "center" })
+      .setLngLat([place.longitude, place.latitude])
+      .addTo(map);
+    placeMarkers.set(place.id, marker);
+  }
+}
+
+function openPlacePopup(place) {
+  placePopup?.remove();
+  const content = document.createElement("div");
+  content.className = "map-popup";
+  const title = document.createElement("strong");
+  title.textContent = place.name;
+  const notes = document.createElement("p");
+  notes.textContent = place.notes || "No notes added.";
+  content.append(title, notes);
+
+  const actions = document.createElement("div");
+  actions.className = "place-popup-actions";
+  const edit = document.createElement("button");
+  edit.className = "secondary-button";
+  edit.type = "button";
+  edit.textContent = "Edit";
+  edit.addEventListener("click", () => editSavedPlace(place));
+  const remove = document.createElement("button");
+  remove.className = "secondary-button";
+  remove.type = "button";
+  remove.textContent = "Delete";
+  remove.addEventListener("click", () => deleteSavedPlace(place.id));
+  actions.append(edit, remove);
+  content.append(actions);
+
+  placePopup = new window.maplibregl.Popup({ maxWidth: "320px" })
+    .setLngLat([place.longitude, place.latitude])
+    .setDOMContent(content)
+    .addTo(map);
+}
+
+function loadSavedPlaces() {
+  try {
+    savedPlaces = mapUtils().parseSavedPlaces(window.localStorage.getItem(PLACES_STORAGE_KEY));
+  } catch (error) {
+    placesStorageError = `Could not load saved places from this browser: ${error.message}`;
+  }
+  renderSavedPlaces();
+}
+
+function storeSavedPlaces(nextPlaces) {
+  let normalized;
+  try {
+    normalized = mapUtils().parseSavedPlaces(JSON.stringify(nextPlaces));
+    window.localStorage.setItem(PLACES_STORAGE_KEY, JSON.stringify(normalized));
+  } catch (error) {
+    placesStorageError = `Could not save places in this browser: ${error.message}`;
+    renderSavedPlaces();
+    setStatus(placesStorageError, true);
+    return { saved: false, error: placesStorageError };
+  }
+
+  savedPlaces = normalized;
+  placesStorageError = "";
+  renderSavedPlaces();
+  let markerError = "";
+  try {
+    renderPlaceMarkers();
+  } catch (error) {
+    markerError = `Place saved, but its map marker could not be displayed: ${error.message}`;
+  }
+  return { saved: true, error: markerError };
+}
+
+function setPinPlacement(active) {
+  pinPlacementActive = active;
+  addPlaceButton.textContent = active ? "Cancel pin" : "Pin a place";
+  addPlaceButton.classList.toggle("active", active);
+  if (mapReady) map.getCanvas().style.cursor = active ? "crosshair" : "";
+  if (active) {
+    placePopup?.remove();
+    setStatus("Click the map where you want to place a pin.");
+  }
+}
+
+function showPlaceForm(coordinates, place = null) {
+  setPinPlacement(false);
+  editingPlaceId = place?.id ?? null;
+  draftCoordinates = {
+    longitude: coordinates.lng ?? coordinates.longitude,
+    latitude: coordinates.lat ?? coordinates.latitude,
+  };
+  placeFormHeading.textContent = place ? "Edit saved place" : "New saved place";
+  savePlaceButton.textContent = place ? "Save changes" : "Save place";
+  placeNameInput.value = place?.name ?? "";
+  placeNotesInput.value = place?.notes ?? "";
+  placeCoordinates.textContent = `${draftCoordinates.latitude.toFixed(5)}, ${draftCoordinates.longitude.toFixed(5)}`;
+  placeForm.hidden = false;
+  placeNameInput.focus();
+  setStatus(place ? "Update the place name or note, then save." : "Add a name and optional note, then save.");
+}
+
+function closePlaceForm() {
+  placeForm.hidden = true;
+  placeForm.reset();
+  editingPlaceId = null;
+  draftCoordinates = null;
+}
+
+function focusSavedPlace(place) {
+  if (!mapReady) return;
+  map.flyTo({
+    center: [place.longitude, place.latitude],
+    zoom: Math.max(map.getZoom(), 12),
+  });
+  openPlacePopup(place);
+}
+
+function editSavedPlace(place) {
+  placePopup?.remove();
+  showPlaceForm(place, place);
+}
+
+function deleteSavedPlace(placeId) {
+  const place = savedPlaces.find((savedPlace) => savedPlace.id === placeId);
+  if (!place || !window.confirm(`Delete "${place.name}" and its note?`)) return;
+  const result = storeSavedPlaces(savedPlaces.filter((savedPlace) => savedPlace.id !== placeId));
+  if (!result.saved) return;
+  placePopup?.remove();
+  setStatus(result.error || `${place.name} deleted.`, Boolean(result.error));
+}
+
+function savePlace(event) {
+  event.preventDefault();
+  if (!draftCoordinates) return;
+  const name = placeNameInput.value.trim();
+  if (!name) {
+    placeNameInput.focus();
+    return;
+  }
+
+  const place = {
+    id: editingPlaceId ?? window.crypto.randomUUID(),
+    name,
+    notes: placeNotesInput.value.trim(),
+    longitude: draftCoordinates.longitude,
+    latitude: draftCoordinates.latitude,
+  };
+  const nextPlaces = editingPlaceId
+    ? savedPlaces.map((savedPlace) => savedPlace.id === editingPlaceId ? place : savedPlace)
+    : [...savedPlaces, place];
+  const result = storeSavedPlaces(nextPlaces);
+  if (!result.saved) return;
+  closePlaceForm();
+  setStatus(result.error || `${name} saved in this browser.`, Boolean(result.error));
 }
 
 function renderAvailable() {
@@ -189,6 +430,7 @@ function fitToSelected() {
 function attachFeatureInteractions(entry) {
   const styleIds = entry.styles.map((style) => style.id);
   const click = (event) => {
+    if (pinPlacementActive || pinPlacementClick) return;
     const feature = event.features?.[0];
     if (!feature) return;
     const sublayer = feature.layer?.["source-layer"] || entry.layer.id;
@@ -198,8 +440,8 @@ function attachFeatureInteractions(entry) {
       .setDOMContent(mapUtils().featurePopup(feature, popupLayer))
       .addTo(map);
   };
-  const enter = () => { map.getCanvas().style.cursor = "pointer"; };
-  const leave = () => { map.getCanvas().style.cursor = ""; };
+  const enter = () => { map.getCanvas().style.cursor = pinPlacementActive ? "crosshair" : "pointer"; };
+  const leave = () => { map.getCanvas().style.cursor = pinPlacementActive ? "crosshair" : ""; };
   map.on("click", styleIds, click);
   map.on("mouseenter", styleIds, enter);
   map.on("mouseleave", styleIds, leave);
@@ -382,7 +624,7 @@ function resetMap() {
   renderAvailable();
   renderSelected();
   fitToIndia();
-  setStatus("Map reset. Choose layers to start a new view.");
+  setStatus("Map reset. Saved places and notes were kept.");
 }
 
 function initializeMap() {
@@ -404,6 +646,12 @@ function initializeMap() {
       maxZoom: 18,
       attributionControl: true,
     });
+    map.on("click", (event) => {
+      if (!pinPlacementActive) return;
+      pinPlacementClick = true;
+      showPlaceForm(event.lngLat);
+      queueMicrotask(() => { pinPlacementClick = false; });
+    });
     map.addControl(new window.maplibregl.NavigationControl(), "top-right");
     map.addControl(new window.maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
 
@@ -411,12 +659,17 @@ function initializeMap() {
       if (mapReady) return;
       mapReady = true;
       refreshButton.disabled = catalogRefreshing;
+      addPlaceButton.disabled = false;
       setStatus(usingNeutralStyle
         ? "Basemap unavailable; map ready on a neutral background. Add layers and click features for details."
         : "Map ready. Add one or more layers, then zoom or click features for details.");
       if (catalogRefreshError) {
         setStatus(`Map ready using the saved catalog. BharatAtlas refresh failed: ${catalogRefreshError}`, true);
       }
+      if (placesStorageError) {
+        setStatus(`Map ready. ${placesStorageError}`, true);
+      }
+      renderPlaceMarkers();
       renderAvailable();
       const layerId = new URLSearchParams(location.search).get("layer");
       const initialLayer = catalogLayers.find((layer) => layer.id === layerId);
@@ -448,12 +701,28 @@ function initializeMap() {
 
 searchElement.addEventListener("input", renderAvailable);
 document.querySelector("#reset-map").addEventListener("click", resetMap);
+addPlaceButton.addEventListener("click", () => {
+  if (pinPlacementActive) {
+    setPinPlacement(false);
+    setStatus("Pin placement canceled.");
+    return;
+  }
+  closePlaceForm();
+  setPinPlacement(true);
+});
+placeForm.addEventListener("submit", savePlace);
+document.querySelector("#cancel-place").addEventListener("click", () => {
+  closePlaceForm();
+  setStatus("Place editing canceled.");
+});
 refreshButton.addEventListener("click", () => refreshCatalog());
 document.querySelector("#fit-india").addEventListener("click", fitToIndia);
 document.querySelector("#fit-selected").addEventListener("click", fitToSelected);
 zoomInput.addEventListener("input", () => {
   if (mapReady) map.setZoom(Number(zoomInput.value));
 });
+
+loadSavedPlaces();
 
 fetch("data/catalog.json")
   .then((response) => {

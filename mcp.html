@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>MCP bridge — Atlas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg">
 </head>
@@ -51,5 +56,6 @@ npm run start:mcp</code></pre>
     <p>Ask the assistant to inspect the layer schema before using filters or groupings; field names differ by source. Check the layer's licence before reusing data, and retain source attribution. For example, “Find health facilities in Bihar” or “Show districts in Karnataka.” A location uses latitude and longitude in WGS84 decimal degrees.</p>
     <p>See the <a href="docs.html">API guide</a> for endpoint details and rate limits.</p>
   </main>
+  <script src="pwa.js" defer></script>
 </body>
 </html>

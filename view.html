@@ -4,8 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Layer details — Atlas</title>
   <meta name="description" content="Inspect layer metadata, licences, schema and downloads.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
   <link rel="icon" href="favicon.svg">
@@ -65,5 +70,6 @@
   <script src="node_modules/pmtiles/dist/pmtiles.js" defer></script>
   <script src="map-view.js" defer></script>
   <script src="view.js" defer></script>
+  <script src="pwa.js" defer></script>
 </body>
 </html>

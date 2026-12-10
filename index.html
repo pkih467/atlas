@@ -4,8 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Atlas — India's open geo data</title>
   <meta name="description" content="Explore India's open geospatial layers, filter metadata and download source datasets.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg">
 </head>
@@ -50,5 +55,6 @@
     <div><a href="map.html">Map Explorer</a><a href="index.html">Layers</a><a href="https://bharatlas.com">BharatAtlas source</a></div>
   </footer>
   <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
 </body>
 </html>

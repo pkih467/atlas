@@ -22,6 +22,33 @@ function layerBounds(metadata) {
   return [[west, south], [east, north]];
 }
 
+function parseSavedPlaces(serialized) {
+  if (serialized === null) return [];
+  const places = JSON.parse(serialized);
+  if (!Array.isArray(places)) throw new Error("Saved places must be a list.");
+
+  const ids = new Set();
+  return places.map((place) => {
+    if (!place || typeof place !== "object"
+      || typeof place.id !== "string" || !place.id.trim()
+      || typeof place.name !== "string" || !place.name.trim()
+      || typeof place.notes !== "string"
+      || !Number.isFinite(place.longitude) || place.longitude < -180 || place.longitude > 180
+      || !Number.isFinite(place.latitude) || place.latitude < -90 || place.latitude > 90) {
+      throw new Error("A saved place has invalid details or coordinates.");
+    }
+    if (ids.has(place.id)) throw new Error("Saved places contain a duplicate ID.");
+    ids.add(place.id);
+    return {
+      id: place.id,
+      name: place.name.trim(),
+      notes: place.notes,
+      longitude: place.longitude,
+      latitude: place.latitude,
+    };
+  });
+}
+
 function createOverlayLayers(vectorLayers, {
   sourceId = "atlas-layer",
   prefix = "atlas-feature",
@@ -240,6 +267,7 @@ async function initializeAtlasMap(layer) {
 window.initializeAtlasMap = initializeAtlasMap;
 window.atlasMapUtils = {
   layerBounds,
+  parseSavedPlaces,
   createOverlayLayers,
   installVectorOverlay,
   uninstallVectorOverlay,

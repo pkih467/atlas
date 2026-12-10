@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>API documentation — Atlas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg">
 </head>
@@ -40,5 +45,6 @@ curl "https://bharatlas.com/api/v1/locate?lat=12.9716&amp;lng=77.5946"</code></p
     <p>For assistant clients, use the read-only <a href="mcp.html">MCP bridge</a>. It includes no upload or contribution tools.</p>
     <p>Combine multiple datasets in the <a href="map.html">interactive map explorer</a>.</p>
   </main>
+  <script src="pwa.js" defer></script>
 </body>
 </html>
