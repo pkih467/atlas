@@ -18,6 +18,12 @@ test("map bounds parse PMTiles metadata and reject invalid extents", () => {
   assert.equal(context.layerBounds({ bounds: "10,20,5,30" }), null);
 });
 
+test("neutral basemap fallback has no external tile dependencies", () => {
+  const style = context.window.atlasMapUtils.neutralMapStyle();
+  assert.deepEqual(JSON.parse(JSON.stringify(Object.keys(style.sources))), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(style.layers.map((layer) => layer.type))), ["background"]);
+});
+
 test("map overlay styles cover polygon, line and point vector layers", () => {
   const styles = context.createOverlayLayers([{ id: "districts" }, { id: "facilities" }]);
   assert.equal(styles.length, 6);

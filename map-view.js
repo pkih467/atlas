@@ -1,6 +1,18 @@
 const INDIA_VIEW = { center: [78.9629, 22.5937], zoom: 3.8 };
 const MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
 
+function neutralMapStyle() {
+  return {
+    version: 8,
+    sources: {},
+    layers: [{
+      id: "neutral-background",
+      type: "background",
+      paint: { "background-color": "#edf0f5" },
+    }],
+  };
+}
+
 function layerBounds(metadata) {
   const raw = metadata.antimeridian_adjusted_bounds ?? metadata.bounds;
   const values = Array.isArray(raw) ? raw.map(Number) : String(raw ?? "").split(",").map(Number);
@@ -171,15 +183,18 @@ async function initializeAtlasMap(layer) {
     });
     map.addControl(new window.maplibregl.NavigationControl(), "top-right");
 
+    let usingNeutralStyle = false;
     map.on("error", (event) => {
       if (event.sourceId === "atlas-layer") {
         showMapMessage(`Unable to load vector tiles: ${event.error?.message || "request failed"}`, true);
-      } else if (!map.isStyleLoaded()) {
-        showMapMessage(`Unable to load the map background: ${event.error?.message || "request failed"}`, true);
+      } else if (!map.isStyleLoaded() && !usingNeutralStyle) {
+        usingNeutralStyle = true;
+        showMapMessage("Basemap unavailable. Showing layer data on a neutral map background.");
+        map.setStyle(neutralMapStyle());
       }
     });
 
-    map.once("load", () => {
+    map.once("style.load", () => {
       try {
         const styles = installVectorOverlay(map, protocol, {
           archive,
@@ -209,7 +224,9 @@ async function initializeAtlasMap(layer) {
         const source = layer.source || "source unknown";
         const licence = layer.licence || "licence unknown";
         document.querySelector("#map-credit").textContent = `Layer: ${source} · Licence: ${licence}`;
-        showMapMessage("Map ready. Click a feature to inspect its attributes.");
+        showMapMessage(usingNeutralStyle
+          ? "Map ready on a neutral background. Click a feature to inspect its attributes."
+          : "Map ready. Click a feature to inspect its attributes.");
       } catch (error) {
         showMapMessage(`Unable to display this layer: ${error.message}`, true);
       }
@@ -229,5 +246,6 @@ window.atlasMapUtils = {
   setVectorOverlayVisible,
   featurePopup,
   mapStyle: MAP_STYLE,
+  neutralMapStyle,
   indiaView: INDIA_VIEW,
 };

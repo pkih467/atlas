@@ -15,6 +15,7 @@ let catalogLayers = [];
 let map;
 let protocol;
 let mapReady = false;
+let usingNeutralStyle = false;
 let generation = 0;
 let colorIndex = 0;
 const selected = new Map();
@@ -309,9 +310,12 @@ function initializeMap() {
     map.addControl(new window.maplibregl.NavigationControl(), "top-right");
     map.addControl(new window.maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
 
-    map.on("load", () => {
+    map.on("style.load", () => {
+      if (mapReady) return;
       mapReady = true;
-      setStatus("Map ready. Add one or more layers, then zoom or click features for details.");
+      setStatus(usingNeutralStyle
+        ? "Basemap unavailable; map ready on a neutral background. Add layers and click features for details."
+        : "Map ready. Add one or more layers, then zoom or click features for details.");
       renderAvailable();
       const layerId = new URLSearchParams(location.search).get("layer");
       const initialLayer = catalogLayers.find((layer) => layer.id === layerId);
@@ -320,8 +324,14 @@ function initializeMap() {
     map.on("error", (event) => {
       if (event.sourceId && [...selected.values()].some((entry) => entry.sourceId === event.sourceId)) {
         setStatus(`A vector tile could not be loaded: ${event.error?.message || "request failed"}`, true);
-      } else if (!map.isStyleLoaded()) {
-        setStatus(`The basemap could not be loaded: ${event.error?.message || "request failed"}`, true);
+      } else if (!mapReady && !usingNeutralStyle) {
+        usingNeutralStyle = true;
+        setStatus("Basemap unavailable. Continuing with a neutral background; vector layers remain available.");
+        try {
+          map.setStyle(mapUtils().neutralMapStyle());
+        } catch (error) {
+          setStatus(`Could not load a map background: ${error.message}`, true);
+        }
       }
     });
     map.on("zoom", () => {
