@@ -7,6 +7,7 @@
   <title>Layer details — Atlas</title>
   <meta name="description" content="Inspect layer metadata, licences, schema and downloads.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
   <link rel="icon" href="favicon.svg">
 </head>
 <body>
@@ -21,6 +22,12 @@
       <p class="eyebrow" id="layer-category"></p>
       <h1 id="layer-title"></h1>
       <p id="layer-description" class="lead"></p>
+      <section class="panel">
+        <h2>Explore on the map</h2>
+        <p id="map-status" class="inline-status" role="status">Preparing map…</p>
+        <div id="map" role="application" aria-label="Interactive layer map"></div>
+        <p id="map-credit" class="inline-status"></p>
+      </section>
       <dl id="layer-meta" class="detail-meta"></dl>
 
       <h2>Downloads</h2>
@@ -53,6 +60,9 @@
       </section>
     </section>
   </main>
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" defer></script>
+  <script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js" defer></script>
+  <script src="map-view.js" defer></script>
   <script src="view.js" defer></script>
 </body>
 </html>

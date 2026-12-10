@@ -182,6 +182,14 @@ footer a { color: inherit; text-decoration: none; }
 .detail-meta div { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fff; }
 .detail-meta dt { color: var(--muted); font-size: 12px; }
 .detail-meta dd { margin: 5px 0 0; overflow-wrap: anywhere; }
+#map { width: 100%; height: 480px; border-radius: 8px; background: #e9edf3; }
+#map-credit { margin: 10px 0 0; }
+.map-popup { max-width: 290px; }
+.map-popup strong { display: block; margin-bottom: 6px; }
+.map-popup ul { list-style: none; margin: 0; padding: 0; }
+.map-popup li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 3px 0; font-size: 12px; }
+.map-popup li span:first-child { color: var(--muted); overflow-wrap: anywhere; }
+.map-popup li span:last-child { overflow-wrap: anywhere; }
 .downloads { display: flex; gap: 8px; flex-wrap: wrap; }
 .downloads a, .secondary-button { display: inline-block; border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 9px 12px; text-decoration: none; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -216,4 +224,5 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
   .page { padding: 40px 18px 70px; }
   .page h1 { font-size: 36px; }
   .detail-meta, .field-grid { grid-template-columns: 1fr; }
+  #map { height: 380px; }
 }

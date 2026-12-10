@@ -128,6 +128,7 @@ if (!layerId) {
       document.querySelector("#layer-category").textContent = pretty(layer.category);
       document.querySelector("#layer-description").textContent = layer.notes || layer.description || "Description not available.";
       renderMetadata(layer);
+      window.initializeAtlasMap(layer);
       document.querySelector("#load-schema").addEventListener("click", () => loadSchema(layerId));
       document.querySelector("#query-form").addEventListener("submit", (event) => {
         event.preventDefault();
