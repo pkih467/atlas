@@ -117,7 +117,7 @@ function installVectorOverlay(map, protocol, {
     map.addSource(sourceId, {
       type: "vector",
       url: `pmtiles://${tileUrl}`,
-      attribution: "© BharatAtlas layer data",
+      attribution: "© Layer data providers",
     });
     for (const style of styles) map.addLayer(style);
   } catch (error) {

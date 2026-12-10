@@ -16,13 +16,13 @@
 <body>
   <header class="nav">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
-    <nav aria-label="Main navigation"><a href="index.html">Layers</a><a href="map.html">Map</a><a class="active" href="docs.html">API</a><a href="mcp.html">MCP</a></nav>
+    <nav aria-label="Main navigation"><a href="index.html">Layers</a><a href="map.html">Map</a></nav>
   </header>
   <main class="page">
     <p class="eyebrow">DEVELOPER GUIDE</p>
     <h1>Build with India's geography.</h1>
-    <p class="lead">The public BharatAtlas API is read-only, requires no API key, and returns JSON. It serves the live data; this project keeps only a searchable metadata snapshot.</p>
-    <div class="panel"><strong>Base URL</strong><p><code>https://bharatlas.com/api/v1</code></p><p><a href="https://bharatlas.com/api/v1/openapi.json">OpenAPI specification</a> · <a href="https://bharatlas.com/docs">Full upstream API reference</a></p></div>
+    <p class="lead">The configured geospatial API is read-only, requires no API key, and returns JSON. It serves live data; this project keeps only a searchable metadata snapshot.</p>
+    <div class="panel"><strong>API base URL</strong><p>Configured for this installation.</p></div>
 
     <h2>Useful endpoints</h2>
     <ul>
@@ -35,10 +35,10 @@
     </ul>
 
     <h2>Example requests</h2>
-    <pre class="code"><code>curl "https://bharatlas.com/api/v1/layers?level=district&amp;limit=10"
-curl "https://bharatlas.com/api/v1/layers/lgd_districts/schema"
-curl "https://bharatlas.com/api/v1/layers/lgd_districts/query?where=stname%3DKarnataka&amp;limit=100"
-curl "https://bharatlas.com/api/v1/locate?lat=12.9716&amp;lng=77.5946"</code></pre>
+    <pre class="code"><code>GET /layers?level=district&amp;limit=10
+GET /layers/{id}/schema
+GET /layers/{id}/query?where=stname%3DKarnataka&amp;limit=100
+GET /locate?lat=12.9716&amp;lng=77.5946</code></pre>
 
     <h2>Data and attribution</h2>
     <p>Read the licence and attribution on each layer before use. Some source layers are non-commercial only. Large datasets are downloaded from the upstream storage; they are not copied into this repository. Coordinates use WGS84 decimal degrees. Nearby searches for lines and polygons may be approximate; read the API response metadata.</p>

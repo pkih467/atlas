@@ -29,20 +29,20 @@ export function createApiClient({
         signal: AbortSignal.timeout(30_000),
       });
     } catch (error) {
-      throw new Error(`BharatAtlas API request failed: ${error.message}`, { cause: error });
+      throw new Error(`Source API request failed: ${error.message}`, { cause: error });
     }
 
     if (!response.ok) {
       const body = await response.text();
       const retryAfter = response.headers.get("retry-after");
       const retryMessage = retryAfter ? ` Retry after ${retryAfter} seconds.` : "";
-      throw new Error(`BharatAtlas API returned ${response.status}: ${body.slice(0, 1000)}.${retryMessage}`);
+      throw new Error(`Source API returned ${response.status}: ${body.slice(0, 1000)}.${retryMessage}`);
     }
 
     try {
       return await response.json();
     } catch (error) {
-      throw new Error("BharatAtlas API returned invalid JSON.", { cause: error });
+      throw new Error("Source API returned invalid JSON.", { cause: error });
     }
   };
 }
@@ -66,7 +66,7 @@ function tool(handler) {
 
 export function registerTools(server, get) {
   server.registerTool("list_layers", {
-    description: "Search and filter the BharatAtlas layer catalog. Use this to discover layer IDs; descriptions and results never invent unavailable schema or coverage.",
+    description: "Search and filter the layer catalog. Use this to discover layer IDs; descriptions and results never invent unavailable schema or coverage.",
     inputSchema: {
       q: z.string().optional(),
       category: z.string().optional(),
@@ -130,7 +130,7 @@ export async function main() {
     name: "atlas-readonly",
     version: "1.0.0",
   }, {
-    instructions: "Read-only access to BharatAtlas open geospatial metadata and API queries. Inspect a layer's schema before filtering or grouping; field names vary by source. Check each layer's licence and attribution before sharing or reusing its data. Latitude and longitude are WGS84 decimal degrees. Nearby results for lines and polygons may be approximate. No upload, submission or write tools are available.",
+    instructions: "Read-only access to the open geospatial catalog and API queries. Inspect a layer's schema before filtering or grouping; field names vary by source. Check each layer's licence and attribution before sharing or reusing its data. Latitude and longitude are WGS84 decimal degrees. Nearby results for lines and polygons may be approximate. No upload, submission or write tools are available.",
   });
   registerTools(server, createApiClient());
   await server.connect(new StdioServerTransport());

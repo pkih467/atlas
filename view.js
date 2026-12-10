@@ -30,7 +30,7 @@ async function getApi(path, parameters = {}) {
   const response = await fetch(url, { headers: { accept: "application/json" } });
   if (!response.ok) {
     const body = await response.text();
-    throw new Error(`BharatAtlas API returned ${response.status}: ${body.slice(0, 500)}`);
+    throw new Error(`The source API returned ${response.status}: ${body.slice(0, 500)}`);
   }
   return response.json();
 }

@@ -293,7 +293,7 @@ function renderAvailable() {
   ].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
 
   const catalogSource = catalogIsLive
-    ? "live BharatAtlas data"
+    ? "live catalog data"
     : catalogRefreshError ? "saved catalog · refresh failed" : "saved catalog";
   availableCount.textContent = `${layers.length.toLocaleString()} of ${catalogLayers.length.toLocaleString()} layers · ${catalogSource}`;
   availableCount.title = catalogRefreshError;
@@ -550,21 +550,21 @@ async function fetchLiveCatalog() {
       cache: "no-store",
       signal: AbortSignal.timeout(20_000),
     });
-    if (!response.ok) throw new Error(`BharatAtlas catalog request failed (${response.status}).`);
+    if (!response.ok) throw new Error(`The catalog request failed (${response.status}).`);
     const page = await response.json();
     if (!Array.isArray(page.data) || !Number.isInteger(page.total) || page.total < 0) {
-      throw new Error("BharatAtlas returned an invalid catalog response.");
+      throw new Error("The catalog service returned an invalid response.");
     }
     if (total === undefined) total = page.total;
     if (page.total !== total) throw new Error("The catalog changed during refresh. Try again.");
-    if (page.data.length === 0 && offset < total) throw new Error(`BharatAtlas returned an empty page at offset ${offset}.`);
+    if (page.data.length === 0 && offset < total) throw new Error(`The catalog service returned an empty page at offset ${offset}.`);
     if (page.data.some((layer) => !layer || typeof layer.id !== "string" || !layer.id.trim())) {
-      throw new Error("BharatAtlas returned a layer without a valid ID.");
+      throw new Error("The catalog service returned a layer without a valid ID.");
     }
     layers.push(...page.data);
   }
   if (layers.length !== total || new Set(layers.map((layer) => layer.id)).size !== layers.length) {
-    throw new Error("BharatAtlas returned an incomplete or duplicate catalog.");
+    throw new Error("The catalog service returned an incomplete or duplicate catalog.");
   }
   return layers;
 }
@@ -574,7 +574,7 @@ async function refreshCatalog({ reloadSelected = true, showStatus = true } = {})
   catalogRefreshing = true;
   refreshButton.disabled = true;
   renderAvailable();
-  if (showStatus) setStatus("Pulling the latest layer catalog from BharatAtlas…");
+  if (showStatus) setStatus("Pulling the latest layer catalog…");
 
   try {
     const latestLayers = await fetchLiveCatalog();
@@ -603,11 +603,11 @@ async function refreshCatalog({ reloadSelected = true, showStatus = true } = {})
     availableCount.textContent = `${catalogLayers.length.toLocaleString()} layers · updated ${updatedAt}`;
     if (showStatus) {
       const failures = selectedIds.length - restored;
-      setStatus(`Updated ${catalogLayers.length} layers from BharatAtlas at ${updatedAt}.${failures ? ` ${failures} selected layer(s) could not be restored.` : ""}${unavailable ? ` ${unavailable} no longer have vector maps.` : ""}`, failures > 0);
+      setStatus(`Updated ${catalogLayers.length} layers at ${updatedAt}.${failures ? ` ${failures} selected layer(s) could not be restored.` : ""}${unavailable ? ` ${unavailable} no longer have vector maps.` : ""}`, failures > 0);
     }
     return true;
   } catch (error) {
-    const message = `Could not refresh BharatAtlas data; keeping the current catalog. ${error.message}`;
+    const message = `Could not refresh the latest catalog; keeping the current catalog. ${error.message}`;
     catalogRefreshError = error.message;
     setStatus(message, true);
     return false;
@@ -664,7 +664,7 @@ function initializeMap() {
         ? "Basemap unavailable; map ready on a neutral background. Add layers and click features for details."
         : "Map ready. Add one or more layers, then zoom or click features for details.");
       if (catalogRefreshError) {
-        setStatus(`Map ready using the saved catalog. BharatAtlas refresh failed: ${catalogRefreshError}`, true);
+        setStatus(`Map ready using the saved catalog. Refresh failed: ${catalogRefreshError}`, true);
       }
       if (placesStorageError) {
         setStatus(`Map ready. ${placesStorageError}`, true);

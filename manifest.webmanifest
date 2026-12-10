@@ -1,8 +1,8 @@
 {
   "id": "./map.html",
-  "name": "Atlas — BharatAtlas Map",
+  "name": "Atlas — Personal Map",
   "short_name": "Atlas",
-  "description": "Explore BharatAtlas layers and save places with personal notes.",
+  "description": "Explore map layers and save places with personal notes.",
   "start_url": "./map.html",
   "scope": "./",
   "display": "standalone",
