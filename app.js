@@ -1,17 +1,157 @@
-const layers=[
-{id:'lgd_states',name:'States & Union Territories',category:'Boundaries',count:'36 polygons',desc:'Authoritative state and UT boundaries from LGD.'},
-{id:'lgd_districts',name:'Districts',category:'Boundaries',count:'785 polygons',desc:'District boundaries with LGD codes and state joins.'},
-{id:'lgd_villages',name:'Villages',category:'Boundaries',count:'584,615 polygons',desc:'Village boundaries across India for rural analysis.'},
-{id:'wards_bengaluru_gba',name:'Bengaluru GBA Wards',category:'City wards',count:'369 polygons',desc:'The 2025 Greater Bengaluru Authority ward map.'},
-{id:'wards_chennai',name:'Chennai Wards',category:'City wards',count:'200 polygons',desc:'Greater Chennai Corporation ward boundaries.'},
-{id:'nic_health',name:'Health Facilities',category:'Health',count:'147,957 points',desc:'Primary health centres, sub-centres and hospitals.'},
-{id:'gs_wildlife',name:'Wildlife Sanctuaries',category:'Environment',count:'560 polygons',desc:'Wildlife sanctuaries and national parks.'},
-{id:'bp_ramsar',name:'Ramsar Wetlands',category:'Environment',count:'99 polygons',desc:'Wetlands of international importance in India.'},
-{id:'wris_rivers',name:'Rivers',category:'Water',count:'30,546 features',desc:'River and stream geometry from CWC WRIS.'},
-{id:'wris_reservoirs',name:'Reservoirs',category:'Water',count:'6,141 polygons',desc:'Reservoir polygons and basic water-body attributes.'},
-{id:'gs_highways',name:'National Highways',category:'Transport',count:'10,317 segments',desc:'National highway centre lines across India.'},
-{id:'overturne_places_india',name:'Places',category:'Other',count:'27,449,48 places',desc:'Points of interest with names, categories and addresses.'}
-];
-const icons={Boundaries:'<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14"/></svg>',"City wards":"<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>",Health:'<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>',Environment:'<svg viewBox="0 0 24 24"><path d="M12 21V9m0 4c-5 0-8-3-8-7 5 0 8 2 8 7Zm0 2c5 0 8-3 8-7-5 0-8 2-8 7Z"/></svg>',Water:'<svg viewBox="0 0 24 24"><path d="M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12Z"/></svg>',Transport:'<svg viewBox="0 0 24 24"><path d="M5 20h14M8 20l2-12m6 12-2-12M9 8h6l-1-4H10l-1 4Z"/></svg>',Other:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m12 8 4 4-4 4-4-4z"/></svg>'};
-const catalog=document.querySelector('#catalog');
-if(catalog){const search=document.querySelector('#search'),filters=document.querySelector('#categoryFilters'),count=document.querySelector('#resultCount'),title=document.querySelector('#resultsTitle'),empty=document.querySelector('#empty');let category='All';const cats=['All','Boundaries','City wards','Environment','Water','Health','Transport'];filters.innerHTML=cats.map(c=>`<button class="filter ${c==='All'?'active':''}" data-category="${c}">${c}</button>`).join('');function render(){const q=search.value.toLower.trim();const list=layers.filter(l=>(category==='All'||l.category===category)&&(!q||(l.name+' '+l.category+' '+l.desc).toLowerCase().includes(q)));catalog.innerHTML=list.map(l=>`<a class="card" href="view.html?id=${l.id}"><div class="card-top"><span class="icon">${icons[l.category]||icons.Other}</span><span class="count">${l.count}</span></div><h3>${l.name}</h3><p>${l.desc}</p></a>`).join('');count.textContent=`${list.length} layers`;title.textContent=category==='All'?'All layers':category;empty.hidden=list.length>0}filters.onclick=e=>{if(e.target.matches('.filter')){category=e.target.dataset.category;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===e.target));render()}};search.oninput=render;render()}
+const catalogElement = document.querySelector("#catalog");
+
+if (catalogElement) {
+  const searchInput = document.querySelector("#search");
+  const filterContainer = document.querySelector("#filters");
+  const resultsHeading = document.querySelector("#results-heading");
+  const resultCount = document.querySelector("#result-count");
+  const emptyState = document.querySelector("#empty-state");
+  const status = document.querySelector("#catalog-status");
+
+  const aliases = [
+    ["bengaluru", "bangalore"],
+    ["pin code", "pincode", "postal code", "postcode"],
+    ["phc", "primary health centre", "primary health center"],
+  ];
+
+  const attributeNames = (layer) => [
+    ...(Array.isArray(layer.attributes) ? layer.attributes : []),
+    ...(Array.isArray(layer.fields) ? layer.fields : []),
+    ...(Array.isArray(layer.columns) ? layer.columns : []),
+    ...(layer.schema ? Object.keys(layer.schema) : []),
+  ].flatMap((field) => typeof field === "string"
+    ? [field]
+    : [field.name, field.id, field.label, field.description]);
+
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+
+  const pretty = (value) => String(value ?? "")
+    .replaceAll("_", " ")
+    .replaceAll("-", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+  const facets = [
+    ["category", "Theme"],
+    ["realm", "Geography"],
+    ["level", "Administrative level"],
+    ["source", "Source"],
+    ["geometry_type", "Geometry"],
+    ["download", "Download format"],
+  ];
+
+  const facetValue = (layer, facet) => {
+    if (facet === "download") return Object.keys(layer.downloads ?? {});
+    if (facet === "geometry_type") return layer.geometry_type ?? layer.geometryType ?? [];
+    if (facet === "realm") return layer.coverage || layer.realm || [];
+    return layer[facet] ?? [];
+  };
+
+  const asValues = (value) => Array.isArray(value) ? value : value == null ? [] : [value];
+
+  const buildFilters = (layers) => {
+    filterContainer.replaceChildren();
+    const selects = new Map();
+
+    for (const [facet, label] of facets) {
+      const options = [...new Set(layers.flatMap((layer) => asValues(facetValue(layer, facet)))
+        .filter((value) => typeof value === "string" && value.trim())
+        .map((value) => value.trim()))].sort((a, b) => a.localeCompare(b));
+      if (!options.length) continue;
+
+      const wrapper = document.createElement("label");
+      wrapper.className = "filter-control";
+      wrapper.append(document.createTextNode(label));
+
+      const select = document.createElement("select");
+      select.dataset.facet = facet;
+      select.setAttribute("aria-label", label);
+      select.innerHTML = `<option value="">All</option>${options.map((option) =>
+        `<option value="${escapeHtml(option)}">${escapeHtml(pretty(option))}</option>`).join("")}`;
+      wrapper.append(select);
+      filterContainer.append(wrapper);
+      selects.set(facet, select);
+    }
+
+    return selects;
+  };
+
+  const searchMatches = (layer, query) => {
+    if (!query) return true;
+    const text = [
+      layer.id,
+      layer.name,
+      layer.source,
+      layer.category,
+      layer.realm,
+      layer.level,
+      layer.coverage,
+      layer.notes,
+      layer.description,
+      ...(layer.tags ?? []),
+      ...attributeNames(layer),
+    ].filter(Boolean).join(" ").toLocaleLowerCase();
+    const aliasGroup = aliases.find((group) => group.some((alias) => query.includes(alias)));
+    const matchedAlias = !aliasGroup || aliasGroup.some((alias) => text.includes(alias));
+    const remaining = aliasGroup
+      ? aliases.find((group) => group === aliasGroup).reduce((value, alias) => value.replace(alias, " "), query).trim()
+      : query;
+    const terms = remaining.split(/\s+/).filter((term) => !["in", "the", "and", "of", "for"].includes(term));
+    return matchedAlias && terms.every((term) => text.includes(term));
+  };
+
+  const render = (layers, selects) => {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    const filtered = layers.filter((layer) => {
+      if (!searchMatches(layer, query)) return false;
+      for (const [facet, select] of selects) {
+        const selected = select.value;
+        if (selected && !asValues(facetValue(layer, facet)).includes(selected)) return false;
+      }
+      return true;
+    });
+
+    catalogElement.innerHTML = filtered.map((layer) => {
+      const name = layer.name || pretty(layer.id);
+      const summary = layer.notes || layer.description || "Description not available.";
+      const formats = Object.keys(layer.downloads ?? {});
+      return `<a class="card" href="view.html?id=${encodeURIComponent(layer.id)}">
+        <div class="card-top">
+          <span class="category">${escapeHtml(pretty(layer.category))}</span>
+          <span class="count">${Number.isFinite(layer.rows) ? `${layer.rows.toLocaleString()} rows` : "Count unknown"}</span>
+        </div>
+        <h3>${escapeHtml(name)}</h3>
+        <p>${escapeHtml(summary)}</p>
+        <div class="card-meta"><span>${escapeHtml(layer.source || "Source unknown")}</span><span>${formats.map(escapeHtml).join(" · ") || "No downloads listed"}</span></div>
+      </a>`;
+    }).join("");
+
+    resultsHeading.textContent = "Layers";
+    resultCount.textContent = `${filtered.length.toLocaleString()} of ${layers.length.toLocaleString()}`;
+    emptyState.hidden = filtered.length !== 0;
+  };
+
+  fetch("data/catalog.json")
+    .then((response) => {
+      if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
+      return response.json();
+    })
+    .then((catalog) => {
+      if (!Array.isArray(catalog.layers)) throw new Error("Catalog file has no layers list.");
+      const layers = catalog.layers;
+      const selects = buildFilters(layers);
+      searchInput.addEventListener("input", () => render(layers, selects));
+      filterContainer.addEventListener("change", () => render(layers, selects));
+      status.textContent = `${layers.length.toLocaleString()} metadata records · refreshed with npm run sync`;
+      render(layers, selects);
+    })
+    .catch((error) => {
+      status.textContent = `Unable to load the catalog: ${error.message}`;
+      status.classList.add("error");
+    });
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>MCP bridge — Atlas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Layers</a><a href="map.html">Map</a></nav>
+  </header>
+  <main class="page">
+    <p class="eyebrow">MODEL CONTEXT PROTOCOL</p>
+    <h1>Ask questions about India's geography.</h1>
+    <p class="lead">This local MCP server exposes read-only catalog and spatial query tools. It has no upload, submission or feedback tools.</p>
+
+    <h2>Requirements</h2>
+    <p>Node.js 20 or later. From the project directory, install dependencies and start the server:</p>
+    <pre class="code"><code>npm install
+npm run start:mcp</code></pre>
+
+    <h2>Client configuration</h2>
+    <p>Use the absolute path to the checked-out server file in your MCP client's configuration:</p>
+    <pre class="code"><code>{
+  "mcpServers": {
+    "atlas": {
+      "command": "node",
+      "args": ["/absolute/path/to/atlas/mcp/server.mjs"]
+    }
+  }
+}</code></pre>
+
+    <h2>Available tools</h2>
+    <ul>
+      <li><code>list_layers</code> — search the catalog by theme, realm, level, source or text.</li>
+      <li><code>get_layer_detail</code> — inspect a layer's source, licence, attribution and downloads.</li>
+      <li><code>get_layer_schema</code> — inspect real column names and types.</li>
+      <li><code>query_layer</code> — filter, select or group rows from a layer.</li>
+      <li><code>locate</code> — find boundaries and layers covering a WGS84 point.</li>
+      <li><code>nearby</code> — find features around a point; line and polygon distances may be approximate.</li>
+    </ul>
+
+    <h2>Good query practice</h2>
+    <p>Ask the assistant to inspect the layer schema before using filters or groupings; field names differ by source. Check the layer's licence before reusing data, and retain source attribution. For example, “Find health facilities in Bihar” or “Show districts in Karnataka.” A location uses latitude and longitude in WGS84 decimal degrees.</p>
+    <p>See the <a href="docs.html">API guide</a> for endpoint details and rate limits.</p>
+  </main>
+  <script src="pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "atlas-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-catalog.mjs",
+    "test": "node --test",
+    "start:mcp": "node mcp/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "maplibre-gl": "5.24.1",
+    "pmtiles": "4.5.0",
+    "zod": "^4.6.7"
+  }
+}

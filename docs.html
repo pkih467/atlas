@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>API documentation — Atlas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Layers</a><a href="map.html">Map</a></nav>
+  </header>
+  <main class="page">
+    <p class="eyebrow">DEVELOPER GUIDE</p>
+    <h1>Build with India's geography.</h1>
+    <p class="lead">The configured geospatial API is read-only, requires no API key, and returns JSON. It serves live data; this project keeps only a searchable metadata snapshot.</p>
+    <div class="panel"><strong>API base URL</strong><p>Configured for this installation.</p></div>
+
+    <h2>Useful endpoints</h2>
+    <ul>
+      <li><code>GET /layers</code> — list layers. Supports <code>q</code>, <code>category</code>, <code>level</code>, <code>source</code>, <code>realm</code>, <code>limit</code> and <code>offset</code>.</li>
+      <li><code>GET /layers/{id}</code> — description, attribution, licence and download links.</li>
+      <li><code>GET /layers/{id}/schema</code> — column names, types and values. Inspect this before querying.</li>
+      <li><code>GET /layers/{id}/query</code> — exact filters, selected columns and group totals.</li>
+      <li><code>GET /locate?lat={lat}&amp;lng={lng}</code> — boundaries and zones covering a WGS84 point.</li>
+      <li><code>GET /nearby?layer={id}&amp;lat={lat}&amp;lng={lng}</code> — nearby features in a radius.</li>
+    </ul>
+
+    <h2>Example requests</h2>
+    <pre class="code"><code>GET /layers?level=district&amp;limit=10
+GET /layers/{id}/schema
+GET /layers/{id}/query?where=stname%3DKarnataka&amp;limit=100
+GET /locate?lat=12.9716&amp;lng=77.5946</code></pre>
+
+    <h2>Data and attribution</h2>
+    <p>Read the licence and attribution on each layer before use. Some source layers are non-commercial only. Large datasets are downloaded from the upstream storage; they are not copied into this repository. Coordinates use WGS84 decimal degrees. Nearby searches for lines and polygons may be approximate; read the API response metadata.</p>
+    <p>For assistant clients, use the read-only <a href="mcp.html">MCP bridge</a>. It includes no upload or contribution tools.</p>
+    <p>Combine multiple datasets in the <a href="map.html">interactive map explorer</a>.</p>
+  </main>
+  <script src="pwa.js" defer></script>
+</body>
+</html>
