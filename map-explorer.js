@@ -283,14 +283,36 @@ function savePlace(event) {
 
 function renderAvailable() {
   const query = searchElement.value.trim().toLocaleLowerCase();
-  const layers = catalogLayers.filter((layer) => [
-    layer.id,
-    layerName(layer),
-    layer.category,
-    layer.source,
-    layer.level,
-    layer.notes,
-  ].filter(Boolean).join(" ").toLocaleLowerCase().includes(query));
+  const aliasGroups = [
+    ["bengaluru", "bangalore"],
+    ["pin code", "pincode", "postal code", "postcode"],
+    ["phc", "primary health centre", "primary health center"],
+  ];
+  const attributeNames = (layer) => [
+    ...(Array.isArray(layer.attributes) ? layer.attributes : []),
+    ...(Array.isArray(layer.fields) ? layer.fields : []),
+    ...(Array.isArray(layer.columns) ? layer.columns : []),
+  ].flatMap((field) => typeof field === "string"
+    ? [field]
+    : [field.name, field.id, field.label, field.description]);
+  const aliasTerms = (term) => aliasGroups.find((group) => group.includes(term)) ?? [term];
+  const terms = query.split(/\s+/).filter(Boolean);
+  const layers = catalogLayers.filter((layer) => {
+    const text = [
+      layer.id,
+      layerName(layer),
+      layer.category,
+      layer.source,
+      layer.level,
+      layer.realm,
+      layer.coverage,
+      layer.notes,
+      layer.description,
+      ...(layer.tags ?? []),
+      ...attributeNames(layer),
+    ].filter(Boolean).join(" ").toLocaleLowerCase();
+    return terms.every((term) => aliasTerms(term).some((alias) => text.includes(alias)));
+  });
 
   const catalogSource = catalogIsLive
     ? "live catalog data"

@@ -1,6 +1,82 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createApiClient, registerTools } from "../mcp/server.mjs";
+import {
+  createApiClient,
+  extractColumnNames,
+  resolveColumnName,
+  resolveQueryFields,
+  registerTools,
+} from "../mcp/server.mjs";
+
+test("schema-aware field names resolve aliases and report matched fields", () => {
+  const schema = {
+    data: {
+      columns: [
+        { name: "stname", type: "text" },
+        { name: "dtname", type: "text" },
+        { name: "dist_lgd", type: "integer" },
+      ],
+    },
+  };
+  assert.deepEqual(extractColumnNames(schema), ["stname", "dtname", "dist_lgd"]);
+  assert.equal(resolveColumnName("state", schema), "stname");
+  assert.equal(resolveColumnName("district", schema), "dtname");
+
+  const resolved = resolveQueryFields(schema, {
+    where: "state=Karnataka",
+    group_by: "district",
+    limit: 100,
+  });
+  assert.deepEqual(resolved, {
+    resolved: {
+      where: "stname=Karnataka",
+      group_by: "dtname",
+      limit: 100,
+    },
+    matchedFields: {
+      state: "stname",
+      district: "dtname",
+    },
+  });
+});
+
+test("real catalog questions use the documented state and district fields", async () => {
+  const tools = new Map();
+  const server = {
+    registerTool: (name, definition, handler) => tools.set(name, { definition, handler }),
+  };
+  const get = async (path, parameters) => {
+    if (path.endsWith("/schema")) {
+      return {
+        data: {
+          columns: [
+            { name: "stname" },
+            { name: "dtname" },
+            { name: "facility_type" },
+          ],
+        },
+      };
+    }
+    if (path.endsWith("/query")) return { data: [{ dtname: "Bengaluru Urban" }] };
+    return { data: [] };
+  };
+  registerTools(server, get);
+
+  const districts = await tools.get("query_layer").handler({
+    layer_id: "lgd_districts",
+    filter_field: "state",
+    filter_value: "Karnataka",
+    group_by: "district",
+  });
+  assert.deepEqual(JSON.parse(districts.content[0].text).field_matches, {
+    state: "stname",
+    stname: "stname",
+    district: "dtname",
+  });
+
+  const locate = await tools.get("locate").handler({ lat: 12.9716, lng: 77.5946 });
+  assert.equal(JSON.parse(locate.content[0].text).data.length, 0);
+});
 
 test("API client builds a safe query URL and returns JSON", async () => {
   let requestedUrl;

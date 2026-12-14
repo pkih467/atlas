@@ -14,6 +14,15 @@ if (catalogElement) {
     ["phc", "primary health centre", "primary health center"],
   ];
 
+  const attributeNames = (layer) => [
+    ...(Array.isArray(layer.attributes) ? layer.attributes : []),
+    ...(Array.isArray(layer.fields) ? layer.fields : []),
+    ...(Array.isArray(layer.columns) ? layer.columns : []),
+    ...(layer.schema ? Object.keys(layer.schema) : []),
+  ].flatMap((field) => typeof field === "string"
+    ? [field]
+    : [field.name, field.id, field.label, field.description]);
+
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -81,9 +90,11 @@ if (catalogElement) {
       layer.category,
       layer.realm,
       layer.level,
+      layer.coverage,
       layer.notes,
       layer.description,
       ...(layer.tags ?? []),
+      ...attributeNames(layer),
     ].filter(Boolean).join(" ").toLocaleLowerCase();
     const aliasGroup = aliases.find((group) => group.some((alias) => query.includes(alias)));
     const matchedAlias = !aliasGroup || aliasGroup.some((alias) => text.includes(alias));

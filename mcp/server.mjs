@@ -47,6 +47,62 @@ export function createApiClient({
   };
 }
 
+export function extractColumnNames(schema) {
+  const raw = schema?.data?.columns ?? schema?.columns ?? [];
+  return raw
+    .map((column) => typeof column === "string" ? column : column?.name ?? column?.id)
+    .filter((name) => typeof name === "string" && name.trim());
+}
+
+const normalizeFieldName = (value) => String(value ?? "")
+  .toLocaleLowerCase()
+  .replace(/[^a-z0-9]/g, "");
+
+export function resolveColumnName(requestedName, schema) {
+  const columns = extractColumnNames(schema);
+  const normalized = normalizeFieldName(requestedName);
+  if (!normalized) return null;
+
+  const exact = columns.find((column) => normalizeFieldName(column) === normalized);
+  if (exact) return exact;
+
+  const aliasMap = {
+    state: ["stname", "state_name", "state", "statename"],
+    statename: ["stname", "state_name", "state", "statename"],
+    district: ["dtname", "district_name", "district", "distname"],
+    districtname: ["dtname", "district_name", "district", "distname"],
+    name: ["name", "title", "facility_name", "district_name", "place_name"],
+  };
+  const aliases = aliasMap[normalized] ?? [requestedName];
+  return columns.find((column) => aliases.some((alias) =>
+    normalizeFieldName(column) === normalizeFieldName(alias))) ?? null;
+}
+
+export function resolveQueryFields(schema, parameters) {
+  const matchedFields = {};
+  const resolved = { ...parameters };
+  for (const key of ["select", "group_by", "sum", "where"]) {
+    if (typeof resolved[key] !== "string" || !resolved[key]) continue;
+    if (key === "where") {
+      resolved[key] = resolved[key].replace(
+        /([A-Za-z][A-Za-z0-9 _.-]*)\s*(=|!=|>=|<=|>|<)/g,
+        (expression, field, operator) => {
+          const actual = resolveColumnName(field.trim(), schema);
+          if (actual) matchedFields[field.trim()] = actual;
+          return actual ? `${actual}${operator}` : expression;
+        },
+      );
+    } else {
+      resolved[key] = resolved[key].split(",").map((field) => field.trim()).filter(Boolean).map((field) => {
+        const actual = resolveColumnName(field, schema);
+        if (actual) matchedFields[field] = actual;
+        return actual ?? field;
+      }).join(",");
+    }
+  }
+  return { resolved, matchedFields };
+}
+
 function result(data) {
   return { content: [{ type: "text", text: JSON.stringify(data) }] };
 }
@@ -98,11 +154,41 @@ export function registerTools(server, get) {
       sum: z.string().optional(),
       limit: z.number().int().min(1).max(1000).optional(),
       include_centroid: z.boolean().optional(),
+      filter_field: z.string().optional(),
+      filter_value: z.string().optional(),
+      fields: z.record(z.string(), z.string()).optional(),
     },
-  }, tool(({ layer_id, ...parameters }) => get(
-    `layers/${encodeURIComponent(layer_id)}/query`,
-    parameters,
-  )));
+  }, tool(async ({ layer_id, filter_field, filter_value, fields, ...parameters }) => {
+    const schema = await get(`layers/${encodeURIComponent(layer_id)}/schema`);
+    const directMatchedFields = {};
+    if (filter_field && filter_value !== undefined) {
+      const actualField = resolveColumnName(filter_field, schema);
+      if (!actualField) throw new Error(`Field "${filter_field}" was not found in the layer schema.`);
+      directMatchedFields[filter_field] = actualField;
+      parameters.where = parameters.where
+        ? `${parameters.where} AND ${actualField}=${filter_value}`
+        : `${actualField}=${filter_value}`;
+    }
+    if (fields) {
+      const clauses = [];
+      for (const [field, value] of Object.entries(fields)) {
+        const actualField = resolveColumnName(field, schema);
+        if (!actualField) throw new Error(`Field "${field}" was not found in the layer schema.`);
+        directMatchedFields[field] = actualField;
+        clauses.push(`${actualField}=${value}`);
+      }
+      parameters.where = parameters.where
+        ? `${parameters.where} AND ${clauses.join(" AND ")}`
+        : clauses.join(" AND ");
+    }
+    const { resolved, matchedFields } = resolveQueryFields(schema, parameters);
+    const fieldMatches = { ...directMatchedFields, ...matchedFields };
+    const upstream = await get(`layers/${encodeURIComponent(layer_id)}/query`, resolved);
+    if (upstream && typeof upstream === "object" && !Array.isArray(upstream)) {
+      return { ...upstream, field_matches: fieldMatches };
+    }
+    return { data: upstream, field_matches: fieldMatches };
+  }));
 
   server.registerTool("locate", {
     description: "Find the administrative boundaries and geographic layers containing a WGS84 point. Latitude is -90 to 90; longitude is -180 to 180.",
