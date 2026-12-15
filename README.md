@@ -20,6 +20,10 @@ Open `http://localhost:4173`. To run the tests:
 npm test
 ```
 
+## Private browser preview
+
+Create a Codespace on the `main` branch. Its development container installs the dependencies, starts the website, and forwards port 4173 with private visibility. Open the forwarded port link to use Atlas in a browser. The preview is available only while the Codespace is running; start the Codespace again if it has stopped. On iPhone or iPad, open the preview in Safari, tap **Share**, then **Add to Home Screen**.
+
 On iPhone or iPad, open the HTTPS Map Explorer in Safari, tap **Share**, then **Add to Home Screen**. The Atlas icon launches the map in an app-style window. The application shell is cached for offline launch, but basemaps and map tiles still need an internet connection.
 
 The site includes a searchable catalog with facets for published metadata, layer detail and schema pages, and API query examples. Layer detail pages render available PMTiles vector archives on an interactive map. The Map Explorer loads the saved catalog, refreshes the latest catalog on opening, and has a **Refresh catalog** control to update on demand. Refreshing reloads currently selected layers when their tile links change. Add any number of layers, toggle each layer and vector sublayer, inspect feature attributes, zoom from macro to local detail, and reset the map. Use **Pin a place** and click the map to save a named place and notes; saved places are stored in the current browser and remain when the map is reset. MapLibre and PMTiles browser libraries are installed locally; the basemap and vector tiles use HTTPS. If the basemap is unreachable, the selected vector layers still display on a neutral background. Layers without vector archives cannot be added to the map. If the catalog does not provide a field such as geometry type or geographic coverage, Atlas leaves it unknown and does not offer a filter for it.

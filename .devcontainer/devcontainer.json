@@ -1,0 +1,19 @@
+{
+  "name": "Atlas private preview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "postCreateCommand": "npm ci",
+  "postStartCommand": "python3 -m http.server 4173 --bind 0.0.0.0 > /tmp/atlas-preview.log 2>&1 &",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "Atlas private preview",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}
