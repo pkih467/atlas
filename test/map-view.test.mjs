@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const source = await readFile(new URL("../map-view.js", import.meta.url), "utf8");
-const context = vm.createContext({ window: {}, document: {} });
+const context = vm.createContext({ window: {}, document: {}, setTimeout });
 new vm.Script(source).runInContext(context);
 
 test("map bounds parse PMTiles metadata and reject invalid extents", () => {
@@ -16,6 +16,70 @@ test("map bounds parse PMTiles metadata and reject invalid extents", () => {
   );
   assert.equal(context.layerBounds({ bounds: "west,south,east,north" }), null);
   assert.equal(context.layerBounds({ bounds: "10,20,5,30" }), null);
+});
+
+test("rendered layer features distinguish local coverage from an empty view", async () => {
+  const queryRenderedFeatures = (features) => ({
+    isStyleLoaded: () => true,
+    getSource: () => ({}),
+    isSourceLoaded: () => true,
+    queryRenderedFeatures: (options) => {
+      assert.deepEqual(JSON.parse(JSON.stringify(options)), { layers: ["layer-fill", "layer-point"] });
+      return features;
+    },
+  });
+  const hasFeatures = context.window.atlasMapUtils.renderedFeaturesInView;
+
+  assert.equal(await hasFeatures(queryRenderedFeatures([{}]), "source", ["layer-fill", "layer-point"]), true);
+  assert.equal(await hasFeatures(queryRenderedFeatures([]), "source", ["layer-fill", "layer-point"]), false);
+  assert.equal(await hasFeatures({}, "source", ["layer-fill"], () => false), null);
+});
+
+test("feature bounds combine matching state polygons and ignore other features", () => {
+  const featureBounds = context.window.atlasMapUtils.featureBounds;
+  const bounds = featureBounds([
+    {
+      properties: { STNAME: "ASSAM" },
+      geometry: { type: "Polygon", coordinates: [[[90, 24], [92, 24], [92, 27], [90, 27], [90, 24]]] },
+    },
+    {
+      properties: { STNAME: "ASSAM" },
+      geometry: { type: "MultiPolygon", coordinates: [[[[89, 25], [93, 25], [93, 28], [89, 28], [89, 25]]]] },
+    },
+    {
+      properties: { STNAME: "BIHAR" },
+      geometry: { type: "Polygon", coordinates: [[[80, 24], [84, 24], [84, 27], [80, 27], [80, 24]]] },
+    },
+  ], "STNAME", "ASSAM");
+
+  assert.deepEqual(JSON.parse(JSON.stringify(bounds)), [[89, 24], [93, 28]]);
+  assert.equal(featureBounds([], "STNAME", "ASSAM"), null);
+});
+
+test("state filters use published state-name fields and leave unsupported layers unchanged", () => {
+  const filterFor = context.window.atlasMapUtils.stateFilterForVectorLayer;
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(filterFor({ fields: { state_name: "String" } }, "JHARKHAND"))),
+    ["==", ["upcase", ["to-string", ["get", "state_name"]]], "JHARKHAND"],
+  );
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(filterFor({ fields: { STNAME: "String" } }, "JHARKHAND"))),
+    ["==", ["upcase", ["to-string", ["get", "STNAME"]]], "JHARKHAND"],
+  );
+  assert.equal(filterFor({ fields: { district: "String" } }, "JHARKHAND"), null);
+  assert.equal(filterFor({ fields: { state_name: "String" } }, ""), null);
+});
+
+test("country label filters hide India by ISO code without removing state labels", () => {
+  const countryFilter = ["all", ["==", ["get", "class"], "country"], [">=", ["get", "rank"], 3]];
+  const filterFor = context.window.atlasMapUtils.indiaCountryLabelFilter;
+
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(filterFor(countryFilter))),
+    ["all", countryFilter, ["!=", ["get", "iso_a2"], "IN"]],
+  );
+  assert.equal(filterFor(["==", ["get", "class"], "state"]), null);
+  assert.equal(filterFor(["all", countryFilter, ["!=", ["get", "iso_a2"], "IN"]])[2][2], "IN");
 });
 
 test("saved places load from browser storage only when their data is valid", () => {
@@ -51,6 +115,87 @@ test("neutral basemap fallback has no external tile dependencies", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(style.layers.map((layer) => layer.type))), ["background"]);
 });
 
+test("satellite basemap keeps vector place labels above imagery", () => {
+  const labelStyle = {
+    glyphs: "https://tiles.example/fonts/{fontstack}/{range}.pbf",
+    sprite: "https://tiles.example/sprites/map",
+    sources: { places: { type: "vector", url: "https://tiles.example/planet" } },
+    layers: [
+      { id: "land", type: "fill", source: "places" },
+      { id: "place-label", type: "symbol", source: "places", "source-layer": "place" },
+    ],
+  };
+  const style = context.window.atlasMapUtils.satelliteMapStyle(labelStyle);
+
+  assert.equal(style.glyphs, labelStyle.glyphs);
+  assert.equal(style.sprite, labelStyle.sprite);
+  assert.deepEqual(JSON.parse(JSON.stringify(style.layers.map((layer) => layer.id))), [
+    "atlas-satellite",
+    "place-label",
+  ]);
+  assert.deepEqual(JSON.parse(JSON.stringify(style.sources.places)), labelStyle.sources.places);
+  assert.throws(() => context.window.atlasMapUtils.satelliteMapStyle({
+    ...labelStyle,
+    sources: {},
+  }), /Satellite label source "places" is missing/);
+});
+
+test("satellite labels exclude the India country label but preserve state labels", () => {
+  const country = {
+    id: "label_country_1",
+    type: "symbol",
+    source: "places",
+    "source-layer": "place",
+    filter: ["all", ["==", ["get", "class"], "country"]],
+  };
+  const state = {
+    id: "label_state",
+    type: "symbol",
+    source: "places",
+    "source-layer": "place",
+    filter: ["all", ["==", ["get", "class"], "state"]],
+  };
+  const style = context.window.atlasMapUtils.satelliteMapStyle({
+    glyphs: "https://tiles.example/fonts/{fontstack}/{range}.pbf",
+    sources: { places: { type: "vector", url: "https://tiles.example/planet" } },
+    layers: [country, state],
+  });
+
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(style.layers[1].filter)),
+    ["all", country.filter, ["!=", ["get", "iso_a2"], "IN"]],
+  );
+  assert.deepEqual(JSON.parse(JSON.stringify(style.layers[2].filter)), state.filter);
+});
+
+test("major city labels are allowed through collisions only at close zoom", () => {
+  const layer = {
+    id: "label_city",
+    type: "symbol",
+    layout: { "text-field": ["get", "name"] },
+  };
+  const adjusted = context.window.atlasMapUtils.majorPlaceLabelStyle(layer);
+  const closeZoom = ["step", ["zoom"], false, 12, true];
+
+  assert.deepEqual(JSON.parse(JSON.stringify(adjusted.layout["text-allow-overlap"])), closeZoom);
+  assert.deepEqual(JSON.parse(JSON.stringify(adjusted.layout["text-ignore-placement"])), closeZoom);
+  assert.equal(context.window.atlasMapUtils.majorPlaceLabelStyle({ id: "label_road", layout: {} }).id, "label_road");
+});
+
+test("neighborhood, village and town labels get priority at local zoom", () => {
+  const closeZoom = ["step", ["zoom"], false, 11.5, true];
+  for (const id of ["label_other", "label_village", "label_town"]) {
+    const adjusted = context.window.atlasMapUtils.localPlaceLabelStyle({
+      id,
+      type: "symbol",
+      layout: { "text-field": ["get", "name"] },
+    });
+    assert.deepEqual(JSON.parse(JSON.stringify(adjusted.layout["text-allow-overlap"])), closeZoom);
+    assert.deepEqual(JSON.parse(JSON.stringify(adjusted.layout["text-ignore-placement"])), closeZoom);
+  }
+  assert.equal(context.window.atlasMapUtils.localPlaceLabelStyle({ id: "label_state", layout: {} }).id, "label_state");
+});
+
 test("map overlay styles cover polygon, line and point vector layers", () => {
   const styles = context.createOverlayLayers([{ id: "districts" }, { id: "facilities" }]);
   assert.equal(styles.length, 6);
@@ -64,15 +209,89 @@ test("map overlay styles cover polygon, line and point vector layers", () => {
   );
 });
 
+test("school overlays show school names as zoom-dependent point labels", () => {
+  const [fill, line, point, label] = context.createOverlayLayers([{
+    id: "schools",
+    fields: { school_nam: "String" },
+  }]);
+
+  assert.deepEqual(
+    JSON.parse(JSON.stringify([fill.type, line.type, point.type, label.type])),
+    ["fill", "line", "circle", "symbol"],
+  );
+  assert.equal(label.minzoom, 9.5);
+  assert.deepEqual(JSON.parse(JSON.stringify(label.layout["text-field"])), ["get", "school_nam"]);
+});
+
+test("school geometry stays below basemap labels while school names remain above", () => {
+  const additions = [];
+  const map = {
+    addSource() {},
+    getStyle: () => ({ layers: [{ id: "road-label", type: "symbol" }] }),
+    addLayer: (layer, beforeId) => additions.push({ layer, beforeId }),
+    getSource: () => null,
+    getLayer: () => null,
+    removeSource() {},
+    removeLayer() {},
+  };
+  const protocol = { add() {} };
+  context.installVectorOverlay(map, protocol, {
+    archive: {},
+    tileUrl: "https://data.example/schools.pmtiles",
+    metadata: { vector_layers: [{ id: "schools", fields: { school_nam: "String" } }] },
+    sourceId: "schools",
+    color: "#645de2",
+  });
+
+  assert.ok(additions.filter(({ layer }) => layer.type !== "symbol")
+    .every(({ beforeId }) => beforeId === "road-label"));
+  assert.ok(additions.filter(({ layer }) => layer.type === "symbol")
+    .every(({ beforeId }) => beforeId === undefined));
+});
+
+test("school details combine UDISE attributes with nearby LGD village data", () => {
+  const details = context.window.atlasMapUtils.schoolFeatureDetails({
+    properties: {
+      school_nam: "UPG PS KUDRA",
+      selectedvillage: null,
+      selectedtaluka: null,
+      district_n: "LATEHAR",
+      state_name: "JHARKHAND",
+      udise_sch_: "20220207001",
+    },
+  }, {
+    properties: {
+      lgd_name: "Kudra",
+      block_name: "CHANDWA",
+      dtname_now: "Latehar",
+      stname: "JHARKHAND",
+    },
+  });
+
+  assert.deepEqual(JSON.parse(JSON.stringify(details)), {
+    name: "UPG PS KUDRA",
+    village: "Kudra",
+    block: "Chandwa",
+    district: "Latehar",
+    state: "Jharkhand",
+    udise: "20220207001",
+  });
+});
+
 test("multiple vector overlays can be independently toggled and removed", () => {
   const sources = new Map();
   const layers = new Map();
   const visibility = new Map();
+  const layerInsertions = [];
   const map = {
     addSource: (id, source) => sources.set(id, source),
     getSource: (id) => sources.get(id),
     removeSource: (id) => sources.delete(id),
-    addLayer: (layer) => layers.set(layer.id, layer),
+    getStyle: () => ({ layers: [{ id: "basemap-place-label", type: "symbol" }] }),
+    addLayer: (layer, beforeId) => {
+      layers.set(layer.id, layer);
+      layerInsertions.push({ id: layer.id, beforeId });
+    },
     getLayer: (id) => layers.get(id),
     removeLayer: (id) => layers.delete(id),
     setLayoutProperty: (id, property, value) => visibility.set(id, [property, value]),
@@ -103,6 +322,7 @@ test("multiple vector overlays can be independently toggled and removed", () => 
   assert.equal(sources.size, 2);
   assert.equal(layers.size, 6);
   assert.notEqual(stylesA[0].id, stylesB[0].id);
+  assert.ok(layerInsertions.every((layer) => layer.beforeId === "basemap-place-label"));
   context.setVectorOverlayVisible(map, stylesA, false);
   assert.deepEqual(JSON.parse(JSON.stringify(visibility.get(stylesA[0].id))), ["visibility", "none"]);
   context.uninstallVectorOverlay(map, protocol, {

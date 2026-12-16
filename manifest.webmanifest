@@ -1,9 +1,9 @@
 {
-  "id": "./map.html",
-  "name": "Atlas — Personal Map",
+  "id": "./",
+  "name": "Atlas",
   "short_name": "Atlas",
   "description": "Explore map layers and save places with personal notes.",
-  "start_url": "./map.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

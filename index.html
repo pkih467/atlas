@@ -2,55 +2,87 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f9">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Atlas">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Atlas — India's open geo data</title>
-  <meta name="description" content="Explore India's open geospatial layers, filter metadata and download datasets.">
+  <title>Atlas</title>
+  <meta name="description" content="Explore open map layers and save places with personal notes on an interactive map.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
   <link rel="icon" href="favicon.svg">
 </head>
-<body>
+<body class="map-app">
   <header class="nav">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
     <nav aria-label="Main navigation">
-      <a class="active" href="index.html">Layers</a>
-      <a href="map.html">Map</a>
+      <div class="map-toolbar">
+        <button id="reset-map" class="secondary-button icon-button" type="button" aria-label="Reset map" title="Reset map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.64 6.36M3 4v7h7"/></svg>
+        </button>
+        <button id="toggle-satellite" class="secondary-button icon-button" type="button" aria-label="Satellite view" title="Satellite view off" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 8 3 3-4 4-3-3 4-4Z"/><path d="M8.5 10.5 5 7l2-2 3.5 3.5M14.5 15.5 18 19l2-2-3.5-3.5M4 4l1 1m15 15 1 1"/></svg>
+        </button>
+        <button id="add-place" class="secondary-button icon-button" type="button" aria-label="Pin a place" title="Pin a place" aria-pressed="false" disabled>
+          <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <svg class="cancel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button id="refresh-catalog" class="secondary-button icon-button" type="button" aria-label="Refresh catalog" title="Refresh catalog" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.64 7.64A8 8 0 0 1 19.3 12M4.7 12a8 8 0 0 0 13.66 4.36"/></svg>
+        </button>
+      </div>
+      <a class="active" href="index.html">MAP</a>
     </nav>
   </header>
-  <main>
-    <section class="hero hero-compact">
-      <p class="eyebrow">GEO DATA · INDIA</p>
-    </section>
+  <main class="map-page">
+    <div class="map-explorer">
+      <aside class="map-sidebar" aria-label="Map layer controls">
+        <details class="sidebar-panel available-panel">
+          <summary>Layers</summary>
+          <div class="sidebar-panel-content">
+            <label class="field">Search catalog <input id="map-layer-search" type="search" placeholder="Name, category or source"></label>
+            <p id="catalog-status" class="inline-status" role="status" hidden></p>
+            <div id="available-layers" class="available-layers"></div>
+          </div>
+        </details>
+        <details class="sidebar-panel saved-places-section">
+          <summary>Pins <span id="saved-place-count">0</span></summary>
+          <div class="sidebar-panel-content">
+            <p class="inline-status">Choose “Pin a place,” then click the map. Places and notes are saved in this browser.</p>
+            <form id="saved-place-form" class="place-form" hidden>
+              <h3 id="place-form-heading">New saved place</h3>
+              <label class="field">Place name <input id="place-name" name="name" type="text" maxlength="100" required></label>
+              <label class="field">Notes <textarea id="place-notes" name="notes" rows="3" maxlength="2000" placeholder="Add a note about this place"></textarea></label>
+              <p id="place-coordinates" class="inline-status"></p>
+              <div class="form-actions">
+                <button id="save-place" class="primary-button" type="submit">Save place</button>
+                <button id="cancel-place" class="secondary-button" type="button">Cancel</button>
+              </div>
+            </form>
+            <div id="saved-places" aria-live="polite">
+              <p class="inline-status">No saved places yet.</p>
+            </div>
+          </div>
+        </details>
+      </aside>
 
-    <section class="toolbar" aria-label="Catalog controls">
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
-        <input id="search" type="search" placeholder="Search layers, sources and descriptions" autocomplete="off">
-      </label>
-      <div id="filters" class="filters"></div>
-    </section>
-
-    <section aria-labelledby="results-heading">
-      <div class="section-heading">
-        <h2 id="results-heading">Layers</h2>
-        <span id="result-count"></span>
-      </div>
-      <p id="catalog-status" class="catalog-status" role="status">Loading catalog…</p>
-      <div id="catalog" class="catalog"></div>
-      <div id="empty-state" class="empty" hidden>No matching layers found.</div>
-    </section>
-
+      <section class="map-workspace" aria-label="Interactive map">
+        <p id="explorer-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">Loading basemap…</p>
+        <div id="explorer-map" role="application" aria-label="Interactive map showing selected layers"></div>
+        <details class="map-attribution">
+          <summary id="map-attribution-label" aria-label="Map attribution" title="Map attribution">© OpenStreetMap</summary>
+          <p id="map-basemap-credit" class="map-basemap-credit">MapLibre · OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors · India boundary: LGD via BharatAtlas (CC0 / CC BY 4.0) · © Layer data providers</p>
+        </details>
+      </section>
+    </div>
   </main>
-  <footer>
-    <span>Atlas · personal map</span>
-    <div><a href="map.html">Map Explorer</a><a href="index.html">Layers</a></div>
-  </footer>
-  <script src="app.js" defer></script>
+  <script src="node_modules/maplibre-gl/dist/maplibre-gl.js" defer></script>
+  <script src="node_modules/pmtiles/dist/pmtiles.js" defer></script>
+  <script src="map-view.js" defer></script>
+  <script src="map-explorer.js" defer></script>
   <script src="pwa.js" defer></script>
 </body>
 </html>

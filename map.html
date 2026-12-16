@@ -4,99 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f6f7f9">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Atlas">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Map explorer — Atlas</title>
-  <meta name="description" content="Explore open map layers and save places with personal notes on an interactive map.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
+  <title>Atlas</title>
   <link rel="icon" href="favicon.svg">
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Layers</a>
-      <a class="active" href="map.html">Map</a>
-    </nav>
-  </header>
-  <main class="map-page">
-    <div class="map-page-heading">
-      <div>
-        <p class="eyebrow">INTERACTIVE MAP</p>
-        <h1>Explore layers together.</h1>
-        <p class="lead">Add as many vector layers as you need, toggle their sublayers, zoom from India-wide to local detail, click features to inspect them, and pin places with personal notes.</p>
-      </div>
-      <button id="reset-map" class="secondary-button" type="button">Reset map</button>
-    </div>
-    <details class="install-help">
-      <summary>Add Atlas to your iPhone or iPad Home Screen</summary>
-      <ol>
-        <li>Open this HTTPS page in Safari, not inside another app.</li>
-        <li>Tap Share, scroll the share sheet if needed, then choose <strong>Add to Home Screen</strong>.</li>
-        <li>Keep the name “Atlas” and tap <strong>Add</strong>. If shown, enable <strong>Open as Web App</strong>.</li>
-      </ol>
-      <p>The Atlas icon opens the map in its own app-style window. Your saved places stay in this browser on this device.</p>
-    </details>
-
-    <div class="map-explorer">
-      <aside class="map-sidebar" aria-label="Map layer controls">
-        <section>
-          <h2>Available layers</h2>
-          <label class="field">Search catalog <input id="map-layer-search" type="search" placeholder="Name, category or source"></label>
-          <p id="available-count" class="inline-status" role="status">Loading catalog…</p>
-          <div id="available-layers" class="available-layers"></div>
-        </section>
-        <section class="selected-section">
-          <h2>On the map <span id="selected-count">0</span></h2>
-          <p class="inline-status">Toggle a layer or any of its sublayers. Only PMTiles vector data is streamed.</p>
-          <div id="selected-layers" aria-live="polite">
-            <p class="inline-status">Choose a layer above to add it to the map.</p>
-          </div>
-        </section>
-        <section class="saved-places-section">
-          <h2>Saved places <span id="saved-place-count">0</span></h2>
-          <p class="inline-status">Choose “Pin a place,” then click the map. Places and notes are saved in this browser.</p>
-          <form id="saved-place-form" class="place-form" hidden>
-            <h3 id="place-form-heading">New saved place</h3>
-            <label class="field">Place name <input id="place-name" name="name" type="text" maxlength="100" required></label>
-            <label class="field">Notes <textarea id="place-notes" name="notes" rows="3" maxlength="2000" placeholder="Add a note about this place"></textarea></label>
-            <p id="place-coordinates" class="inline-status"></p>
-            <div class="form-actions">
-              <button id="save-place" class="primary-button" type="submit">Save place</button>
-              <button id="cancel-place" class="secondary-button" type="button">Cancel</button>
-            </div>
-          </form>
-          <div id="saved-places" aria-live="polite">
-            <p class="inline-status">No saved places yet.</p>
-          </div>
-        </section>
-      </aside>
-
-      <section class="map-workspace" aria-label="Interactive map">
-        <div class="map-toolbar">
-          <button id="add-place" class="secondary-button" type="button" disabled>Pin a place</button>
-          <button id="refresh-catalog" class="secondary-button" type="button" disabled>Refresh catalog</button>
-          <button id="fit-india" class="secondary-button" type="button">India view</button>
-          <button id="fit-selected" class="secondary-button" type="button">Fit selected</button>
-          <label class="map-zoom-control" for="map-zoom">
-            Zoom <input id="map-zoom" type="range" min="2" max="18" step="0.1" value="3.8">
-            <output id="map-zoom-value" for="map-zoom">3.8</output>
-          </label>
-        </div>
-        <p id="explorer-status" class="inline-status" role="status">Loading basemap…</p>
-        <div id="explorer-map" role="application" aria-label="Interactive map showing selected layers"></div>
-        <p class="map-basemap-credit">Basemap © OpenStreetMap contributors · OpenFreeMap</p>
-      </section>
-    </div>
-  </main>
-  <script src="node_modules/maplibre-gl/dist/maplibre-gl.js" defer></script>
-  <script src="node_modules/pmtiles/dist/pmtiles.js" defer></script>
-  <script src="map-view.js" defer></script>
-  <script src="map-explorer.js" defer></script>
-  <script src="pwa.js" defer></script>
+  <p>Opening <a href="./">Atlas</a>…</p>
+  <script>
+    window.location.replace(`./${window.location.search}${window.location.hash}`);
+  </script>
 </body>
 </html>

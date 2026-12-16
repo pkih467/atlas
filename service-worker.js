@@ -1,14 +1,18 @@
-const CACHE_NAME = "atlas-pwa-v2";
+const CACHE_NAME = "atlas-pwa-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./layers.html",
   "./map.html",
   "./styles.css",
   "./app.js",
   "./map-view.js",
   "./map-explorer.js",
+  "./view.html",
+  "./view.js",
   "./pwa.js",
   "./data/catalog.json",
+  "./data/india-map-mask.geojson",
   "./favicon.svg",
   "./manifest.webmanifest",
   "./icons/atlas.svg",
@@ -23,7 +27,7 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    await cache.addAll(APP_SHELL.map((path) => new Request(path, { cache: "reload" })));
     await self.skipWaiting();
   })());
 });
@@ -54,7 +58,7 @@ self.addEventListener("fetch", (event) => {
         return response;
       } catch {
         const cachedPage = await caches.match(request, { ignoreSearch: true })
-          || await caches.match("./map.html");
+          || await caches.match("./index.html");
         return cachedPage || new Response("Atlas is offline and this page is not cached.", {
           status: 503,
           headers: { "content-type": "text/plain; charset=utf-8" },
