@@ -693,7 +693,7 @@ function fitToIndia() {
     : 16;
   const camera = map.cameraForBounds(INDIA_BOUNDS, { padding, maxZoom: 22 });
   camera.zoom += 0.07;
-  const shiftedCenter = [camera.center.lng, camera.center.lat - 1.0];
+  const shiftedCenter = [camera.center.lng, camera.center.lat + 1.0];
   map.easeTo({
     ...camera,
     center: shiftedCenter,
