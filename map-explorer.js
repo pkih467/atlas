@@ -695,6 +695,7 @@ function fitToIndia() {
   camera.zoom += 0.07;
   map.easeTo({
     ...camera,
+    offset: [0, -22],
     duration: 500,
   });
 }
