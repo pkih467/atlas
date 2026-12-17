@@ -375,3 +375,7 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
   .map-app .saved-place-actions .secondary-button,
   .map-app .place-popup-actions .secondary-button { min-height: 44px; padding: 10px; }
 }
+
+/* Right-angle tool cluster in the map's top-right corner */
+.map-app .map-toolbar { position: absolute; top: 8px; right: 8px; z-index: 5; margin: 0; background: rgb(255 255 255 / 92%); border: 1px solid var(--ink); border-radius: 4px; }
+.map-app #explorer-map .maplibregl-ctrl-top-right { top: 56px; right: 8px; }
