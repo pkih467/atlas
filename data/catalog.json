@@ -617,7 +617,7 @@
       "source": "LGD",
       "category": "people",
       "realm": "ground",
-      "rows": 543,
+      "rows": 545,
       "provenance": "curated",
       "licence": "CC0-1.0",
       "attribution": {
@@ -630,27 +630,27 @@
           "url": "https://github.com/yashveeeeeeer/india-geodata"
         }
       },
-      "notes": "Lok Sabha constituencies: 543 polygons covering the entire country. Latest delimitation.",
+      "notes": "Lok Sabha constituencies from the Local Government Directory (LGD), as mirrored by yashveeeeeeer/india-geodata, with corrections (source and note on each row say what changed): Andhra Pradesh's seats renumbered 1 to 25 from the pre-2014 18 to 42; Assam's 14 seats of the 2023 delimitation and Jammu and Kashmir's 5 and Ladakh's 1 of the 2022 delimitation (Shijith P. K., 2024_maps_supplement, Unlicense, traced from ECI press-note maps); Dadra and Nagar Haveli and Daman and Diu under the Union Territory merged in 2020. 543 seats; 2 shapes that are not a seat (areas outside Indian administration) are kept with is_seat false. The traced shapes are approximate map references, not surveys.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.535f5e16.parquet",
-          "bytes": 23021399
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.d813855d.parquet",
+          "bytes": 22744342
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.pmtiles",
-          "bytes": 10788391
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.4f346d03.pmtiles",
+          "bytes": 8153184
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.geojson",
-          "bytes": 89088511
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.55fe755b.geojson",
+          "bytes": 87070456
         },
         "kml": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.kml",
-          "bytes": 70142905
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.ff502d12.kml",
+          "bytes": 68668638
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.shp.zip",
-          "bytes": 38264818
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Parliament_Constituencies.ba20f45b.shp.zip",
+          "bytes": 37173360
         }
       },
       "schema_url": "/api/v1/layers/lgd_parliament/schema",
@@ -664,7 +664,7 @@
       "source": "LGD",
       "category": "people",
       "realm": "ground",
-      "rows": 4177,
+      "rows": 4130,
       "provenance": "curated",
       "licence": "CC0-1.0",
       "attribution": {
@@ -677,27 +677,27 @@
           "url": "https://github.com/yashveeeeeeer/india-geodata"
         }
       },
-      "notes": "State legislative assembly constituencies. Polygons keyed by ST_CODE.",
+      "notes": "State legislative assembly constituencies from the Local Government Directory (LGD), as mirrored by yashveeeeeeer/india-geodata, with corrections where ECI's rosters or a newer delimitation show it out of date (source and note on each row say what changed): Andhra Pradesh's pre-2014 seats split into Telangana (1 to 119) and today's Andhra Pradesh numbers (1 to 175); Assam's 126 seats of the 2023 delimitation, from ECI's 2026 results map (GeoJSON by saisantoshv3, via india-geodata); Jammu and Kashmir's 90 seats of the 2022 delimitation (Shijith P. K., 2024_maps_supplement, Unlicense, traced from NIC and CEO J&K maps; Lok Sabha seat by largest overlap); Indore 1 to 5 from ECI's 2023 results map (the source has Indore-1 covering all five); Tamil Nadu 70 named Gingee. Gujarat's Ahmedabad (45 to 56) and Surat (160 to 167) city seats are not split in any open source: Ellisbridge (44) and Surat East (159) each cover them, and say so. Seats the source draws in several shapes are joined, one row per seat; 28 shapes that are not a seat (sea, creeks, the Rann of Kutch, areas outside Indian administration, district outlines) are kept with is_seat false. status \"Pre delimitation\" marks states whose 2008 delimitation was deferred (Arunachal Pradesh, Jharkhand, Manipur, Nagaland). The ECI and traced shapes are approximate map references, not surveys, and may overlap LGD's neighbouring seats slightly at the seams.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.5fdeda70.parquet",
-          "bytes": 41915941
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.a8609081.parquet",
+          "bytes": 45294784
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.pmtiles",
-          "bytes": 24419884
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.799e181d.pmtiles",
+          "bytes": 17635790
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.geojson",
-          "bytes": 169311020
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.95743b78.geojson",
+          "bytes": 193875739
         },
         "kml": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.kml",
-          "bytes": 135638842
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.de070b6a.kml",
+          "bytes": 157850340
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.shp.zip",
-          "bytes": 67986278
+          "url": "https://data.bharatlas.com/electoral/constituencies/LGD_Assembly_Constituencies.be8e1086.shp.zip",
+          "bytes": 70829475
         }
       },
       "schema_url": "/api/v1/layers/lgd_assembly/schema",
@@ -10271,7 +10271,7 @@
       "source": "bharatlas, compiled from the council notifications",
       "category": "boundaries",
       "realm": "ground",
-      "rows": 2146,
+      "rows": 5727,
       "provenance": "curated",
       "licence": "CC0-1.0",
       "attribution": {
@@ -10281,27 +10281,27 @@
         },
         "publisher": null
       },
-      "notes": "Autonomous councils created by state law, outside the Sixth Schedule (the Sixth Schedule councils are in scheduled_areas_sixth). Assam: the Moran (411 villages), Matak (358), Bodo Kachari Welfare (958), Deori (115) and Thengal Kachari (237) councils, from the notifications that list their villages: Social Justice and Empowerment eCF No.246773/770 and No.246718/458 (2026), Tribal Affairs (Plain) ECF No.513453/302 (22 May 2025), WPT&BC TAD/BC/615/2018/171 (22 June 2022) and TAD/BC/16/09/40 (21 April 2010, as used for the 2022 election). Manipur: the six Autonomous District Councils under the Manipur (Hill Areas) District Councils Act, 1971, drawn by the hill districts they serve and the districts carved from them in 2016. West Bengal: the Gorkhaland Territorial Administration (West Bengal Act 20 of 2011), drawn by its hill sub-divisions and the 18 Siliguri mouzas the Act names. Mizoram: the Sinlung Hills Council, listed by village. Each feature is an LGD village, sub-district or district. In Assam, 1,361 of the 2,079 listed villages are notified only in part (where the community lives); part is true for them and the whole village is drawn, so the drawn area is larger than the council's. Each listed village is looked up in LGD's village list of 6 December 2026 (today's names and circles) and drawn by its LGD code; failing that, by its name among the 2011 Census villages LGD's boundaries carry (matched_in says which; match says how: exact, exact_alias for a name in brackets, exact_in_circle, fuzzy or close_in_circle, the last two only with the same village numbers and first letter). 856 of the 2,079 are drawn. 397 more are in LGD's list (their LGD code is given) but LGD has no boundary for them: its boundary layer covers about 55% of Assam's villages. The rest (villages LGD does not list under that name, municipal wards, forest villages) and all Mizoram villages (no LGD boundaries) are rows without geometry; why_unmapped says why. Not yet included: the Rabha Hasong, Mising and Sonowal Kachari councils (their lists are scanned gazettes), and the Tiwa and Kamatapur councils (no list published online). A compilation for reference, not a legal record: the notifications prevail.",
+      "notes": "Autonomous councils created by state law, outside the Sixth Schedule (the Sixth Schedule councils are in scheduled_areas_sixth). Assam, from the notifications that list each council's villages: Moran (411 villages, Social Justice and Empowerment eCF No.246773/770 (2026)); Matak (358 villages, Social Justice and Empowerment eCF No.246718/458 (2026)); Bodo Kachari Welfare (958 villages, Tribal Affairs (Plain) ECF No.513453/302 (22 May 2025)); Mising (1,573 villages, Tribal Affairs (Plain) ECF No.293103/1076 (10 January 2025) as modified by E 293103/1224 (28 July 2026, two villages deleted), E 293103/1284 and E 293103/1285 (3 September 2026, two villages moved); E 293103/1215 (21 July 2026) is cited but not published in the gazette archive, so not applied); Sonowal Kachari (701 villages, Tribal Affairs (Plain) ECF No.292611/545 (6 September 2024) as modified by ECF No.292711/651 (27 December 2024)); Deori (115 villages, WPT&BC TAD/BC/615/2018/171 (22 June 2022)); Thengal Kachari (237 villages, TAD/BC/16/09/40 (21 April 2010, as used for the 2022 election)); Rabha Hasong (779 villages, Assam Gazette No.192, TAD/BC/135/2005/10 (17 May 2005, core area)); Tiwa (528 villages, Assam Gazette No.191, TAD/BC/134/2005/16 (17 May 2005, core and satellite areas) and the villages Tribal Affairs (Plain) E.340223/313 (3 August 2024) adds). The Mising, Sonowal Kachari, Rabha Hasong and Tiwa lists are scanned gazettes, read from the page images. Manipur: the six Autonomous District Councils under the Manipur (Hill Areas) District Councils Act, 1971, drawn by the hill districts they serve and the districts carved from them in 2016. West Bengal: the Gorkhaland Territorial Administration (West Bengal Act 20 of 2011), drawn by its hill sub-divisions and the 18 Siliguri mouzas the Act names. Mizoram: the Sinlung Hills Council, listed by village. Each feature is an LGD village, sub-district or district. In Assam, 2,351 of the 5,660 listed villages are notified only in part (where the community lives); part is true for them and the whole village is drawn, so the drawn area is larger than the council's. Each listed village is looked up in LGD's village list of 6 December 2026 (today's names and circles) and drawn by its LGD code; failing that, by its name among the 2011 Census villages LGD's boundaries carry (matched_in says which; match says how: exact, exact_alias for a name in brackets, exact_in_circle, fuzzy or close_in_circle, the last two only with the same village numbers, first letter and kind of village (N.C., tea estate, forest village); near_neighbours for a near spelling or shared name settled by place, the one best-spelled candidate among the villages already drawn in its constituency or circle). 3,030 of the 5,660 are drawn. 1,194 more are in LGD's list (their LGD code is given) but LGD has no boundary for them: its boundary layer covers about 55% of Assam's villages. The rest (villages LGD does not list under that name, municipal wards, forest villages) and all Mizoram villages (no LGD boundaries) are rows without geometry; why_unmapped says why. Not yet included: the Kamatapur council (no village list notified). A compilation for reference, not a legal record: the notifications prevail.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.a17bf521.parquet",
-          "bytes": 1004268
+          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.72745e67.parquet",
+          "bytes": 1971951
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.03a48765.pmtiles",
-          "bytes": 453299
+          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.3b1f0e05.pmtiles",
+          "bytes": 1146503
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.c3717778.geojson",
-          "bytes": 4109039
+          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.30ec4427.geojson",
+          "bytes": 10016029
         },
         "kml": {
-          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.041fd1eb.kml",
-          "bytes": 4445718
+          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.6ec502f9.kml",
+          "bytes": 11401478
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.6b168513.shp.zip",
-          "bytes": 1086535
+          "url": "https://data.bharatlas.com/boundaries/autonomous-councils/autonomous_councils.71c3b71e.shp.zip",
+          "bytes": 2336459
         }
       },
       "schema_url": "/api/v1/layers/autonomous_councils/schema",
@@ -10320,7 +10320,7 @@
       "source": "bharatlas, compiled from the Ministry of Tribal Affairs and state tribal department lists",
       "category": "boundaries",
       "realm": "ground",
-      "rows": 4517,
+      "rows": 7064,
       "provenance": "curated",
       "licence": "CC0-1.0",
       "attribution": {
@@ -10330,34 +10330,34 @@
         },
         "publisher": null
       },
-      "notes": "Integrated Tribal Development Agencies and Projects (ITDA, ITDP), and the Modified Area Development Approach (MADA) pockets and clusters of the Tribal Sub Plan. Every ITDP/ITDA in the Ministry of Tribal Affairs' State wise ITDP / ITDA Area Statement (as on 1.6.2016; still the list a 2023 Ministry of Food Processing Industries letter cites) is drawn by the district or districts it works in, with the number of blocks, tehsils or mandals it covers (units_listed); a district split since 2016 is drawn as all its successors (match: successor_districts), so a district feature is larger than the agency's blocks. Finer lists replace the district rows where they exist: Odisha's 23 ITDAs by their 121 Tribal Sub Plan blocks (ST and SC Development Department, 2024); Himachal Pradesh's and Rajasthan's ITDPs by the tehsils the statement names; ITDA Eturnagaram (Telangana) by its scheduled and non-scheduled villages (2016 list; scheduled says which); and Rajasthan's 44 MADA pockets (3,258 villages), 11 MADA clusters (159) and the Sahariya area of Baran district (449), joined on the 2011 Census village code from the Tribal Area Development Department's pages, with each village's total and ST population. Assam's 19 ITDPs are counted in the statement but not named, so they are not drawn. No other state publishes its MADA or cluster villages, so they are not drawn. Drawn: 543 of 651 ITDA/ITDP features and 3,332 of 3,866 MADA, cluster and Sahariya villages; the rest are rows without geometry, why_unmapped says why. A compilation for reference, not a legal record: the government lists prevail.",
+      "notes": "Integrated Tribal Development Agencies and Projects (ITDA, ITDP), the Modified Area Development Approach (MADA) pockets and clusters of the Tribal Sub Plan, and the areas of agencies for Particularly Vulnerable Tribal Groups (PVTG); type says which. Each row is a unit an agency works in, drawn by its LGD boundary, and a unit it covers only in part is named (partly). ITDPs are notified by block, so a district is drawn only where an official source makes it the agency's area: Jharkhand's wholly Scheduled districts (Scheduled Areas Order 2007), Maharashtra's district-wide ITDPs, Manipur's, Sikkim's and Karnataka's ITDPs named after their districts, and the Chhattisgarh and Madhya Pradesh ITDPs whose block count is the whole district; a district split since is drawn as its successors. Every other ITDP in the Ministry of Tribal Affairs' Area Statement (as on 1.6.2016) that has no published block list, among them Assam's 19 (2016 ARIAS plan), West Bengal's and Uttar Pradesh's, is listed without geometry (match: district_only) until one is found. Block, mandal, taluka and village lists replace the districts where they exist: Odisha's 23 ITDAs by block (2024); Gujarat's 14 ITDPs by their 53 blocks (the Tribal Development Department's list, matched to LGD by the requester); Kerala's 7 by the blocks in an RTI reply; Andhra Pradesh's ITDAs by the 77 mandals of G.O.Ms.No.16 (2019), Tribal Sub-Plan mandals marked (partly); Telangana's by the Scheduled Area mandals of G.O.Ms.No.89 (2015) and ITDA Eturnagaram by village; Tamil Nadu's 10 by village (Tribal Sub Plan 2015-16); Himachal Pradesh's, Rajasthan's and 12 of Maharashtra's by tehsil or taluka; and parts of Jharkhand, Chhattisgarh and Madhya Pradesh by block. MADA: 184 MADA pockets and clusters drawn: Rajasthan's and Maharashtra's (TRTI Pune) by village, joined on the 2011 Census code, with each village's total and ST population (Maharashtra: the ITDP of each pocket is in source_ref); Odisha's by block (2015-16 list) and Himachal Pradesh's two (Chamba and Bhatiyat blocks), both marked (partly) since a pocket is a group of villages. Andhra Pradesh, Chhattisgarh, Gujarat, Jharkhand, Madhya Pradesh, Uttar Pradesh, West Bengal and Bihar publish only counts, kept as rows without geometry, as are the ITDPs counted in Andaman and Nicobar and in Daman and Diu. PVTG: Rajasthan's Sahariya area by village, Madhya Pradesh's Sahariya and Baiga agencies by district, and Odisha's micro project agencies by block (partly). source_ref names the list behind each row. Drawn: 952 of 1,189 ITDA/ITDP rows, 4,869 of 5,370 MADA rows and 405 of 490 PVTG rows; the rest are rows without geometry, why_unmapped says why. A compilation for reference, not a legal record: the government lists prevail.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.0fec1f40.parquet",
-          "bytes": 12014231
+          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.6669e787.parquet",
+          "bytes": 16770640
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.1eb97164.pmtiles",
-          "bytes": 4765580
+          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.1847c915.pmtiles",
+          "bytes": 5749933
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.9b05dd35.geojson",
-          "bytes": 51971733
+          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.41d4bb25.geojson",
+          "bytes": 67971305
         },
         "kml": {
-          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.4bfbe80f.kml",
-          "bytes": 43885355
+          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.6c6e9e83.kml",
+          "bytes": 58247606
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.09804756.shp.zip",
-          "bytes": 20262437
+          "url": "https://data.bharatlas.com/boundaries/tribal-development-areas/tribal_development_areas.1bb2d265.shp.zip",
+          "bytes": 24716543
         }
       },
       "schema_url": "/api/v1/layers/tribal_development_areas/schema",
       "level_meta": {
         "label": "Tribal development areas (ITDA, ITDP, MADA pockets and clusters)",
         "unit": "areas",
-        "description": "Integrated Tribal Development Agencies and Projects by district, Odisha's by block, and Rajasthan's MADA pockets, clusters and Sahariya area by village."
+        "description": "Integrated Tribal Development Agencies and Projects, MADA pockets and clusters, and PVTG agency areas, by the blocks, mandals, talukas or villages they cover, or by district where that is their notified area."
       },
       "requested_by": {
         "anonymous": true
