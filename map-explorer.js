@@ -1,4 +1,4 @@
-const INDIA_BOUNDS = [[68, 6], [97, 37]];
+const INDIA_BOUNDS = [[68.2, 6.6], [97.35, 36.8]];
 const INDIA_MASK_SOURCE = "atlas-india-mask";
 const INDIA_MASK_FILL = "atlas-india-mask-fill";
 const INDIA_MASK_OUTLINE = "atlas-india-outline";
@@ -689,7 +689,7 @@ function applyVisibility(entry) {
 function fitToIndia() {
   if (!mapReady) return;
   const padding = window.innerWidth > 900
-    ? { top: 32, right: 24, bottom: 32, left: 300 }
+    ? { top: 12, right: 12, bottom: 12, left: 308 }
     : 16;
   const camera = map.cameraForBounds(INDIA_BOUNDS, { padding, maxZoom: 22 });
   map.easeTo({
