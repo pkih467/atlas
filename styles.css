@@ -379,3 +379,25 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
 /* Right-angle tool cluster in the map's top-right corner */
 .map-app .map-toolbar { position: absolute; top: 8px; right: 8px; z-index: 5; margin: 0; background: rgb(255 255 255 / 92%); border: 1px solid var(--ink); border-radius: 4px; }
 .map-app #explorer-map .maplibregl-ctrl-top-right { top: 56px; right: 8px; }
+
+/* Right-angle tool cluster: responsive sizing per screen class */
+
+/* iPad landscape, iPad Air 13", iPad mini landscape (768-1024px) */
+@media (max-width: 1024px) {
+  .map-app .map-toolbar .icon-button { width: 40px; height: 40px; }
+  .map-app .map-toolbar .icon-button svg { width: 17px; height: 17px; }
+  .map-app #explorer-map .maplibregl-ctrl-top-right { top: 56px; right: 8px; }
+}
+
+/* iPhone 16 portrait and narrow phones */
+@media (max-width: 500px) {
+  .map-app .map-toolbar { top: calc(env(safe-area-inset-top, 0px) + 8px); right: 8px; }
+  .map-app .map-toolbar .icon-button { width: 38px; height: 38px; }
+  .map-app .map-toolbar .icon-button svg { width: 16px; height: 16px; }
+  .map-app #explorer-map .maplibregl-ctrl-top-right { top: calc(env(safe-area-inset-top, 0px) + 58px); right: 8px; }
+}
+
+/* 16" Mac and large desktop */
+@media (min-width: 1025px) {
+  .map-app #explorer-map .maplibregl-ctrl-top-right { top: 48px; right: 8px; }
+}
