@@ -401,3 +401,7 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
 @media (min-width: 1025px) {
   .map-app #explorer-map .maplibregl-ctrl-top-right { top: 48px; right: 8px; }
 }
+
+/* MAP label inside the corner tool cluster */
+.map-app .map-toolbar a.active { display: grid; place-items: center; min-width: 44px; height: 28px; padding: 0 10px; color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-decoration: none; }
+.map-app .map-toolbar .icon-button { border-right: 0; }

@@ -81,6 +81,8 @@ const refreshButton = document.querySelector("#refresh-catalog");
 const mapToolbar = document.querySelector(".map-toolbar");
 const explorerMap = document.querySelector("#explorer-map");
 if (mapToolbar && explorerMap) explorerMap.append(mapToolbar);
+const mapLink = document.querySelector('a.active[href="index.html"]');
+if (mapLink) mapToolbar.append(mapLink);
 const addPlaceButton = document.querySelector("#add-place");
 const savedPlacesElement = document.querySelector("#saved-places");
 const savedPlaceCount = document.querySelector("#saved-place-count");
