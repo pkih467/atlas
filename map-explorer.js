@@ -773,8 +773,8 @@ function installIndiaMask() {
 function fitToLayer(entry) {
   if (!mapReady || !entry.bounds) return false;
   const padding = window.innerWidth > 900
-    ? { top: 48, right: 24, bottom: 48, left: 300 }
-    : 48;
+    ? { top: 12, right: 12, bottom: 12, left: 308 }
+    : 12;
   map.fitBounds(entry.bounds, { padding, maxZoom: 12 });
   return true;
 }

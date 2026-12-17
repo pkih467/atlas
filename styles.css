@@ -405,3 +405,10 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
 /* MAP label inside the corner tool cluster */
 .map-app .map-toolbar a.active { display: grid; place-items: center; min-width: 44px; height: 28px; padding: 0 10px; color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 0.4px; text-decoration: none; }
 .map-app .map-toolbar .icon-button { border-right: 0; }
+
+/* Final corner + header + map fill adjustments */
+.map-app .map-toolbar { top: 0; right: 0; margin: 0; border-radius: 0; border-width: 0 0 1px 1px; }
+.map-app #explorer-map .maplibregl-ctrl-top-right { top: 30px; right: 0; }
+.map-app #explorer-map .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 0; border-radius: 0; }
+.map-app .nav { padding-inline-start: 0; margin-inline-start: 0; }
+.map-app .nav > :first-child { margin-inline-start: 8px; padding-inline-start: 0; }
