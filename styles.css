@@ -415,3 +415,10 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
 
 /* Pin corner cluster to the screen's top-right edge, above the map */
 .map-app .map-toolbar { position: fixed; top: 0; right: 0; z-index: 30; border-radius: 0; border-width: 0 0 1px 1px; }
+
+/* Inverted L: zoom column flush below the toolbar, hard against the right edge */
+.map-app #explorer-map .maplibregl-ctrl-top-right { position: fixed; top: 29px; right: 0; left: auto; }
+.map-app #explorer-map .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 900px) {
+  .map-app #explorer-map .maplibregl-ctrl-top-right { top: 45px; }
+}

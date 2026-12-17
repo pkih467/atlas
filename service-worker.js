@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-pwa-v43";
+const CACHE_NAME = "atlas-pwa-v44";
 const APP_SHELL = [
   "./",
   "./index.html",
