@@ -172,9 +172,11 @@ function featureBounds(features, propertyName, propertyValue) {
 function stateFilterForVectorLayer(vectorLayer, stateName) {
   if (!stateName) return null;
   const fields = vectorLayer?.fields ?? {};
-  const stateField = ["state_name", "STNAME"].find((name) => Object.hasOwn(fields, name));
+  const stateField = Object.keys(fields).find(
+    (name) => !/lgd|code|_id$/i.test(name) && /state|stname/i.test(name),
+  );
   if (!stateField) return null;
-  return ["==", ["upcase", ["to-string", ["get", stateField]]], stateName];
+  return ["==", ["upcase", ["to-string", ["get", stateField]]], String(stateName).toUpperCase()];
 }
 
 function hasCountryClassFilter(expression) {
