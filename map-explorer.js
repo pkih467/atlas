@@ -689,7 +689,7 @@ function applyVisibility(entry) {
 function fitToIndia() {
   if (!mapReady) return;
   const padding = window.innerWidth > 900
-    ? { top: 34, right: 12, bottom: 12, left: 308 }
+    ? { top: 56, right: 12, bottom: 12, left: 308 }
     : 16;
   const camera = map.cameraForBounds(INDIA_BOUNDS, { padding, maxZoom: 22 });
   camera.zoom += 0.10;
