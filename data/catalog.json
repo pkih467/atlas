@@ -10569,7 +10569,7 @@
           "url": "https://ckan.indiadataportal.com/dataset/area-production-yield-apy"
         }
       },
-      "notes": "Area, production and yield of crops in each district in 2023-24, from the crop statistics of the Directorate of Economics and Statistics (DES), Ministry of Agriculture and Farmers Welfare, as the India Data Portal of the Indian School of Business publishes them. 2023-24 is the latest year with figures from every state that sends them: 2024-25 has none from Manipur, Meghalaya and Dadra and Nagar Haveli and Daman and Diu. 738 districts have figures. 48 have none, and read \"no\" under reported. Most are new districts, whose crops may still be counted under the district they were made from, or cities. The figures of such an older district still cover its old, larger area, so crop_area_pct_of_land is too high there (Hisar, Bharatpur and Alwar, for example). Blank means not reported. It is not zero. Area is in hectares, production in tonnes and yield in kg per hectare, at harvest weight. We added up the Kharif, Rabi and Summer rows, and worked out the yield from those sums. A field sown twice in the year counts twice in crop_area_ha, so crop_area_pct_of_land can be above 100. It covers 30 field crops. Fruit, vegetables, spices, tea, coffee and coconut are not in it. The 22 crops with 5 lakh hectares or more in the country have their own columns, and the by_year table has all 30. Yields worked out from a few hectares can be odd. Where the source has area but no production, production_missing names the crop. Cotton is lint. The states report cotton, jute and mesta in bales, and the India Data Portal turned them into tonnes (170 kg a bale for cotton, 180 kg for jute and mesta). The by_year table has every row from 2013-14 to 2024-25, as published. The source does not say whether the 2023-24 and 2024-25 figures are final or provisional. Added up for the country, they are within 1% of the ministry's Final Estimates for rice and wheat. For 2016-17 to 2022-23 the district figures add up to more than the ministry's Final Estimates, by 2% to 17% for rice and by 12% to 23% for wheat, so do not compare production in those years with later ones without care. The more_crops table is an older file from 1997-98 to 2022-23 with fruit, vegetables, spices and coconut too. It is as published, and has two traps. Rows with the season \"Total\" repeat the other seasons, so adding all rows counts them twice: they are marked yes under repeats_other_seasons. And its production column always says tonnes, but cotton is in bales of 170 kg, jute and mesta are in bales of 180 kg, and coconut is a number of nuts: true_production_unit gives the real unit. Boundaries are from the lgd_districts layer, matched by LGD code. Yanam and Mahe have no district of their own there, so their few hundred hectares are only in the table. Contains information from Area, Production, Yield (APY), India Data Portal, which is made available under the ODC Attribution License.",
+      "notes": "Area, production and yield of crops in each district in 2023-24, from the crop statistics of the Directorate of Economics and Statistics (DES), Ministry of Agriculture and Farmers Welfare, as the India Data Portal of the Indian School of Business publishes them. 2023-24 is the latest year with figures from every state that sends them: 2024-25 has none from Manipur, Meghalaya and Dadra and Nagar Haveli and Daman and Diu. 738 districts have figures. 48 have none, and read \"no\" under reported. Most are new districts, whose crops may still be counted under the district they were made from, or cities. The figures of such an older district still cover its old, larger area, so crop_area_pct_of_land is too high there (Hisar, Bharatpur and Alwar, for example). Blank means not reported. It is not zero. Area is in hectares, production in tonnes and yield in kg per hectare, at harvest weight. We added up the Kharif, Rabi and Summer rows, and worked out the yield from those sums. A field sown twice in the year counts twice in crop_area_ha, so crop_area_pct_of_land can be above 100. It covers 30 field crops. Fruit, vegetables, spices, tea, coffee and coconut are not in it. The 22 crops with 5 lakh hectares or more in the country have their own columns, and the by_year table has all 30. Yields worked out from a few hectares can be odd. Where the source has area but no production, production_missing names the crop. Cotton is lint. The states report cotton, jute and mesta in bales, and the India Data Portal turned them into tonnes (170 kg a bale for cotton, 180 kg for jute and mesta). The by_year table has every row from 2013-14 to 2024-25, as published. Some production figures cannot be right. They are far too low or too high at the source, and are kept as published: cotton in Gujarat 2021-22 (12,560 tonnes from 22,45,842 hectares), Haryana 2020-21 (310 tonnes from 7,19,860 hectares) and Tamil Nadu 2017-18 (74 tonnes from 1,80,378 hectares). The source does not say whether the 2023-24 and 2024-25 figures are final or provisional. Added up for the country, they are within 1% of the ministry's Final Estimates for rice and wheat. For 2016-17 to 2022-23 the district figures add up to more than the ministry's Final Estimates, by 2% to 17% for rice and by 12% to 23% for wheat, so do not compare production in those years with later ones without care. The more_crops table is an older file from 1997-98 to 2022-23 with fruit, vegetables, spices and coconut too. It is as published, and has two traps. Rows with the season \"Total\" repeat the other seasons, so adding all rows counts them twice: they are marked yes under repeats_other_seasons. And its production column always says tonnes, but cotton is in bales of 170 kg, jute and mesta are in bales of 180 kg, and coconut is a number of nuts: true_production_unit gives the real unit. The yield column has the same trap: for these crops it is bales or nuts per hectare. Some of its older areas cannot be right, and are kept as published (hectares): niger seed in West Bengal 1997-98 (5,08,14,612), potato in West Bengal 1997-98 (1,96,16,403), sunflower in Uttar Pradesh 1997-98 (1,52,22,296), small millets in Maharashtra 2010-11 (45,30,500), tobacco in Tamil Nadu 1998-99 (44,56,753), tobacco in Tamil Nadu 1997-98 (36,55,990), moth in Gujarat 1998-99 (29,45,756), tobacco in Uttarakhand 2014-15 (17,50,767), niger seed in Andhra Pradesh 2016-17 (13,38,018), niger seed in Andhra Pradesh 2018-19 (10,62,308) and potato in Tamil Nadu 1998-99 (10,20,556). In some of its rows the production does not fit the area, so one of the two is wrong at the source: coconut in Karnataka (2020-21); cotton in Gujarat (2021-22), Haryana (2020-21), Tamil Nadu (2017-18), Maharashtra (1997-98); jowar in Haryana (2009-10); maize in Jammu and Kashmir (1998-99); potato in Gujarat (1997-98), Tamil Nadu (1997-98); rice in Jammu and Kashmir (1997-98 and 1998-99); soyabean in Telangana (2002-03); sugarcane in Maharashtra (1997-98). Boundaries are from the lgd_districts layer, matched by LGD code. Yanam and Mahe have no district of their own there, so their few hundred hectares are only in the table. Contains information from Area, Production, Yield (APY), India Data Portal, which is made available under the ODC Attribution License.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/agriculture/crop-apy-districts/Crop_APY_Districts_2023_24.c2c06288.parquet",
@@ -10597,6 +10597,60 @@
         "label": "Crop area, production and yield by district (2023-24)",
         "unit": "districts",
         "description": "What each district grew in 2023-24: area, production and yield of 22 main crops, from the crop statistics of the Ministry of Agriculture. Tables beside the map hold every year from 1997-98 to 2024-25."
+      }
+    },
+    {
+      "id": "bengaluru_lake_drain_buffers",
+      "level": "bengaluru_lake_drain_buffers",
+      "source": "K-GIS, KSRSAC, KLCDA/EMPRI",
+      "category": "water",
+      "realm": "ground",
+      "rows": 32055,
+      "provenance": "curated",
+      "licence": "K-GIS terms",
+      "attribution": {
+        "primary": {
+          "name": "K-GIS and KSRSAC, Government of Karnataka; KLCDA/EMPRI and OpenCity; India-WRIS",
+          "url": "https://kgis.ksrsac.in/kgis/"
+        },
+        "publisher": {
+          "name": "bharatlas",
+          "url": "https://bharatlas.com"
+        }
+      },
+      "notes": "A guide, not proof. A licensed surveyor and the survey office have the final word on any plot. 2,549 lakes and 6,478 drain plots of Bengaluru Urban district. How to read it: check the whole plot, not one point. \"Lake buffer\" and \"Drain buffer\" are drawn from survey plots, by the widths in the rules. The rules allow no building there, except public works with approval. \"Possible drain buffer\" is beside a drain on the 2022 map that has no survey plot. The drain rule speaks of drains in the revenue records, so it may not apply there. \"Get it checked\" is where a buffer, or a wider one, may apply. 4,476 of the 6,478 drain plots have no known class, mostly because the 2022 map covers only the city, so no buffer is drawn beside them, only \"Get it checked\" up to 15 m. \"Not known\" is where survey plots are missing, a recorded lake or mapped water is not drawn, or a river runs. A place with none of these is not proved safe. Lakes: Karnataka Act 19 of 2026, in force from 18 February 2026, sets the buffer by the area of the lake in the revenue records: none up to 0.05, 1 m up to 0.10, 3 m up to 1, 6 m up to 10, 12 m up to 25, 24 m up to 100 and 30 m above that. The Act gives these sizes \"in acre/gunta\" and does not explain it; they are read as acres here, which never gives a narrower buffer. Drains: notification UDD 468 MNJ 2025(E) of 15 October 2025 sets 15 m on each side of a primary drain, 10 m for a secondary and 5 m for a tertiary one, from the edge of the drain in the revenue records. Both rules have been challenged in court. When last checked, on 25 December 2026, no order stopping either was found. How it is made: lakes and drains are the plots marked as tank, stream or canal in the K-GIS survey maps (copy by ramSeraph/indian_cadastrals). The class of a drain is from the KSRSAC storm water drains map of 2022, and the recorded areas and names of lakes are from the lake inventory of KLCDA/EMPRI (2018), both on OpenCity as public domain. Where the drawn and recorded areas of a lake differ, the wider buffer is used. For 16 lakes the official area on the 2015 lake survey sheets of the Survey Department is used. Mapped water is from India-WRIS. Columns: buffer_m is the buffer drawn and check_m the widest that may apply, in metres from the edge drawn. sure is how sure the answer is (good, fair or doubtful) and why gives the reason. acres is measured from the plots; for \"Not known\" it is the recorded area of the lake or the area of the mapped water. survey_numbers gives the LGD village code and survey number of each plot. A drain with basis \"mapped line\" has no survey plot: its buffer starts from the middle of the drain, so it may be too narrow, and its check_m adds half the likely width of the drain. Edges are kept to within 10 cm. K-GIS allows no commercial use of its data, so this layer is for non-commercial use only.",
+      "downloads": {
+        "parquet": {
+          "url": "https://data.bharatlas.com/water/bengaluru-lake-drain-buffers/Bengaluru_Lake_Drain_Buffers.00c3ab06.parquet",
+          "bytes": 34433146
+        },
+        "pmtiles": {
+          "url": "https://data.bharatlas.com/water/bengaluru-lake-drain-buffers/Bengaluru_Lake_Drain_Buffers.92b701de.pmtiles",
+          "bytes": 17583485
+        },
+        "geojson": {
+          "url": "https://data.bharatlas.com/water/bengaluru-lake-drain-buffers/Bengaluru_Lake_Drain_Buffers.d03abdff.geojson",
+          "bytes": 146031046
+        },
+        "kml": {
+          "url": "https://data.bharatlas.com/water/bengaluru-lake-drain-buffers/Bengaluru_Lake_Drain_Buffers.48e131a2.kml",
+          "bytes": 136541279
+        },
+        "shapefile": {
+          "url": "https://data.bharatlas.com/water/bengaluru-lake-drain-buffers/Bengaluru_Lake_Drain_Buffers.b0c819e7.shp.zip",
+          "bytes": 31092883
+        }
+      },
+      "schema_url": "/api/v1/layers/bengaluru_lake_drain_buffers/schema",
+      "level_meta": {
+        "label": "Lake and drain buffers, Bengaluru (2026)",
+        "unit": "areas",
+        "description": "Lakes and storm water drains (rajakaluve) of Bengaluru Urban with the no-build buffer the law sets for each, and where a wider one may apply or the answer is not known. A guide, not proof."
+      },
+      "non_commercial": true,
+      "licence_notice": "Non-commercial use only: this layer's licence does not allow commercial use. Check its licence before using it in a product, for a client or in paid work.",
+      "requested_by": {
+        "name": "Subbaiah TS"
       }
     }
   ]
