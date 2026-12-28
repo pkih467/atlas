@@ -1221,15 +1221,15 @@
           "url": "https://github.com/yashveeeeeeer/india-geodata"
         }
       },
-      "notes": "Dam point locations across India from Bharatmaps.",
+      "notes": "Dam point locations across India from Bharatmaps. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/irrigation/Bharatmaps_Dams.83be85d4.parquet",
           "bytes": 607429
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/irrigation/Bharatmaps_Dams.pmtiles",
-          "bytes": 548024
+          "url": "https://data.bharatlas.com/water/irrigation/Bharatmaps_Dams.25c7236d.pmtiles",
+          "bytes": 4773489
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/irrigation/Bharatmaps_Dams.geojson",
@@ -1265,15 +1265,15 @@
           "url": "https://github.com/yashveeeeeeer/india-geodata"
         }
       },
-      "notes": "Dam point locations from CWC WRIS. Compare with Bharatmaps dams for cross-source coverage.",
+      "notes": "Dam point locations from CWC WRIS. Compare with Bharatmaps dams for cross-source coverage. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.22f94826.parquet",
           "bytes": 610345
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.pmtiles",
-          "bytes": 590429
+          "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.b8122bd2.pmtiles",
+          "bytes": 5138628
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.geojson",
@@ -3923,15 +3923,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-power-plants/Vedas_Power_Plants.parquet",
           "bytes": 31559
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-power-plants/Vedas_Power_Plants.pmtiles",
-          "bytes": 29825
+          "url": "https://data.bharatlas.com/infra/vedas-power-plants/Vedas_Power_Plants.b841efd8.pmtiles",
+          "bytes": 301708
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-power-plants/Vedas_Power_Plants.geojson",
@@ -3972,15 +3972,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.parquet",
           "bytes": 3769
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.pmtiles",
-          "bytes": 2465
+          "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.c2b9f05e.pmtiles",
+          "bytes": 28646
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.geojson",
@@ -4067,15 +4067,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-wind-farms/Vedas_Wind_Farms.parquet",
           "bytes": 6341
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-wind-farms/Vedas_Wind_Farms.pmtiles",
-          "bytes": 3643
+          "url": "https://data.bharatlas.com/infra/vedas-wind-farms/Vedas_Wind_Farms.dd926cf8.pmtiles",
+          "bytes": 39900
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-wind-farms/Vedas_Wind_Farms.geojson",
@@ -4113,15 +4113,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-ethanol-plants/Vedas_Ethanol_Plants.parquet",
           "bytes": 27701
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-ethanol-plants/Vedas_Ethanol_Plants.pmtiles",
-          "bytes": 36682
+          "url": "https://data.bharatlas.com/infra/vedas-ethanol-plants/Vedas_Ethanol_Plants.b597f6f6.pmtiles",
+          "bytes": 341727
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-ethanol-plants/Vedas_Ethanol_Plants.geojson",
@@ -4159,15 +4159,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-solar-plants/Vedas_Solar_Power_Plants.parquet",
           "bytes": 11699
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-solar-plants/Vedas_Solar_Power_Plants.pmtiles",
-          "bytes": 12296
+          "url": "https://data.bharatlas.com/infra/vedas-solar-plants/Vedas_Solar_Power_Plants.1fe35ec0.pmtiles",
+          "bytes": 94989
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-solar-plants/Vedas_Solar_Power_Plants.geojson",
@@ -4205,15 +4205,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-solar-panel-areas/Vedas_Solar_Panel_Areas.parquet",
           "bytes": 54200
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-solar-panel-areas/Vedas_Solar_Panel_Areas.pmtiles",
-          "bytes": 31004
+          "url": "https://data.bharatlas.com/infra/vedas-solar-panel-areas/Vedas_Solar_Panel_Areas.3f215ec9.pmtiles",
+          "bytes": 282983
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-solar-panel-areas/Vedas_Solar_Panel_Areas.geojson",
@@ -4590,15 +4590,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from NGDR earthquake epicentres.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from NGDR earthquake epicentres. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/environment/ngdr-earthquakes/NGDR_Earthquakes.parquet",
           "bytes": 1737742
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/environment/ngdr-earthquakes/NGDR_Earthquakes.pmtiles",
-          "bytes": 2434596
+          "url": "https://data.bharatlas.com/environment/ngdr-earthquakes/NGDR_Earthquakes.e945a2f4.pmtiles",
+          "bytes": 15076982
         },
         "geojson": {
           "url": "https://data.bharatlas.com/environment/ngdr-earthquakes/NGDR_Earthquakes.geojson",
@@ -4639,15 +4639,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from NDEM cyclone track lines. Line geometry. See ndem_cyclones_ctp for the time-step point positions when needed.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from NDEM cyclone track lines. Line geometry. See ndem_cyclones_ctp for the time-step point positions when needed. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/environment/ndem-cyclone-tracks/NDEM_Cyclones_ctl.parquet",
           "bytes": 103894
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/environment/ndem-cyclone-tracks/NDEM_Cyclones_ctl.pmtiles",
-          "bytes": 85997
+          "url": "https://data.bharatlas.com/environment/ndem-cyclone-tracks/NDEM_Cyclones_ctl.ad114495.pmtiles",
+          "bytes": 3125955
         },
         "geojson": {
           "url": "https://data.bharatlas.com/environment/ndem-cyclone-tracks/NDEM_Cyclones_ctl.geojson",
@@ -6044,15 +6044,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from Geological Survey of India (NGDR / Bhukosh). The publisher states no open licence; republished with credit under bharatlas.com/about#sources-and-licensing (CC0 1.0 from the compiler).",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from Geological Survey of India (NGDR / Bhukosh). The publisher states no open licence; republished with credit under bharatlas.com/about#sources-and-licensing (CC0 1.0 from the compiler). Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/environment/gsi-critical-minerals/NGDR_Critical_Minerals.parquet",
           "bytes": 49313
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/environment/gsi-critical-minerals/NGDR_Critical_Minerals.pmtiles",
-          "bytes": 94157
+          "url": "https://data.bharatlas.com/environment/gsi-critical-minerals/NGDR_Critical_Minerals.7e8bd8c1.pmtiles",
+          "bytes": 697370
         },
         "geojson": {
           "url": "https://data.bharatlas.com/environment/gsi-critical-minerals/NGDR_Critical_Minerals.geojson",
@@ -8109,15 +8109,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from Geological Survey of India (NGDR / Bhukosh). The publisher states no open licence; republished with credit under bharatlas.com/about#sources-and-licensing (CC0 1.0 from the compiler).",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from Geological Survey of India (NGDR / Bhukosh). The publisher states no open licence; republished with credit under bharatlas.com/about#sources-and-licensing (CC0 1.0 from the compiler). Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/environment/gsi-mineral-deposits/NGDR_Mineral_Deposits.parquet",
           "bytes": 34121
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/environment/gsi-mineral-deposits/NGDR_Mineral_Deposits.pmtiles",
-          "bytes": 60596
+          "url": "https://data.bharatlas.com/environment/gsi-mineral-deposits/NGDR_Mineral_Deposits.7f5bb4db.pmtiles",
+          "bytes": 518330
         },
         "geojson": {
           "url": "https://data.bharatlas.com/environment/gsi-mineral-deposits/NGDR_Mineral_Deposits.geojson",
@@ -8158,15 +8158,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from Geological Survey of India (NGDR / Bhukosh). The publisher states no open licence; republished with credit under bharatlas.com/about#sources-and-licensing (CC0 1.0 from the compiler).",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from Geological Survey of India (NGDR / Bhukosh). The publisher states no open licence; republished with credit under bharatlas.com/about#sources-and-licensing (CC0 1.0 from the compiler). Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/environment/gsi-geothermal-springs/NGDR_Geothermal_Springs.parquet",
           "bytes": 31218
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/environment/gsi-geothermal-springs/NGDR_Geothermal_Springs.pmtiles",
-          "bytes": 51880
+          "url": "https://data.bharatlas.com/environment/gsi-geothermal-springs/NGDR_Geothermal_Springs.14c20f8b.pmtiles",
+          "bytes": 454821
         },
         "geojson": {
           "url": "https://data.bharatlas.com/environment/gsi-geothermal-springs/NGDR_Geothermal_Springs.geojson",
@@ -8254,15 +8254,15 @@
           "url": "https://core-stack.org/"
         }
       },
-      "notes": "Published on data.gov.in by the Ministry of Jal Shakti under GODL-India (\"Disclosed Ground Water Level Data under Atal Bhujal Yojana from 2015 to 2022\"). data.gov.in serves the file only after a login, so bharatlas takes the copy CoRE Stack republishes (STAC item borewells_vector), which keeps the published columns. Levels are metres below ground level: a larger number is a deeper water table. \"NA\" in the source is empty here; the 2022 columns also hold \"dry\" for a well that held no water, so they stay text. Some Well_ID values repeat, as published. The point is the published Latitude and Longitude. The States are Gujarat, Haryana, Karnataka, Madhya Pradesh, Maharashtra, Rajasthan and Uttar Pradesh.",
+      "notes": "Published on data.gov.in by the Ministry of Jal Shakti under GODL-India (\"Disclosed Ground Water Level Data under Atal Bhujal Yojana from 2015 to 2022\"). data.gov.in serves the file only after a login, so bharatlas takes the copy CoRE Stack republishes (STAC item borewells_vector), which keeps the published columns. Levels are metres below ground level: a larger number is a deeper water table. \"NA\" in the source is empty here; the 2022 columns also hold \"dry\" for a well that held no water, so they stay text. Some Well_ID values repeat, as published. The point is the published Latitude and Longitude. The States are Gujarat, Haryana, Karnataka, Madhya Pradesh, Maharashtra, Rajasthan and Uttar Pradesh. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.50cac699.parquet",
           "bytes": 440394
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.f0c624c2.pmtiles",
-          "bytes": 280134
+          "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.e5f6b048.pmtiles",
+          "bytes": 1995193
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.68dd67d7.geojson",
@@ -9156,15 +9156,15 @@
         },
         "publisher": null
       },
-      "notes": "The cities of the Smart Cities Mission with central funds claimed and used and their projects (total, completed, under way; Rs crore), as on 1 March 2026, from a Rajya Sabha answer on data.gov.in; the table also lists Sultanpur Lodhi, funded outside the 100 cities. Each city is a point from Wikidata (CC0), found by its name in its state; drawn_as names the Wikidata item and note records a name looked up another way. A mission area can be smaller than the city (an area-based development zone) or a new town. A compilation for reference: the government's own list prevails.",
+      "notes": "The cities of the Smart Cities Mission with central funds claimed and used and their projects (total, completed, under way; Rs crore), as on 1 March 2026, from a Rajya Sabha answer on data.gov.in; the table also lists Sultanpur Lodhi, funded outside the 100 cities. Each city is a point from Wikidata (CC0), found by its name in its state; drawn_as names the Wikidata item and note records a name looked up another way. A mission area can be smaller than the city (an area-based development zone) or a new town. A compilation for reference: the government's own list prevails. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.66dafa66.parquet",
           "bytes": 13234
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.0d0aafdc.pmtiles",
-          "bytes": 3210
+          "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.b28998b8.pmtiles",
+          "bytes": 105008
         },
         "geojson": {
           "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.b8cf2122.geojson",
@@ -9202,15 +9202,15 @@
         },
         "publisher": null
       },
-      "notes": "The 12 heritage cities of the National Heritage City Development and Augmentation Yojana (HRIDAY, 2015 to 2019), with funds allocated, released and used (Rs crore), from a Rajya Sabha answer on data.gov.in. Each city is a point from Wikidata (CC0), found by its name in its state. A compilation for reference: the government's own list prevails.",
+      "notes": "The 12 heritage cities of the National Heritage City Development and Augmentation Yojana (HRIDAY, 2015 to 2019), with funds allocated, released and used (Rs crore), from a Rajya Sabha answer on data.gov.in. Each city is a point from Wikidata (CC0), found by its name in its state. A compilation for reference: the government's own list prevails. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.db1a3851.parquet",
           "bytes": 3649
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.ddb75557.pmtiles",
-          "bytes": 1127
+          "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.eab9113c.pmtiles",
+          "bytes": 17356
         },
         "geojson": {
           "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.6f5e1c65.geojson",
@@ -9478,15 +9478,15 @@
         },
         "publisher": null
       },
-      "notes": "Towns covered by the Multi-sectoral Development Programme for minority concentration areas in the 12th Five Year Plan (2013), from a Rajya Sabha answer (9 August 2016) on data.gov.in. Each town is a point from Wikidata (CC0), found by its name in its state. 1 listed places with no boundary found are rows without geometry; why_unmapped says why. A compilation for reference: the government's own list prevails.",
+      "notes": "Towns covered by the Multi-sectoral Development Programme for minority concentration areas in the 12th Five Year Plan (2013), from a Rajya Sabha answer (9 August 2016) on data.gov.in. Each town is a point from Wikidata (CC0), found by its name in its state. 1 listed places with no boundary found are rows without geometry; why_unmapped says why. A compilation for reference: the government's own list prevails. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.a3dd9bf5.parquet",
           "bytes": 7870
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.65e0e3d1.pmtiles",
-          "bytes": 2601
+          "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.8dc45c62.pmtiles",
+          "bytes": 51240
         },
         "geojson": {
           "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.b7af7b3e.geojson",
@@ -9836,15 +9836,15 @@
         },
         "publisher": null
       },
-      "notes": "India's National Geological Monuments (35) and the GSI geo-heritage sites on UNESCO's Tentative List that are not among them, one point each: what the site shows (what), the year it was declared, whether it is on UNESCO's Tentative List (27 Aug 2025), its district, the rock and landform at the point from GSI's 1:50,000 and 1:250,000 maps (rock, gsi_rock, landform), and that rock's share of the district and how unusual it is for India (rock_share_pct, rock_vs_india, as in district_geology). A point a little off the site, or a feature smaller than the map shows (a laterite cap, a gneiss hillock), can miss the rock the site is known for: rocks_1km lists GSI's rocks within 1 km with their shares. Around each site (around), recomputed on every rebuild: the nearest mine or adit mapped in OpenStreetMap and how many lie within 5 km, GSI mineral deposits and coal blocks within 5 km, and whether the point is inside recorded forest (FSI). OpenStreetMap maps few mines and no quarry layer is used, so 'none mapped' does not mean none there. GSI has identified about 92 geo-heritage sites (PIB, 2023) but publishes no list of them; this layer holds the ones a public list names. The list: the Ministry of Mines' state-wise list of 2016 (data.gov.in), Wikipedia's list of National Geological Monuments for the three rows that list shows as NA and the sites declared since, and PIB for the UNESCO sites. 24 of the 37 points are the site itself; 4 are near it (within a few km), 2 a named feature beside it, and 7 only the village, town or block named (precision and location say which). Points are from Wikidata (CC0), except Mandro and Karai, placed in the village or block named from the Local Government Directory (CC-BY-4.0). Licence: CC-BY-4.0; credit the Ministry of Mines and the Geological Survey of India; the around column uses OpenStreetMap (ODbL, © OpenStreetMap contributors).",
+      "notes": "India's National Geological Monuments (35) and the GSI geo-heritage sites on UNESCO's Tentative List that are not among them, one point each: what the site shows (what), the year it was declared, whether it is on UNESCO's Tentative List (27 Aug 2025), its district, the rock and landform at the point from GSI's 1:50,000 and 1:250,000 maps (rock, gsi_rock, landform), and that rock's share of the district and how unusual it is for India (rock_share_pct, rock_vs_india, as in district_geology). A point a little off the site, or a feature smaller than the map shows (a laterite cap, a gneiss hillock), can miss the rock the site is known for: rocks_1km lists GSI's rocks within 1 km with their shares. Around each site (around), recomputed on every rebuild: the nearest mine or adit mapped in OpenStreetMap and how many lie within 5 km, GSI mineral deposits and coal blocks within 5 km, and whether the point is inside recorded forest (FSI). OpenStreetMap maps few mines and no quarry layer is used, so 'none mapped' does not mean none there. GSI has identified about 92 geo-heritage sites (PIB, 2023) but publishes no list of them; this layer holds the ones a public list names. The list: the Ministry of Mines' state-wise list of 2016 (data.gov.in), Wikipedia's list of National Geological Monuments for the three rows that list shows as NA and the sites declared since, and PIB for the UNESCO sites. 24 of the 37 points are the site itself; 4 are near it (within a few km), 2 a named feature beside it, and 7 only the village, town or block named (precision and location say which). Points are from Wikidata (CC0), except Mandro and Karai, placed in the village or block named from the Local Government Directory (CC-BY-4.0). Licence: CC-BY-4.0; credit the Ministry of Mines and the Geological Survey of India; the around column uses OpenStreetMap (ODbL, © OpenStreetMap contributors). Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/environment/geoheritage-sites/Geoheritage_Sites.7103c5a7.parquet",
           "bytes": 16940
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/environment/geoheritage-sites/Geoheritage_Sites.70937e70.pmtiles",
-          "bytes": 6057
+          "url": "https://data.bharatlas.com/environment/geoheritage-sites/Geoheritage_Sites.a2be1c8a.pmtiles",
+          "bytes": 84461
         },
         "geojson": {
           "url": "https://data.bharatlas.com/environment/geoheritage-sites/Geoheritage_Sites.0c6e6013.geojson",
@@ -9947,15 +9947,15 @@
         },
         "publisher": null
       },
-      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"surface-water-quality-manual-chemical-parameters-andhra-pradesh-central-water-commission-cwc\" (chemical); \"surface-water-quality-manual-physical-parameters-central-water-commission-cwc\" (physical); \"surface-water-quality-manual-biological-parameters-cwc\" (biological). 849 stations from 275,176 published samples dated 2021 to 2025. Each point is one station: its published station columns (as its latest sample gives them) and the values of its last sample (last_sample), from every dataset part sampled at that time; a parameter not measured then is blank, and older values are in the samples file. samples, first_sample, last_sample and location_check are added by bharatlas. Values, units and column names are as published. These published columns hold no value in any row: Boron (mg/L), Fluoride (mg/L), Potassium (mg/L), Chemical Oxygen Demand (mg/L). Each point has a location_check, tested against LGD state boundaries: ok 828, ok_coast 1, fixed_typo 1, outside_state 18, outside_india 1. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. 1 of the 1 fixed points also land in the stated district. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published. Jharkhand's biological samples are published twice, under two file names; both copies are kept in the samples file and counted once per station. One station (Chilla Gaon/ Hindon Cut, Delhi) publishes latitude 38.59; its point uses 28.59 (fixed_typo). NWDP lists it as \"Other (Open)\"; the National Water Data Policy 2026 (s.4.4.1-4.4.2) treats water quality data as unclassified, free to download, with credit to the data producer, so bharatlas publishes it under CC BY 4.0 with that credit. Every published sample, with every column, its dataset and file, is a separate Parquet download: https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality_Samples.951873be.parquet",
+      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"surface-water-quality-manual-chemical-parameters-andhra-pradesh-central-water-commission-cwc\" (chemical); \"surface-water-quality-manual-physical-parameters-central-water-commission-cwc\" (physical); \"surface-water-quality-manual-biological-parameters-cwc\" (biological). 849 stations from 275,176 published samples dated 2021 to 2025. Each point is one station: its published station columns (as its latest sample gives them) and the values of its last sample (last_sample), from every dataset part sampled at that time; a parameter not measured then is blank, and older values are in the samples file. samples, first_sample, last_sample and location_check are added by bharatlas. Values, units and column names are as published. These published columns hold no value in any row: Boron (mg/L), Fluoride (mg/L), Potassium (mg/L), Chemical Oxygen Demand (mg/L). Each point has a location_check, tested against LGD state boundaries: ok 828, ok_coast 1, fixed_typo 1, outside_state 18, outside_india 1. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. 1 of the 1 fixed points also land in the stated district. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published. Jharkhand's biological samples are published twice, under two file names; both copies are kept in the samples file and counted once per station. One station (Chilla Gaon/ Hindon Cut, Delhi) publishes latitude 38.59; its point uses 28.59 (fixed_typo). NWDP lists it as \"Other (Open)\"; the National Water Data Policy 2026 (s.4.4.1-4.4.2) treats water quality data as unclassified, free to download, with credit to the data producer, so bharatlas publishes it under CC BY 4.0 with that credit. Every published sample, with every column, its dataset and file, is a separate Parquet download: https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality_Samples.951873be.parquet. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality.7c27baea.parquet",
           "bytes": 112516
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality.93e95d0a.pmtiles",
-          "bytes": 102802
+          "url": "https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality.6184e02e.pmtiles",
+          "bytes": 875615
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality.dbb908a9.geojson",
@@ -9993,15 +9993,15 @@
         },
         "publisher": null
       },
-      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"surface-water-quality-manual-chemical-parameters-cpcb\" (chemical); \"surface-water-quality-manual-physical-parameters-cpcb\" (physical); \"surface-water-quality-manual-biological-parameters-cpcb\" (biological). 3,826 stations from 73,765 published samples dated 2021. Each point is one station: its published station columns (as its latest sample gives them) and the values of its last sample (last_sample), from every dataset part sampled at that time; a parameter not measured then is blank, and older values are in the samples file. samples, first_sample, last_sample and location_check are added by bharatlas. Values, units and column names are as published. These published columns hold no value in any row: Boron (mg/L), Carbonate (mg/L), Calcium (mg/L), Fluoride (mg/L), Bicarbonate (mg/L), Potassium (mg/L), Magnesium (mg/L), Sodium (mg/L), Nitrite N+Nitrate N (mgN/L), Sulphate (mg/L), Total Phosphorus (mgP/L), Manganese (mg/L), Nitrate (mg/L), Copper (mg/L), Temperature (ºC), Total Solids (mg/L), Chemical Oxygen Demand (mg/L). Each point has a location_check, tested against LGD state boundaries: ok 3,589, ok_coast 41, outside_state 194, outside_india 2. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published. 98 stations labelled Andhra Pradesh lie in Telangana: outside_state as published, the label most likely from before Telangana was formed in 2014. Every published row is dated 2021: NWDP's CPCB files for 2022 to 2025 hold no rows yet. The set includes groundwater stations (bore wells and tube wells, named so in the Station column) with no column for the kind of water body; they are kept as published. Some distinct stations share one published coordinate, kept as published. The rows of Dadra and Nagar Haveli and Daman and Diu appear in two files; both copies are in the samples file. Some cells hold two numbers run together (a pH of \"7.47.5\"), kept as published, so those columns are text. The CPCB chemical dataset on NWDP also holds a CWC biological file for Meghalaya; its rows are all in CWC's own dataset, so it is left out here. NWDP lists it as \"Other (Open)\"; the National Water Data Policy 2026 (s.4.4.1-4.4.2) treats water quality data as unclassified, free to download, with credit to the data producer, so bharatlas publishes it under CC BY 4.0 with that credit. Every published sample, with every column, its dataset and file, is a separate Parquet download: https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality_Samples.9251bc3a.parquet",
+      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"surface-water-quality-manual-chemical-parameters-cpcb\" (chemical); \"surface-water-quality-manual-physical-parameters-cpcb\" (physical); \"surface-water-quality-manual-biological-parameters-cpcb\" (biological). 3,826 stations from 73,765 published samples dated 2021. Each point is one station: its published station columns (as its latest sample gives them) and the values of its last sample (last_sample), from every dataset part sampled at that time; a parameter not measured then is blank, and older values are in the samples file. samples, first_sample, last_sample and location_check are added by bharatlas. Values, units and column names are as published. These published columns hold no value in any row: Boron (mg/L), Carbonate (mg/L), Calcium (mg/L), Fluoride (mg/L), Bicarbonate (mg/L), Potassium (mg/L), Magnesium (mg/L), Sodium (mg/L), Nitrite N+Nitrate N (mgN/L), Sulphate (mg/L), Total Phosphorus (mgP/L), Manganese (mg/L), Nitrate (mg/L), Copper (mg/L), Temperature (ºC), Total Solids (mg/L), Chemical Oxygen Demand (mg/L). Each point has a location_check, tested against LGD state boundaries: ok 3,589, ok_coast 41, outside_state 194, outside_india 2. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published. 98 stations labelled Andhra Pradesh lie in Telangana: outside_state as published, the label most likely from before Telangana was formed in 2014. Every published row is dated 2021: NWDP's CPCB files for 2022 to 2025 hold no rows yet. The set includes groundwater stations (bore wells and tube wells, named so in the Station column) with no column for the kind of water body; they are kept as published. Some distinct stations share one published coordinate, kept as published. The rows of Dadra and Nagar Haveli and Daman and Diu appear in two files; both copies are in the samples file. Some cells hold two numbers run together (a pH of \"7.47.5\"), kept as published, so those columns are text. The CPCB chemical dataset on NWDP also holds a CWC biological file for Meghalaya; its rows are all in CWC's own dataset, so it is left out here. NWDP lists it as \"Other (Open)\"; the National Water Data Policy 2026 (s.4.4.1-4.4.2) treats water quality data as unclassified, free to download, with credit to the data producer, so bharatlas publishes it under CC BY 4.0 with that credit. Every published sample, with every column, its dataset and file, is a separate Parquet download: https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality_Samples.9251bc3a.parquet. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality.6c0fa15d.parquet",
           "bytes": 359263
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality.7a0c3f2f.pmtiles",
-          "bytes": 775670
+          "url": "https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality.702ec5a8.pmtiles",
+          "bytes": 2342203
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality.5b2c1f7b.geojson",
@@ -10039,15 +10039,15 @@
         },
         "publisher": null
       },
-      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"graund-water-qualiy-manual-half-yearly-tamil-nadu\" (quality). 3,828 stations from 113,586 published samples dated 1972 to 2025. Each point is one station: its published station columns (as its latest sample gives them) and the values of its last sample (last_sample), from every dataset part sampled at that time; a parameter not measured then is blank, and older values are in the samples file. samples, first_sample, last_sample and location_check are added by bharatlas. Values, units and column names are as published. Each point has a location_check, tested against LGD state boundaries: ok 3,822, outside_state 3, outside_india 3. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published. Sample dates are mostly day-month-year; a few 2021 rows give \"08-Jan-21\" and are read the same way. Many older samples have no fluoride or nitrate value. NWDP lists this dataset as \"Other (Non-Commercial)\": use it for non-commercial purposes only, with credit to the department and NWIC. Every published sample, with every column, its dataset and file, is a separate Parquet download: https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality_Samples.6480a01f.parquet",
+      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"graund-water-qualiy-manual-half-yearly-tamil-nadu\" (quality). 3,828 stations from 113,586 published samples dated 1972 to 2025. Each point is one station: its published station columns (as its latest sample gives them) and the values of its last sample (last_sample), from every dataset part sampled at that time; a parameter not measured then is blank, and older values are in the samples file. samples, first_sample, last_sample and location_check are added by bharatlas. Values, units and column names are as published. Each point has a location_check, tested against LGD state boundaries: ok 3,822, outside_state 3, outside_india 3. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published. Sample dates are mostly day-month-year; a few 2021 rows give \"08-Jan-21\" and are read the same way. Many older samples have no fluoride or nitrate value. NWDP lists this dataset as \"Other (Non-Commercial)\": use it for non-commercial purposes only, with credit to the department and NWIC. Every published sample, with every column, its dataset and file, is a separate Parquet download: https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality_Samples.6480a01f.parquet. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality.a3e510f3.parquet",
           "bytes": 354254
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality.afdcd37e.pmtiles",
-          "bytes": 721251
+          "url": "https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality.98905bca.pmtiles",
+          "bytes": 1632276
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality.327f29ba.geojson",
@@ -10087,15 +10087,15 @@
         },
         "publisher": null
       },
-      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"ground-water-quality-manual-west-bengal\" (quality). 4,304 published samples dated 2024, one point each, every column as published. These published columns hold no value in any row: CO3 (mg/L), HCO3 (mg/L), PO4 (mg/L), SiO2 (mg/L). Each point has a location_check, tested against LGD state boundaries: ok 3,842, ok_coast 30, fixed_dms 112, fixed_swap 123, outside_state 4, outside_india 18, no_point 175. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. 233 of the 235 fixed points also land in the stated district. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published; no_point rows have no usable coordinates (not numbers, or far from India) and no point. The file names no station, and a site's name and coordinates can differ between the April and November rounds, so each point is one published sample. Some rows publish coordinates as degrees and minutes or as \"-\", some swap latitude and longitude or lose the decimal point; the Latitude and Longitude columns keep that text, and location_check says which points were read or fixed and which have none. \"_\" (not measured) and \"BDL\" (below detection limit) are kept as published. Column names are the published headers with their line breaks made spaces. NWDP lists this dataset as \"Other (Non-Commercial)\": use it for non-commercial purposes only, with credit to the department and NWIC.",
+      "notes": "From the National Water Data Portal (NWDP, NWIC, Ministry of Jal Shakti), datasets \"ground-water-quality-manual-west-bengal\" (quality). 4,304 published samples dated 2024, one point each, every column as published. These published columns hold no value in any row: CO3 (mg/L), HCO3 (mg/L), PO4 (mg/L), SiO2 (mg/L). Each point has a location_check, tested against LGD state boundaries: ok 3,842, ok_coast 30, fixed_dms 112, fixed_swap 123, outside_state 4, outside_india 18, no_point 175. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. 233 of the 235 fixed points also land in the stated district. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published; no_point rows have no usable coordinates (not numbers, or far from India) and no point. The file names no station, and a site's name and coordinates can differ between the April and November rounds, so each point is one published sample. Some rows publish coordinates as degrees and minutes or as \"-\", some swap latitude and longitude or lose the decimal point; the Latitude and Longitude columns keep that text, and location_check says which points were read or fixed and which have none. \"_\" (not measured) and \"BDL\" (below detection limit) are kept as published. Column names are the published headers with their line breaks made spaces. NWDP lists this dataset as \"Other (Non-Commercial)\": use it for non-commercial purposes only, with credit to the department and NWIC. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/wb-groundwater-quality/WB_Groundwater_Quality.71ef11a1.parquet",
           "bytes": 262709
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/wb-groundwater-quality/WB_Groundwater_Quality.22a65669.pmtiles",
-          "bytes": 476659
+          "url": "https://data.bharatlas.com/water/wb-groundwater-quality/WB_Groundwater_Quality.e2f41eec.pmtiles",
+          "bytes": 951971
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/wb-groundwater-quality/WB_Groundwater_Quality.bdf7a2d6.geojson",
@@ -10135,15 +10135,15 @@
         },
         "publisher": null
       },
-      "notes": "From CGWB's well-wise table \"Ground Water Quality of Unconfined Aquifers, Central Ground Water Board (CGWB), 2023\", a 200-page PDF; CGWB's website policy allows reproduction with the source acknowledged. Every row and column is as published, read from the PDF and checked: 16,776 rows, one for each serial number 1 to 16,776. Units are those in the column names: mg/L for the ions, µS/cm at 25 °C for EC, ppm for iron, ppb (micrograms per litre) for arsenic and uranium. A \"-\" in the table means not analysed and is empty here; several States report only some parameters (Odisha mostly only iron, arsenic and uranium). PO4 stays text because it also holds \"BDL\" and \"#REF!\". A long location or district wraps onto a second line that the PDF hides under the next row; that text is kept with its own row. pdf_page is the PDF page the row is on. Some wells share a coordinate, as published. Each point has a location_check, tested against LGD state boundaries: ok 16,647, ok_coast 16, fixed_dms 1, fixed_swap 32, fixed_x10 4, outside_state 57, outside_india 11, no_point 8. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. 27 of the 37 fixed points also land in the stated district. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published; no_point rows have no usable coordinates (not numbers, or far from India) and no point. These are CGWB's own 2023 samples; the older Bhuvan layers gw_quality_premonsoon and gw_quality_postmonsoon hold state drinking-water source tests, mostly 2009 to 2016, at many more places.",
+      "notes": "From CGWB's well-wise table \"Ground Water Quality of Unconfined Aquifers, Central Ground Water Board (CGWB), 2023\", a 200-page PDF; CGWB's website policy allows reproduction with the source acknowledged. Every row and column is as published, read from the PDF and checked: 16,776 rows, one for each serial number 1 to 16,776. Units are those in the column names: mg/L for the ions, µS/cm at 25 °C for EC, ppm for iron, ppb (micrograms per litre) for arsenic and uranium. A \"-\" in the table means not analysed and is empty here; several States report only some parameters (Odisha mostly only iron, arsenic and uranium). PO4 stays text because it also holds \"BDL\" and \"#REF!\". A long location or district wraps onto a second line that the PDF hides under the next row; that text is kept with its own row. pdf_page is the PDF page the row is on. Some wells share a coordinate, as published. Each point has a location_check, tested against LGD state boundaries: ok 16,647, ok_coast 16, fixed_dms 1, fixed_swap 32, fixed_x10 4, outside_state 57, outside_india 11, no_point 8. A point is fixed only when the fix lands inside the state its row names (degrees-minutes text read as degrees, latitude and longitude swapped, a latitude missing its tens, or a latitude ten degrees off); the map and downloads use the fixed point, and the Latitude and Longitude columns keep the published values. 27 of the 37 fixed points also land in the stated district. ok_coast is in no state polygon but within 5 km of the stated state; outside_state points lie in another state and stay where published; outside_india points lie outside India and stay where published; no_point rows have no usable coordinates (not numbers, or far from India) and no point. These are CGWB's own 2023 samples; the older Bhuvan layers gw_quality_premonsoon and gw_quality_postmonsoon hold state drinking-water source tests, mostly 2009 to 2016, at many more places. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/gw-quality-cgwb-2023/CGWB_GW_Quality_2023.024d6da6.parquet",
           "bytes": 951746
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/gw-quality-cgwb-2023/CGWB_GW_Quality_2023.15a653e9.pmtiles",
-          "bytes": 954076
+          "url": "https://data.bharatlas.com/water/gw-quality-cgwb-2023/CGWB_GW_Quality_2023.7991b98b.pmtiles",
+          "bytes": 6426102
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/gw-quality-cgwb-2023/CGWB_GW_Quality_2023.cd5cd4b8.geojson",
@@ -10652,6 +10652,57 @@
       "requested_by": {
         "name": "Subbaiah TS"
       }
+    },
+    {
+      "id": "mandis",
+      "level": "mandis",
+      "source": "Agmarknet, India Data Portal, Bhuvan and state boards",
+      "category": "agriculture",
+      "realm": "ground",
+      "rows": 3434,
+      "provenance": "curated",
+      "licence": "NRSC terms",
+      "attribution": {
+        "primary": {
+          "name": "NRSC, ISRO/DOS",
+          "url": "https://www.nrsc.gov.in/"
+        },
+        "publisher": {
+          "name": "India Data Portal (ISB)",
+          "url": "https://indiadataportal.com/"
+        }
+      },
+      "notes": "3,434 mandis with a location we could check. 3,051 of them are among the 4,179 markets Agmarknet listed on 2026-12-27; the rest are names from older lists or state boards and may be closed or renamed (on_agmarknet says which). This is not every mandi in India: those with no location we could trust are left out, and so are older names with nothing to confirm them. The map holds no prices, because they change every day: look a mandi up by its name on Agmarknet (https://agmarknet.gov.in/). Locations: 2,840 from India Data Portal (APMC arrivals and prices, ODC-By), 164 published by the state marketing boards of Himachal Pradesh and Tamil Nadu (All rights reserved on their sites) and by Telangana's open data site (no licence stated), used with credit, and 430 from Bhuvan (Source: NRSC, ISRO/DOS), compiled by ramSeraph (DataMeet) and used under the NRSC terms: non-commercial only. point_from and point_licence say which applies to each mandi. India Data Portal's older price file (2021 onwards) is very large and was read in part. Older names also come from Gramhal (CC0). A location is used only when it is in the mandi's district (or one split off from it) and agrees with the town or village of its name, within 10 km, where we could find one: 1,900 of them had that second check. location says how sure it is: at the town (1,895, within 5 km of a town or village of that name), two sources agree (716), one source (790), sources differ (33, by differ_km).",
+      "downloads": {
+        "parquet": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.1e81b4b4.parquet",
+          "bytes": 196713
+        },
+        "pmtiles": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.66ae6be7.pmtiles",
+          "bytes": 2713252
+        },
+        "geojson": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.db2a891d.geojson",
+          "bytes": 1944120
+        },
+        "kml": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.e5c7baec.kml",
+          "bytes": 3477160
+        },
+        "shapefile": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.c8a4ec14.shp.zip",
+          "bytes": 214959
+        }
+      },
+      "schema_url": "/api/v1/layers/mandis/schema",
+      "level_meta": {
+        "label": "Mandis (agricultural markets)",
+        "unit": "mandis",
+        "description": "Where India's mandis are: wholesale and farmers' markets for farm produce, and which of them you can look up on Agmarknet, the government price site."
+      },
+      "non_commercial": true,
+      "licence_notice": "Non-commercial use only: this layer's licence does not allow commercial use. Check its licence before using it in a product, for a client or in paid work."
     }
   ]
 }
