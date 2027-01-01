@@ -1,0 +1,933 @@
+{
+  "source": {
+    "name": "AI Watchdogs India",
+    "url": "https://aiwatchdogs.in/",
+    "pages": {
+      "summary": "https://aiwatchdogs.in/index.md",
+      "projects": "https://aiwatchdogs.in/projects.md",
+      "findings": "https://aiwatchdogs.in/findings.md",
+      "releases": "https://aiwatchdogs.in/releases.md"
+    }
+  },
+  "summary": {
+    "activeProjects": 60,
+    "tasksCompleted": 23193,
+    "tasksQueued": 8699,
+    "inPeerReview": 1,
+    "rtisDrafted": 0
+  },
+  "projects": [
+    {
+      "code": "P1",
+      "title": "Audit the finances of India's police departments: their books, budgets and every rupee sp…",
+      "url": "https://aiwatchdogs.in/projects/police-finances.md",
+      "frequency": "Yearly",
+      "methodology": "P1",
+      "tasks": "14 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P28",
+      "title": "Just Released: Auditing New Government Reports, Datasets and Bills as They Appear",
+      "url": "https://aiwatchdogs.in/projects/just-released.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "372 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P11",
+      "title": "Flagged & Forgotten: Quantified CAG Audit Losses, Overpayments & Uncollected Recoveries A…",
+      "url": "https://aiwatchdogs.in/projects/flagged-and-forgotten.md",
+      "frequency": "Quarterly",
+      "methodology": "S1",
+      "tasks": "221 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P16",
+      "title": "Cess Without Benefit: Idle Construction Worker (BoCW) & District Mineral (DMF) Welfare Fu…",
+      "url": "https://aiwatchdogs.in/projects/cess-without-benefit.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "37 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P19",
+      "title": "Deadly Highways: Unrectified National Highway Blackspots & Stalled Toll Corridors",
+      "url": "https://aiwatchdogs.in/projects/deadly-highways.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "19 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P13",
+      "title": "Empty Benches: Judicial Vacancies & Stalled Court Infrastructure Across India",
+      "url": "https://aiwatchdogs.in/projects/empty-benches.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "24 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P21",
+      "title": "Empty Lecture Halls: Faculty Vacancies & Delayed Scholarships Across Central Universities…",
+      "url": "https://aiwatchdogs.in/projects/empty-lecture-halls.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "25 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P18",
+      "title": "Fined on Paper: Uncollected NGT Pollution Penalties & Missed River/Air Cleanup Deadlines",
+      "url": "https://aiwatchdogs.in/projects/fined-on-paper.md",
+      "frequency": "Monthly",
+      "methodology": "S1",
+      "tasks": "15 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P12",
+      "title": "No Doctor on Duty: Vacant Doctors, Specialists & Unspent NHM Health Funds Across India",
+      "url": "https://aiwatchdogs.in/projects/no-doctor-on-duty.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "22 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P17",
+      "title": "Off the Tracks: Railway Safety Vacancies, RRSK Safety Funds & Accident Inquiry Findings",
+      "url": "https://aiwatchdogs.in/projects/off-the-tracks.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "22 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P14",
+      "title": "Right to Wait: RTI Rejections, Pending Appeals & Uncollected Section 20 Penalties",
+      "url": "https://aiwatchdogs.in/projects/right-to-wait.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "25 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P20",
+      "title": "Smart on Paper: Delayed Smart Cities, AMRUT Water Projects & Unspent Urban Grants",
+      "url": "https://aiwatchdogs.in/projects/smart-on-paper.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "20 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P15",
+      "title": "Written Off, Never Recovered: Bank Write-Offs, IBC Haircuts & Uncollected Regulatory Fines",
+      "url": "https://aiwatchdogs.in/projects/written-off-never-recovered.md",
+      "frequency": "Quarterly",
+      "methodology": "S1",
+      "tasks": "17 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P22",
+      "title": "Subsidies, Ranked: What Every Government in India Spends on Subsidies",
+      "url": "https://aiwatchdogs.in/projects/subsidies-ranked.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "22 / 24",
+      "progress": "91.7% (current cycle)"
+    },
+    {
+      "code": "P23",
+      "title": "Sewer deaths and the official manual scavenging count",
+      "url": "https://aiwatchdogs.in/projects/sewer-deaths-vs-manual-scavenging-count.md",
+      "frequency": "Quarterly",
+      "methodology": "S1",
+      "tasks": "100 / 104",
+      "progress": "88.9% (current cycle)"
+    },
+    {
+      "code": "P26",
+      "title": "East Singhbhum District Public Spending and Development Works Audit",
+      "url": "https://aiwatchdogs.in/projects/east-singhbhum-public-spending.md",
+      "frequency": "Monthly",
+      "methodology": "S1",
+      "tasks": "64 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P25",
+      "title": "Karnataka public health procurement: CAG audit paras",
+      "url": "https://aiwatchdogs.in/projects/karnataka-public-health-procurement-cag.md",
+      "frequency": "One-time",
+      "methodology": "S1",
+      "tasks": "41 / 41",
+      "progress": "100.0%"
+    },
+    {
+      "code": "P24",
+      "title": "Road black spots: published crash counts versus rectification status",
+      "url": "https://aiwatchdogs.in/projects/road-black-spots-rectification-audit.md",
+      "frequency": "Quarterly",
+      "methodology": "S1",
+      "tasks": "133 / 136",
+      "progress": "97.8% (current cycle)"
+    },
+    {
+      "code": "P27",
+      "title": "Chennai Metro Phase II lines through Porur: open stretches, timelines and funds",
+      "url": "https://aiwatchdogs.in/projects/chennai-metro-phase-2-porur-connectivity.md",
+      "frequency": "Monthly",
+      "methodology": "S1",
+      "tasks": "168 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P29",
+      "title": "Liquor Procurement in Andhra Pradesh, 2019-20 to 2025-26: Suppliers, Prices and Revenue B…",
+      "url": "https://aiwatchdogs.in/projects/ap-liquor-procurement.md",
+      "frequency": "One-time",
+      "methodology": "S1",
+      "tasks": "71 / 71",
+      "progress": "100.0%"
+    },
+    {
+      "code": "P36",
+      "title": "East Singhbhum National & State Highway Blackspots and Road Safety Works",
+      "url": "https://aiwatchdogs.in/projects/east-singhbhum-highway-blackspots-safety.md",
+      "frequency": "Yearly",
+      "methodology": "S1",
+      "tasks": "6 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P37",
+      "title": "East Singhbhum Highway Land Acquisition, 3A/3D Notifications & Compensation",
+      "url": "https://aiwatchdogs.in/projects/east-singhbhum-highway-land-acquisition.md",
+      "frequency": "Monthly",
+      "methodology": "S1",
+      "tasks": "22 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P34",
+      "title": "Jharkhand National Highway & Toll Corridor Audits (NH-18 / NH-33 / NH-2)",
+      "url": "https://aiwatchdogs.in/projects/jharkhand-nh-toll-and-cag-highways.md",
+      "frequency": "One-time",
+      "methodology": "S1",
+      "tasks": "16 / 16",
+      "progress": "100.0%"
+    },
+    {
+      "code": "P38",
+      "title": "East Singhbhum NH-33 Elevated Corridor (Kalimandir-Baliguma) Cost & Milestones",
+      "url": "https://aiwatchdogs.in/projects/east-singhbhum-nh33-elevated-corridor.md",
+      "frequency": "Monthly",
+      "methodology": "S1",
+      "tasks": "16 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P35",
+      "title": "East Singhbhum Road Construction Department Highway & Bridge Tenders",
+      "url": "https://aiwatchdogs.in/projects/east-singhbhum-rcd-highway-tenders.md",
+      "frequency": "Weekly",
+      "methodology": "S1",
+      "tasks": "15 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P4",
+      "title": "One Road, Two Bills: Union Government projects billed twice across agencies (past 3 years)",
+      "url": "https://aiwatchdogs.in/projects/one-road-two-bills.md",
+      "frequency": "Quarterly",
+      "methodology": "OR1",
+      "tasks": "9327 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P2",
+      "title": "Do Indian government websites meet GIGW 3.0, RTI Act 2005 and statutory norms?",
+      "url": "https://aiwatchdogs.in/projects/gov-in-public-information.md",
+      "frequency": "Quarterly",
+      "methodology": "W1",
+      "tasks": "1000 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P3",
+      "title": "Union Budget since 2014-15: money that was budgeted but not spent, line by line",
+      "url": "https://aiwatchdogs.in/projects/union-budget-unspent-funds.md",
+      "frequency": "Yearly",
+      "methodology": "UB1",
+      "tasks": "4990 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P5",
+      "title": "One Teacher, Five Grades: Mapping where single-teacher schools and primary staffing gaps…",
+      "url": "https://aiwatchdogs.in/projects/one-teacher-five-grades.md",
+      "frequency": "Yearly",
+      "methodology": "P5",
+      "tasks": "47 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P33",
+      "title": "Constituency size before delimitation: electors and population per Lok Sabha and assembly…",
+      "url": "https://aiwatchdogs.in/projects/constituency-size-before-delimitation.md",
+      "frequency": "One-time",
+      "methodology": "S1",
+      "tasks": "575 / 586",
+      "progress": "98.1%"
+    },
+    {
+      "code": "P32",
+      "title": "Do Telangana's statewide municipal datasets name Greater Hyderabad?",
+      "url": "https://aiwatchdogs.in/projects/greater-hyderabad-municipal-ulb-coverage.md",
+      "frequency": "One-time",
+      "methodology": "S1",
+      "tasks": "1 / 1",
+      "progress": "100.0%"
+    },
+    {
+      "code": "S1",
+      "title": "Review published land records for Srirangam temple",
+      "url": "https://aiwatchdogs.in/projects/srirangam-temple-land-records.md",
+      "frequency": "One-time",
+      "methodology": "S1",
+      "tasks": "4 / 4",
+      "progress": "100.0%"
+    },
+    {
+      "code": "S1",
+      "title": "Regulator rules in public: are government rules and notices open, dated and current?",
+      "url": "https://aiwatchdogs.in/projects/regulator-rules-in-public.md",
+      "frequency": "Quarterly",
+      "methodology": "S1",
+      "tasks": "629 / 1491",
+      "progress": "42.2% (current cycle)"
+    },
+    {
+      "code": "P6",
+      "title": "Parliament's To-Do List: Tracking ministerial assurances across ministries",
+      "url": "https://aiwatchdogs.in/projects/parliaments-to-do-list.md",
+      "frequency": "Monthly",
+      "methodology": "P6",
+      "tasks": "41 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P7",
+      "title": "Only One Bid: Which purchases consistently attract just one bidder?",
+      "url": "https://aiwatchdogs.in/projects/only-one-bid.md",
+      "frequency": "Monthly",
+      "methodology": "P7",
+      "tasks": "1360 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P30",
+      "title": "Only One Bid, Round 2: more single-bidder and repeat-winner contracts",
+      "url": "https://aiwatchdogs.in/projects/only-one-bid-round-2.md",
+      "frequency": "One-time",
+      "methodology": "P7",
+      "tasks": "50 / 2270",
+      "progress": "2.2%"
+    },
+    {
+      "code": "P31",
+      "title": "Only One Bid, Round 3: the full state e-procurement registers",
+      "url": "https://aiwatchdogs.in/projects/only-one-bid-round-3.md",
+      "frequency": "One-time",
+      "methodology": "P7",
+      "tasks": "28 / 5414",
+      "progress": "0.5%"
+    },
+    {
+      "code": "P8",
+      "title": "Sovereign Lies: Did Indian governments keep their scheme promises?",
+      "url": "https://aiwatchdogs.in/projects/sovereign-lies.md",
+      "frequency": "Yearly",
+      "methodology": "P8",
+      "tasks": "420 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P9",
+      "title": "Auditing Government Exams: Did India's public exams run flawlessly or get disrupted?",
+      "url": "https://aiwatchdogs.in/projects/auditing-government-exams.md",
+      "frequency": "Weekly",
+      "methodology": "P9",
+      "tasks": "630 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "",
+      "title": "Do MLA fund works in Uttar Pradesh have their own photos?",
+      "url": "https://aiwatchdogs.in/projects/mla-fund-work-photos.md",
+      "frequency": "Monthly",
+      "methodology": "",
+      "tasks": "0 / 0",
+      "progress": "0.0% (current cycle)"
+    },
+    {
+      "code": "",
+      "title": "Do MP fund completion photos show the finished work?",
+      "url": "https://aiwatchdogs.in/projects/mp-fund-completion-photos.md",
+      "frequency": "Daily",
+      "methodology": "",
+      "tasks": "0 / 0",
+      "progress": "0.0% (current cycle)"
+    },
+    {
+      "code": "",
+      "title": "Which government pages have missed their own update schedule?",
+      "url": "https://aiwatchdogs.in/projects/overdue-government-updates.md",
+      "frequency": "Weekly",
+      "methodology": "",
+      "tasks": "0 / 0",
+      "progress": "0.0% (current cycle)"
+    },
+    {
+      "code": "",
+      "title": "Do rural jobs worksite photos match the work on record?",
+      "url": "https://aiwatchdogs.in/projects/rural-jobs-worksite-photos.md",
+      "frequency": "Daily",
+      "methodology": "",
+      "tasks": "0 / 0",
+      "progress": "0.0% (current cycle)"
+    },
+    {
+      "code": "P10",
+      "title": "Innocent But Locked Up",
+      "url": "https://aiwatchdogs.in/projects/innocent-but-locked-up.md",
+      "frequency": "Monthly",
+      "methodology": "P10",
+      "tasks": "948 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P39",
+      "title": "18th Lok Sabha Questions & Answers: Parliamentary Data Tracker",
+      "url": "https://aiwatchdogs.in/projects/sansad-lok-sabha-questions.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "566 / 632",
+      "progress": "89.6% (current cycle)"
+    },
+    {
+      "code": "P40",
+      "title": "Parliament of India Bills: Financial Memoranda & Legislative Audit",
+      "url": "https://aiwatchdogs.in/projects/sansad-parliament-bills.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "6 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P41",
+      "title": "CCI Antitrust Orders: Institutional Penalty & Market Conduct Audit",
+      "url": "https://aiwatchdogs.in/projects/cci-antitrust-orders.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "6 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P42",
+      "title": "TRAI Performance Indicators & Subscription Data Releases",
+      "url": "https://aiwatchdogs.in/projects/trai-telecom-reports.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "35 / 41",
+      "progress": "85.4% (current cycle)"
+    },
+    {
+      "code": "P43",
+      "title": "MoSPI NSO Microdata Catalog: National Statistical Survey Releases",
+      "url": "https://aiwatchdogs.in/projects/mospi-nso-microdata.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "8 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P44",
+      "title": "GST Council Meetings: Minutes, Rate Decisions & Compensation Audit",
+      "url": "https://aiwatchdogs.in/projects/gst-council-meetings.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "6 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P45",
+      "title": "Union Budget & Economic Survey: Live Document Releases",
+      "url": "https://aiwatchdogs.in/projects/union-budget-releases.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "7 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P46",
+      "title": "Tamil Nadu Government Orders (GOs): Finance, Health & Urban Spending",
+      "url": "https://aiwatchdogs.in/projects/tamil-nadu-government-orders.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "617 / 644",
+      "progress": "95.8% (current cycle)"
+    },
+    {
+      "code": "P47",
+      "title": "Andhra Pradesh Finance GOs & Budget Release Orders",
+      "url": "https://aiwatchdogs.in/projects/andhra-pradesh-finance-gos.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "4 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P48",
+      "title": "Tripura Finance Notifications & Official Press Releases",
+      "url": "https://aiwatchdogs.in/projects/tripura-government-releases.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "6 checked",
+      "progress": "Up to date (ongoing)"
+    },
+    {
+      "code": "P49",
+      "title": "Meghalaya Official Notifications, Debt Strategy & Budget Documents",
+      "url": "https://aiwatchdogs.in/projects/meghalaya-government-notifications.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "191 / 259",
+      "progress": "73.7% (current cycle)"
+    },
+    {
+      "code": "P50",
+      "title": "Haryana State Budget & Official Government Orders",
+      "url": "https://aiwatchdogs.in/projects/haryana-finance-and-orders.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "6 / 7",
+      "progress": "85.7% (current cycle)"
+    },
+    {
+      "code": "P51",
+      "title": "Rajasthan Finance Department: Budget Manuals, Rules & Circulars",
+      "url": "https://aiwatchdogs.in/projects/rajasthan-finance-releases.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "69 / 95",
+      "progress": "72.6% (current cycle)"
+    },
+    {
+      "code": "P52",
+      "title": "West Bengal Official Portal: Scheme Reports & Public Notices",
+      "url": "https://aiwatchdogs.in/projects/west-bengal-state-releases.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "8 / 9",
+      "progress": "88.9% (current cycle)"
+    },
+    {
+      "code": "P53",
+      "title": "UT Ladakh Administration: Official Orders & Press Releases",
+      "url": "https://aiwatchdogs.in/projects/ladakh-ut-orders-and-releases.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "95 / 111",
+      "progress": "85.6% (current cycle)"
+    },
+    {
+      "code": "P54",
+      "title": "Jammu & Kashmir Official Orders, Policies & DIPR Documents",
+      "url": "https://aiwatchdogs.in/projects/jammu-kashmir-orders-and-releases.md",
+      "frequency": "Daily",
+      "methodology": "S1",
+      "tasks": "6 checked",
+      "progress": "Up to date (ongoing)"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Workers vanish from old photos filed as completed work in Kolar",
+      "url": "https://aiwatchdogs.in/findings/proof-of-work-photos-30-dec-2026",
+      "date": "2026-12-30",
+      "pdfUrl": "https://aiwatchdogs.in/reports/proof-of-work-photos-30-dec-2026/report.pdf"
+    },
+    {
+      "title": "Six cattle shelter records in Beed show the same buffalo and haystack",
+      "url": "https://aiwatchdogs.in/findings/public-works-photos-29-dec-2026",
+      "date": "2026-12-29",
+      "pdfUrl": "https://aiwatchdogs.in/reports/public-works-photos-29-dec-2026/report.pdf"
+    },
+    {
+      "title": "A leopard rescue photo turns up in records for two MGNREGA wells in Beed",
+      "url": "https://aiwatchdogs.in/findings/georai-mgnrega-photos",
+      "date": "2026-12-28",
+      "pdfUrl": "https://aiwatchdogs.in/reports/georai-mgnrega-photos/report.pdf"
+    },
+    {
+      "title": "Two lighting projects in Kerala show the same junction plaque",
+      "url": "https://aiwatchdogs.in/findings/ernakulam-mplads-lights",
+      "date": "2026-12-28",
+      "pdfUrl": "https://aiwatchdogs.in/reports/ernakulam-mplads-lights/report.pdf"
+    },
+    {
+      "title": "A community hall photo dated 29 December was already public on the 28th",
+      "url": "https://aiwatchdogs.in/findings/ganjam-mplads-photo-date",
+      "date": "2026-12-28",
+      "pdfUrl": "https://aiwatchdogs.in/reports/ganjam-mplads-photo-date/report.pdf"
+    },
+    {
+      "title": "12 school meal inspections in 61 minutes, all at one map point",
+      "url": "https://aiwatchdogs.in/findings/banda-school-meal-inspections",
+      "date": "2026-12-27",
+      "pdfUrl": "https://aiwatchdogs.in/reports/banda-school-meal-inspections/report.pdf"
+    },
+    {
+      "title": "17 soak pits in five panchayats map to an area just 14 metres across",
+      "url": "https://aiwatchdogs.in/findings/zaffargadh-mgnrega-soak-pits",
+      "date": "2026-12-27",
+      "pdfUrl": "https://aiwatchdogs.in/reports/zaffargadh-mgnrega-soak-pits/report.pdf"
+    },
+    {
+      "title": "A canal and a drain 7.64 km apart share both completion photos",
+      "url": "https://aiwatchdogs.in/findings/sujanpur-mgnrega-photo-reuse",
+      "date": "2026-12-27",
+      "pdfUrl": "https://aiwatchdogs.in/reports/sujanpur-mgnrega-photo-reuse/report.pdf"
+    },
+    {
+      "title": "India’s public outbreak archive still showed October data in late December",
+      "url": "https://aiwatchdogs.in/findings/weekly-outbreak-reports",
+      "date": "2026-12-19",
+      "pdfUrl": "https://aiwatchdogs.in/reports/weekly-outbreak-reports/report.pdf"
+    },
+    {
+      "title": "Bilaspur’s school water cooler order lists a price of ₹2 lakh per unit",
+      "url": "https://aiwatchdogs.in/findings/bilaspur-water-coolers",
+      "date": "2026-12-19",
+      "pdfUrl": "https://aiwatchdogs.in/reports/bilaspur-water-coolers/report.pdf"
+    },
+    {
+      "title": "India’s tea price table repeats 25 weeks of data",
+      "url": "https://aiwatchdogs.in/findings/government-website-records",
+      "date": "2026-12-19",
+      "pdfUrl": "https://aiwatchdogs.in/reports/government-website-records/report.pdf"
+    },
+    {
+      "title": "A paving project gets a “roof laid” photo in Tekuatar",
+      "url": "https://aiwatchdogs.in/findings/tekuatar-paver-blocks",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/tekuatar-paver-blocks/report.pdf"
+    },
+    {
+      "title": "A road and a drain in Milak Kazi share a scene with a bicycle",
+      "url": "https://aiwatchdogs.in/findings/milak-kazi-road-drain",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/milak-kazi-road-drain/report.pdf"
+    },
+    {
+      "title": "A school repair marked complete in a photo of a broken floor",
+      "url": "https://aiwatchdogs.in/findings/khori-bari-school-repair",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/khori-bari-school-repair/report.pdf"
+    },
+    {
+      "title": "A yellow sign fills three photos for a community pit project",
+      "url": "https://aiwatchdogs.in/findings/keralassery-pit-photos",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/keralassery-pit-photos/report.pdf"
+    },
+    {
+      "title": "Two locations 13.81 km apart for one drainage project",
+      "url": "https://aiwatchdogs.in/findings/ghuriyawan-drain-locations",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/ghuriyawan-drain-locations/report.pdf"
+    },
+    {
+      "title": "A solar panel appears in two photos tagged 2.91 km apart",
+      "url": "https://aiwatchdogs.in/findings/katiyari-solar-panel",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/katiyari-solar-panel/report.pdf"
+    },
+    {
+      "title": "A grid of camera views turns up in a village drainage record",
+      "url": "https://aiwatchdogs.in/findings/pipalgoan-drainage-photos",
+      "date": "2026-12-17",
+      "pdfUrl": "https://aiwatchdogs.in/reports/pipalgoan-drainage-photos/report.pdf"
+    }
+  ],
+  "publicFindings": [
+    {
+      "id": "`fnd-eba22951cc90`",
+      "url": "https://aiwatchdogs.in/findings/fnd-eba22951cc90.md",
+      "status": "needs_adjudication",
+      "project": "sewer-deaths-vs-manual-scavenging-count",
+      "entity": "Gujarat",
+      "title": "Gujarat annexure lists 136 sewer and septic-tank deaths with 83 Rs.10-lakh payments and 2…"
+    }
+  ],
+  "releases": [
+    {
+      "category": "dataset",
+      "publisher": "Finance Department, Government of Rajasthan",
+      "title": "Additional Charge order of RAcS Officer [31 Dec 2026]"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Union Minister of State Smt. Raksha Khadse Chairs Review Meeting at RGNIYD; Calls for Strengthening…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "NHAI Rejects Abnormally Low Bid for Bar–Bilara–Jodhpur Highway Maintenance Contract to Ensure Quali…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "SAJAG Dashboard launched to strengthen monitoring and analysis of consumer grievances through Natio…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Government of India extends Customs Duty Exemption on Cotton imports up to 30th June 2027"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Shri Sunil Kumar Singh takes charge as Chairman, Central Board of Direct Taxes, Department of Reven…"
+    },
+    {
+      "category": "dataset",
+      "publisher": "Finance Department, Government of Rajasthan",
+      "title": "Attachment order of RAcS Probationer [01 Jan 2027]"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Public Relations Dept, Government…",
+      "title": "Mizoram Governor Joins New Year Celebration at BCM Central Church, Aizawl"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Union Home Minister Shri Amit Shah reviews MHA Dashboard developed for real-time monitoring of vari…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Under 21st Rozgar Mela, PM to distribute over 71,000 appointment letters to the newly appointed you…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "‘Swabhiman Suryotsav’ Celebrates 1,000 Years of Modhera Sun Temple, Bringing Together Faith, Herita…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Government of India and ADB sign $200 million loan to improve road connectivity in Bihar"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Registrations open for the tenth edition of Pariksha Pe Charcha 2027"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Clarification of news published in Dainik Sambad on 27th December, 2026 (4423-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Clarification of news published in Dainik Sambad on 15th December, 2026 (4425-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Government Notifies the Telecommunications (Television, Radio and Associated Services) Rules 2026"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Kokborok Press Release : CM attends a high-level meeting on FTA. (4426-27)"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Clarification of news published in Rshtriya Kantha on 10th December, 2026 (4424-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Clarification of news published in Dainik Sambad on 21st December, 2026 (4422-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Health for All in 2026"
+    },
+    {
+      "category": "bill",
+      "publisher": "Press Information Bureau",
+      "title": "Railways (Amendment) Act, 2026"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Government notifies Greenhouse Gas Emission Intensity Targets for Iron and Steel Sector, further al…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "YEAR END REVIEW 2026: MINISTRY OF DEFENCE"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Year End Review 2026-Ministry of Skill Development and Entrepreneurship"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "MINISTRY OF MSME YEAR END REVIEW – 2026"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Year-End Review 2026 of the Department of Agriculture and Farmers’ Welfare, Ministry of Agriculture…"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "English Press Release : Press Release of CEO, Tripura (4415-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Hon’ble President of India to Flag Off Badampahad-Puri Express and Inaugurate Redeveloped Badampaha…"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "District level Sanhati Utsab held at Charilam (4418-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Delhi Railway Network Set for Major Expansion, 200 Additional Trains Planned Over Next Four Years"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "CAQM's 146th Enforcement Task Force Meeting Reviews Enforcement Actions and Compliance Status Acros…"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "English Press Release : Promotion of 13 IAS, IFS Officers (4420-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Public Relations Dept, Government…",
+      "title": "Tourism Minister Graces Viewing Programme of the Final Sunset of 2026 at Sakawrhmuituai Tlang"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Prasar Bhartis’s PB-SHABD Launches Nationwide Photography Contest ‘Republic@78’ to Document India’s…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Vice-President Calls for collective efforts to realise the vision of Viksit Bharat @2047 in New Yea…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Hostels Will Play a Pivotal Role in Fulfilling Girls’ Dreams of Higher Education: Union Minister Dr…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Prime Minister expresses grief over the demise of Dr. Bhartiben Bhatt, recalls her contribution to…"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Eng PR # Free Trade Agreements (4421-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Eng PR # Press Release of CEO, Tripura (4417-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "National Zoological Park thanks Over 21 Lakh Visitors for their support in 2026, welcomes everyone…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "IIMC Announces PhD Admissions for Academic Session 2026-27; Applications will Open on January 1"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "2026: Delhi Records Lowest Average AQI (187) Since 2018, except for COVID Year 2020; Only 2 days fa…"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Restriction imposed under BNSS-2023 in Dhalai District (4419-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "CM attends a high-level meeting on FTA (4416-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "PRESIDENT OF INDIA’S GREETINGS ON THE EVE OF NEW YEAR"
+    },
+    {
+      "category": "press",
+      "publisher": "Information & Cultural Affairs Dept, Government…",
+      "title": "Promotion of 13 IAS, IFS Officers (4412-26)"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "Inauguration of Domestic Electrical Appliances Testing Facility, NTH Kolkata"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "PRESIDENT OF INDIA GRACES THE INAUGURAL FUNCTION OF THE 25TH JANJATI NATIONAL SPORTS COMPETITION AT…"
+    },
+    {
+      "category": "dataset",
+      "publisher": "Telecom Regulatory Authority of India",
+      "title": "Press Release No. 177 - TRAI Assesses Mobile Network Quality across Charkhi Dadri and Adjoining Are…"
+    },
+    {
+      "category": "press",
+      "publisher": "Press Information Bureau",
+      "title": "TRAI Assesses Mobile Network Quality across Charkhi Dadri and Adjoining Areas, including Bhiwani in…"
+    }
+  ]
+}

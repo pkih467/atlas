@@ -2,7 +2,7 @@
 
 A private, India open-geodata catalog for personal use. Search metadata and the read-only MCP bridge for open geospatial layers, with a local catalog snapshot and automatically refreshed upstream metadata.
 
-A searchable metadata catalog for open geospatial layers, with layer details, downloads, a read-only MCP bridge and an automatically refreshed local catalog snapshot. This repository stores metadata only; large GIS datasets stay on upstream storage.
+A searchable metadata catalog for open geospatial layers, with layer details, downloads, a read-only MCP bridge and automatically refreshed metadata snapshots. The Civic Audits page also summarizes public AI Watchdogs India projects, findings and official releases. This repository stores metadata only; large GIS datasets stay on upstream storage.
 
 ## Run locally
 
@@ -32,9 +32,9 @@ Search matches layer names, notes, descriptions, categories, sources, geographic
 
 ## Catalog sync
 
-`npm run sync` retrieves every page of the configured public layer catalog, validates the response, and atomically writes `data/catalog.json`. The site uses this metadata snapshot; API queries on layer detail pages go to the live API.
+`npm run sync` retrieves every page of the configured public layer catalog, validates the response, and atomically writes `data/catalog.json`. `npm run sync:aiwatchdogs` fetches the AI Watchdogs public Markdown summary, projects, findings and releases, validates their published structure, and atomically writes `data/aiwatchdogs.json`. The Civic Audits page reads this local snapshot and links back to the source records.
 
-A daily GitHub Actions workflow runs the same sync on its default branch and commits the snapshot only when it changes; it can also be started manually.
+GitHub Actions refreshes the BharatAtlas catalog daily. A separate workflow refreshes AI Watchdogs at 18:00 IST and opens or updates a pull request only when its snapshot changes; it can also be started manually. These syncs do not import underlying reports or create map geometry.
 
 ## Read-only MCP bridge
 

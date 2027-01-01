@@ -422,3 +422,57 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
 @media (max-width: 900px) {
   .map-app #explorer-map .maplibregl-ctrl-top-right { top: 45px; }
 }
+
+.map-app .audits-nav {
+  color: #626873;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.map-app .audits-nav:hover { color: var(--ink); }
+.audits-page .audit-section { margin-top: 40px; }
+.audits-page .audit-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.audit-search {
+  display: grid;
+  gap: 6px;
+  max-width: 440px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.audit-search input {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font: inherit;
+}
+.audit-table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13px; }
+.audit-table th, .audit-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.audit-table th { background: #f1f3f6; color: var(--muted); font-size: 11px; font-weight: 700; }
+.audit-table td:first-child { min-width: 280px; }
+.audit-table td:not(:first-child) { white-space: nowrap; }
+.audit-table tr:last-child td { border-bottom: 0; }
+.audit-table a, .audit-records a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.audit-subtext { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.audit-records { padding-left: 24px; }
+.audit-records li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.audit-records li:last-child { border-bottom: 0; }
+.audit-records time { display: inline-block; min-width: 96px; color: var(--muted); font-size: 12px; }
+.audit-attribution { align-items: center; flex-wrap: wrap; margin-top: 40px; }
+
+@media (max-width: 700px) {
+  .audit-table { min-width: 680px; }
+  .audit-records li { display: grid; gap: 5px; }
+  .audit-records time { min-width: 0; }
+  .audits-page .audit-summary { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .audits-page .audit-summary > span[aria-hidden="true"] { display: none; }
+}
