@@ -32,7 +32,7 @@ Search matches layer names, notes, descriptions, categories, sources, geographic
 
 ## Catalog sync
 
-`npm run sync` retrieves every page of the configured public layer catalog, validates the response, and atomically writes `data/catalog.json`. `npm run sync:aiwatchdogs` fetches the AI Watchdogs public Markdown summary, projects, findings and releases, validates their published structure, and atomically writes `data/aiwatchdogs.json`. The Civic Audits page reads this local snapshot and links back to the source records.
+`npm run sync` retrieves every page of the configured public layer catalog, validates the response, removes the layer IDs listed in `data/excluded-layer-ids.json`, and atomically writes `data/catalog.json`. The map applies the same exclusions after refreshing from the live catalog. `npm run sync:aiwatchdogs` fetches the AI Watchdogs public Markdown summary, projects, findings and releases, validates their published structure, and atomically writes `data/aiwatchdogs.json`. The Civic Audits page reads this local snapshot and links back to the source records.
 
 GitHub Actions refreshes the BharatAtlas catalog daily. A separate workflow refreshes AI Watchdogs at 18:00 IST and opens or updates a pull request only when its snapshot changes; it can also be started manually. These syncs do not import underlying reports or create map geometry.
 

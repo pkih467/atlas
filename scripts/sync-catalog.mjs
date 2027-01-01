@@ -1,9 +1,10 @@
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const DEFAULT_CATALOG_URL = "https://bharatlas.com/api/v1/layers";
 export const OUTPUT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../data/catalog.json");
+export const EXCLUDED_LAYER_IDS_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../data/excluded-layer-ids.json");
 const PAGE_SIZE = 500;
 
 function assertCatalogPage(page, url) {
@@ -59,13 +60,32 @@ export async function fetchCatalog({
   return { layers };
 }
 
+export async function readExcludedLayerIds(path = EXCLUDED_LAYER_IDS_PATH) {
+  const excludedIds = JSON.parse(await readFile(path, "utf8"));
+  if (!Array.isArray(excludedIds)
+    || excludedIds.some((id) => typeof id !== "string" || !id.trim())
+    || new Set(excludedIds).size !== excludedIds.length) {
+    throw new Error("Excluded layer IDs must be a unique list of non-empty strings.");
+  }
+  return new Set(excludedIds);
+}
+
+export function excludeLayers(layers, excludedIds) {
+  return layers.filter((layer) => !excludedIds.has(layer.id));
+}
+
 export async function syncCatalog({
   url = process.env.BHARATLAS_CATALOG_URL || DEFAULT_CATALOG_URL,
   outputPath = OUTPUT_PATH,
+  excludedLayerIdsPath = EXCLUDED_LAYER_IDS_PATH,
   fetchImpl = fetch,
 } = {}) {
-  const catalog = await fetchCatalog({ url, fetchImpl });
-  const output = `${JSON.stringify(catalog, null, 2)}\n`;
+  const [catalog, excludedIds] = await Promise.all([
+    fetchCatalog({ url, fetchImpl }),
+    readExcludedLayerIds(excludedLayerIdsPath),
+  ]);
+  const layers = excludeLayers(catalog.layers, excludedIds);
+  const output = `${JSON.stringify({ layers }, null, 2)}\n`;
   const temporaryPath = `${outputPath}.${process.pid}.tmp`;
   await mkdir(dirname(outputPath), { recursive: true });
 
@@ -75,7 +95,7 @@ export async function syncCatalog({
   } finally {
     await rm(temporaryPath, { force: true });
   }
-  return catalog.layers.length;
+  return layers.length;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

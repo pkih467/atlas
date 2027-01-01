@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-pwa-v51";
+const CACHE_NAME = "atlas-pwa-v54";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const APP_SHELL = [
   "./view.js",
   "./pwa.js",
   "./data/catalog.json",
+  "./data/excluded-layer-ids.json",
   "./data/aiwatchdogs.json",
   "./data/india-map-mask.geojson",
   "./favicon.svg",
