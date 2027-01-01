@@ -281,6 +281,8 @@ function createOverlayLayers(vectorLayers, {
   sourceId = "atlas-layer",
   prefix = "atlas-feature",
   color = "#645de2",
+  fillOpacity = 0.3,
+  outlinePolygons = false,
 } = {}) {
   const layers = [];
   for (const [index, vectorLayer] of vectorLayers.entries()) {
@@ -297,7 +299,7 @@ function createOverlayLayers(vectorLayers, {
         filter: ["==", ["geometry-type"], "Polygon"],
         paint: {
           "fill-color": color,
-          "fill-opacity": 0.3,
+          "fill-opacity": fillOpacity,
           "fill-outline-color": color,
         },
       },
@@ -305,10 +307,12 @@ function createOverlayLayers(vectorLayers, {
         ...shared,
         id: `${layerPrefix}-line`,
         type: "line",
-        filter: ["==", ["geometry-type"], "LineString"],
+        filter: outlinePolygons
+          ? ["any", ["==", ["geometry-type"], "LineString"], ["==", ["geometry-type"], "Polygon"]]
+          : ["==", ["geometry-type"], "LineString"],
         paint: {
           "line-color": color,
-          "line-width": 2,
+          "line-width": outlinePolygons ? 1 : 2,
         },
       },
       {
@@ -356,11 +360,15 @@ function installVectorOverlay(map, protocol, {
   metadata,
   sourceId,
   color,
+  fillOpacity,
+  outlinePolygons,
 }) {
   const styles = createOverlayLayers(metadata.vector_layers, {
     sourceId,
     prefix: sourceId,
     color,
+    fillOpacity,
+    outlinePolygons,
   });
   protocol.add(archive);
   try {

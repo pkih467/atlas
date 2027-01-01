@@ -1157,6 +1157,8 @@ async function addLayer(layer) {
       metadata,
       sourceId,
       color,
+      fillOpacity: layer.category === "boundaries" ? 0.02 : undefined,
+      outlinePolygons: layer.category === "boundaries",
     });
     orderIndiaMaskLayers();
     const entry = {
