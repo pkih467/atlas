@@ -993,15 +993,15 @@
           "url": "https://github.com/yashveeeeeeer/india-geodata"
         }
       },
-      "notes": "Dam point locations from CWC WRIS. Compare with Bharatmaps dams for cross-source coverage.",
+      "notes": "Dam point locations from CWC WRIS. Compare with Bharatmaps dams for cross-source coverage. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.22f94826.parquet",
           "bytes": 610345
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.pmtiles",
-          "bytes": 590429
+          "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.b8122bd2.pmtiles",
+          "bytes": 5138628
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/irrigation/WRIS_Dams.geojson",
@@ -2875,52 +2875,52 @@
     {
       "id": "wards_vadodara",
       "level": "wards_vadodara",
-      "source": "DataMeet",
+      "source": "Vadodara Municipal Corporation",
       "category": "city-wards",
       "realm": "ground",
-      "rows": 12,
+      "rows": 19,
       "provenance": "curated",
       "licence": "CC-BY-4.0",
       "attribution": {
         "primary": {
-          "name": "DataMeet India",
-          "url": "https://github.com/datameet/Municipal_Spatial_Data"
+          "name": "Vadodara Municipal Corporation",
+          "url": "https://vmc.gov.in/pdf/2022/new%20Election%202022.pdf"
         },
         "publisher": null
       },
-      "notes": "Vadodara Municipal Corporation: 12 administrative ward boundaries.",
+      "notes": "Vadodara's 19 election wards, from the Vadodara Municipal Corporation's own ward map (published 2022). The wards were fixed by the State Election Commission, Gujarat in its order of 3 October 2020. The village and area names in the polling station lists for the 2026 city election fall in the same wards. The map is a PDF without coordinates: bharatlas read its ward lines as drawn and placed them by the highways and rural roads that ward lines follow. Checked against OpenStreetMap, half of the ward lines inside the city are within 8 m of a main road or the railway. Some lines may be further off, so near a ward line, check with the corporation. villages is added by bharatlas: the villages (LGD) that a ward covers a real part of, the largest part first. Replaces the 12 older administrative wards, which left out Undera, Karodiya, Vemali and Vadadla. Licence: CC BY 4.0, credit Vadodara Municipal Corporation.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.3c1d74b2.parquet",
-          "bytes": 22428
+          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.49d7c4a8.parquet",
+          "bytes": 56448
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.z12.pmtiles",
-          "bytes": 27796
+          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.c0fdc326.pmtiles",
+          "bytes": 40657
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.geojson",
-          "bytes": 43009
+          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.6daaba64.geojson",
+          "bytes": 137689
         },
         "kml": {
-          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.kml",
-          "bytes": 36195
+          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.d21adf6c.kml",
+          "bytes": 113862
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.shp.zip",
-          "bytes": 18452
+          "url": "https://data.bharatlas.com/admin/wards-vadodara/wards_vadodara.5a3b111c.shp.zip",
+          "bytes": 51606
         }
       },
       "schema_url": "/api/v1/layers/wards_vadodara/schema",
       "level_meta": {
         "label": "Vadodara (VMC) Wards",
         "unit": "wards",
-        "description": "Vadodara Municipal Corporation: 12 administrative ward boundaries.",
-        "source_url": "https://github.com/datameet/Municipal_Spatial_Data/tree/master/Vadodara",
-        "source_org": "DataMeet",
+        "description": "Vadodara Municipal Corporation: the city's 19 election wards.",
+        "source_url": "https://vmc.gov.in/pdf/2022/new%20Election%202022.pdf",
+        "source_org": "Vadodara Municipal Corporation",
         "notes": "",
-        "seo_title": "Vadodara Ward Map: 12 wards (VMC)",
-        "seo_description": "Interactive map of all 12 wards in Vadodara (VMC). View ward boundaries and names, filter by ward, and download as GeoJSON, KML or Parquet."
+        "seo_title": "Vadodara Ward Map: 19 wards (VMC)",
+        "seo_description": "Map of all 19 election wards of Vadodara (VMC), with the villages each one covers. Find your ward, and download as GeoJSON, KML or Parquet."
       },
       "lookups": {
         "surface": "place"
@@ -3443,15 +3443,15 @@
         },
         "publisher": null
       },
-      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap.",
+      "notes": "Pre-baked parquet + pmtiles compiled by ramSeraph/indianopenmaps (DataMeet community) from ISRO VEDAS energymap. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.parquet",
           "bytes": 3769
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.pmtiles",
-          "bytes": 2465
+          "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.c2b9f05e.pmtiles",
+          "bytes": 28646
         },
         "geojson": {
           "url": "https://data.bharatlas.com/infra/vedas-oil-refineries/Vedas_Oil_Refineries.geojson",
@@ -5771,15 +5771,15 @@
           "url": "https://core-stack.org/"
         }
       },
-      "notes": "Published on data.gov.in by the Ministry of Jal Shakti under GODL-India (\"Disclosed Ground Water Level Data under Atal Bhujal Yojana from 2015 to 2022\"). data.gov.in serves the file only after a login, so bharatlas takes the copy CoRE Stack republishes (STAC item borewells_vector), which keeps the published columns. Levels are metres below ground level: a larger number is a deeper water table. \"NA\" in the source is empty here; the 2022 columns also hold \"dry\" for a well that held no water, so they stay text. Some Well_ID values repeat, as published. The point is the published Latitude and Longitude. The States are Gujarat, Haryana, Karnataka, Madhya Pradesh, Maharashtra, Rajasthan and Uttar Pradesh.",
+      "notes": "Published on data.gov.in by the Ministry of Jal Shakti under GODL-India (\"Disclosed Ground Water Level Data under Atal Bhujal Yojana from 2015 to 2022\"). data.gov.in serves the file only after a login, so bharatlas takes the copy CoRE Stack republishes (STAC item borewells_vector), which keeps the published columns. Levels are metres below ground level: a larger number is a deeper water table. \"NA\" in the source is empty here; the 2022 columns also hold \"dry\" for a well that held no water, so they stay text. Some Well_ID values repeat, as published. The point is the published Latitude and Longitude. The States are Gujarat, Haryana, Karnataka, Madhya Pradesh, Maharashtra, Rajasthan and Uttar Pradesh. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.50cac699.parquet",
           "bytes": 440394
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.f0c624c2.pmtiles",
-          "bytes": 280134
+          "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.e5f6b048.pmtiles",
+          "bytes": 1995193
         },
         "geojson": {
           "url": "https://data.bharatlas.com/water/atal-bhujal-wells/Atal_Bhujal_Wells.68dd67d7.geojson",
@@ -6006,7 +6006,7 @@
       "source": "Indian Railways, OpenStreetMap and city transit feeds",
       "category": "transport",
       "realm": "ground",
-      "rows": 62828,
+      "rows": 62839,
       "provenance": "curated",
       "licence": "ODbL-1.0",
       "attribution": {
@@ -6022,24 +6022,24 @@
       "notes": "Published under the Open Database License (ODbL 1.0): you may copy, change and share it if you credit © OpenStreetMap contributors and the sources named here and share changed versions of the data under ODbL. One row per train, tram and city bus stop, with its mode: rail (every Indian Railways station in the Railway stations layer, ir_stations: CRIS via PM GatiShakti and the IR GIS portal, and Wikidata; CC BY 4.0, credit Indian Railways (CRIS); station_code is the railway's code), metro and rrts (the Metro and RRTS stations layer, urban_rail_stations, from OpenStreetMap), tram (Kolkata) and bus. There is no monorail row while the Mumbai Monorail is suspended. City bus stops come from these GTFS feeds (stops only, no timetables): BMTC GTFS (Vonter/bmtc-gtfs), ODbL-1.0, https://github.com/Vonter/bmtc-gtfs; PMPML GTFS (croyla/pmpml-gtfs), MIT-0, https://github.com/croyla/pmpml-gtfs; Mumbai region GTFS (croyla/mumbai-gtfs), MIT-0, https://github.com/croyla/mumbai-gtfs; Ahmedabad GTFS (croyla/amd-gtfs), MIT, https://github.com/croyla/amd-gtfs; CUMTA MTC GTFS (cumta.org), none stated (government data, republished with credit), https://cumta.tn.gov.in/; TGSRTC GTFS, Open Data Telangana (via reclaimchennai/tgsrtc), GODL-India, https://www.tgsrtc.telangana.gov.in/open-data; Kadamba Transport Corporation GTFS (ktclgoa.com), CC-BY-4.0, https://ktclgoa.com/gtfs/; Hubballi-Dharwad BRTS GTFS (croyla/hdbrts-gtfs), MIT, https://github.com/croyla/hdbrts-gtfs; Rajkot Rajpath GTFS (croyla/rrl-gtfs), MIT-0, https://github.com/croyla/rrl-gtfs; Davangere city bus GTFS (croyla/dvg-gtfs), MIT-0, https://github.com/croyla/dvg-gtfs; Calcutta Transport GTFS (arkodeepg/calcutta-transport), ODbL-1.0, https://github.com/arkodeepg/calcutta-transport. TGSRTC: only the stops of the official Hyderabad feed of Open Data Telangana (Government Open Data License India; \"Contains data provided by TGSRTC\"), read from the reclaimchennai/tgsrtc copy because the original download needs a form; the stops that copy adds from the TGSRTC bus tracker are left out. Kadamba (Goa): the feed's timetable ended in August 2025; its stops in Goa are kept, and those of its routes into Karnataka and Maharashtra are in Intercity bus stands. Navi Mumbai comes from the Mumbai region feed (NMMT). Kolkata: the bus, minibus and tram stops of the Calcutta Transport feed (its share autos, metro and suburban rail are left out; rail and metro rows come from the layers above). A city with a feed takes its bus stops from the feed only; OpenStreetMap (highway=bus_stop, or a bus platform) gives the stops of Delhi (NCT) and Kochi, inside the city's boundary layer (lgd_states, wards_kochi). The CUMTA feed is government data with no licence stated, republished with credit (bharatlas.com/about#sources-and-licensing); takedown on request. Intercity buses are in Intercity bus stands (intercity_bus_stands), ferries in Ferry and water metro stops (ferry_stops). state is the LGD state (lgd_states) the point falls in (empty for the few points on the coast or a river just outside that boundary). Every row names its source, source_licence and source_version (the feed's version or start date, or the OpenStreetMap extract date); stop_id is the feed's, osm_type and osm_id OpenStreetMap's. Names and positions are as published. For rail rows source_version is the ir_stations build date.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.e263e0b5.parquet",
-          "bytes": 2859977
+          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.31bcf755.parquet",
+          "bytes": 2860435
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.31f7251e.pmtiles",
-          "bytes": 11810427
+          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.0343c6ec.pmtiles",
+          "bytes": 11809160
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.3a46e7c3.geojson",
-          "bytes": 33594013
+          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.75abf3f9.geojson",
+          "bytes": 33599101
         },
         "kml": {
-          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.28558f05.kml",
-          "bytes": 54819270
+          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.3dd06e86.kml",
+          "bytes": 54828419
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.c8d6a91b.shp.zip",
-          "bytes": 3489697
+          "url": "https://data.bharatlas.com/transport/transit/Transit_Stops.cbd66ed3.shp.zip",
+          "bytes": 3489443
         }
       },
       "schema_url": "/api/v1/layers/transit_stops/schema",
@@ -6060,7 +6060,7 @@
       "source": "OpenStreetMap and Calcutta Transport",
       "category": "transport",
       "realm": "ground",
-      "rows": 875,
+      "rows": 873,
       "provenance": "curated",
       "licence": "ODbL-1.0",
       "attribution": {
@@ -6076,24 +6076,24 @@
       "notes": "Published under the Open Database License (ODbL 1.0): you may copy, change and share it if you credit © OpenStreetMap contributors and the sources named here and share changed versions of the data under ODbL. Kolkata: the ferry stops of the Calcutta Transport feed (Calcutta Transport GTFS (arkodeepg/calcutta-transport), ODbL-1.0, https://github.com/arkodeepg/calcutta-transport). Everywhere else OpenStreetMap: ferry terminals (amenity=ferry_terminal), ferry stop positions and the stops of ferry routes, leaving out anything mapped as disused or under construction. One row per place: points of one name within 300 m, or of any name within 50 m, are one (terminals first), and a point within 200 m of a feed stop is that stop. OpenStreetMap maps many river ghats and jetties as ferry terminals, so not every row has a scheduled service. state is the LGD state (lgd_states) the point falls in (empty for the few points on the coast or a river just outside that boundary). Every row names its source, source_licence and source_version (the feed's version or start date, or the OpenStreetMap extract date); stop_id is the feed's, osm_type and osm_id OpenStreetMap's. Names and positions are as published.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.974a5db1.parquet",
-          "bytes": 50651
+          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.8c14120f.parquet",
+          "bytes": 50556
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.5cee546e.pmtiles",
-          "bytes": 293038
+          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.64c7b1f4.pmtiles",
+          "bytes": 292513
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.9de10b93.geojson",
-          "bytes": 369367
+          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.9cb0fce9.geojson",
+          "bytes": 368526
         },
         "kml": {
-          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.ff3c13f1.kml",
-          "bytes": 605478
+          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.20587264.kml",
+          "bytes": 604066
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.ca3f2eb4.shp.zip",
-          "bytes": 52369
+          "url": "https://data.bharatlas.com/transport/transit/Ferry_Stops.e66cdf4e.shp.zip",
+          "bytes": 52242
         }
       },
       "schema_url": "/api/v1/layers/ferry_stops/schema",
@@ -6109,7 +6109,7 @@
       "source": "OpenStreetMap and KSRTC (croyla/ksrtc-gtfs)",
       "category": "transport",
       "realm": "ground",
-      "rows": 6349,
+      "rows": 6347,
       "provenance": "curated",
       "licence": "ODbL-1.0",
       "attribution": {
@@ -6122,27 +6122,27 @@
           "url": "https://bharatlas.com"
         }
       },
-      "notes": "Published under the Open Database License (ODbL 1.0): you may copy, change and share it if you credit © OpenStreetMap contributors and the sources named here and share changed versions of the data under ODbL. The stops of these feeds (Kadamba Transport Corporation GTFS (ktclgoa.com), CC-BY-4.0, https://ktclgoa.com/gtfs/; KSRTC Karnataka intercity GTFS (croyla/ksrtc-gtfs), MIT-0, https://github.com/croyla/ksrtc-gtfs): KSRTC Karnataka intercity, bus stands and stops on its routes, some outside Karnataka (its timetable ran from August to September 2026; stops only); and the Kadamba (Goa) feed's stops outside Goa, on its routes into Karnataka and Maharashtra (its stops in Goa are city bus stops, in Public transport stops). And every bus station in OpenStreetMap (amenity=bus_station), which also holds city bus stations and depots mapped as stations, leaving out anything mapped as disused or under construction. One row per place: points of one name within 300 m, or of any name within 50 m, are one, and an OpenStreetMap station within 200 m of a feed stop is that stop. state is the LGD state (lgd_states) the point falls in (empty for the few points on the coast or a river just outside that boundary). Every row names its source, source_licence and source_version (the feed's version or start date, or the OpenStreetMap extract date); stop_id is the feed's, osm_type and osm_id OpenStreetMap's. Names and positions are as published.",
+      "notes": "Published under the Open Database License (ODbL 1.0): you may copy, change and share it if you credit © OpenStreetMap contributors and the sources named here and share changed versions of the data under ODbL. The stops of these feeds (Kadamba Transport Corporation GTFS (ktclgoa.com), CC-BY-4.0, https://ktclgoa.com/gtfs/; KSRTC Karnataka intercity GTFS (croyla/ksrtc-gtfs), MIT-0, https://github.com/croyla/ksrtc-gtfs): KSRTC Karnataka intercity, bus stands and stops on its routes, some outside Karnataka (its timetable ran from August to September 2026; stops only); and the Kadamba (Goa) feed's stops outside Goa, on its routes into Karnataka and Maharashtra (its stops in Goa are city bus stops, in Public transport stops). And every bus station in OpenStreetMap (amenity=bus_station), which also holds city bus stations and depots mapped as stations, leaving out anything mapped as disused or under construction. One row per place: points of one name within 300 m, or of any name within 50 m, are one, and an OpenStreetMap station within 200 m of a feed stop is that stop. state is the LGD state (lgd_states) the point falls in (empty for the few points on the coast or a river just outside that boundary). Every row names its source, source_licence and source_version (the feed's version or start date, or the OpenStreetMap extract date); stop_id is the feed's, osm_type and osm_id OpenStreetMap's. Names and positions are as published. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
-          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.8597f5fa.parquet",
-          "bytes": 353836
+          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.d6ea8a51.parquet",
+          "bytes": 353786
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.88843170.pmtiles",
-          "bytes": 2198279
+          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.9b7fa4ac.pmtiles",
+          "bytes": 2197799
         },
         "geojson": {
-          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.8ccb52c2.geojson",
-          "bytes": 2879029
+          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.497e8917.geojson",
+          "bytes": 2878218
         },
         "kml": {
-          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.863ae808.kml",
-          "bytes": 4747445
+          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.9784d404.kml",
+          "bytes": 4746215
         },
         "shapefile": {
-          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.bc3659c2.shp.zip",
-          "bytes": 409765
+          "url": "https://data.bharatlas.com/transport/transit/Intercity_Bus_Stands.3952165e.shp.zip",
+          "bytes": 409577
         }
       },
       "schema_url": "/api/v1/layers/intercity_bus_stands/schema",
@@ -6398,15 +6398,15 @@
         },
         "publisher": null
       },
-      "notes": "The cities of the Smart Cities Mission with central funds claimed and used and their projects (total, completed, under way; Rs crore), as on 1 March 2026, from a Rajya Sabha answer on data.gov.in; the table also lists Sultanpur Lodhi, funded outside the 100 cities. Each city is a point from Wikidata (CC0), found by its name in its state; drawn_as names the Wikidata item and note records a name looked up another way. A mission area can be smaller than the city (an area-based development zone) or a new town. A compilation for reference: the government's own list prevails.",
+      "notes": "The cities of the Smart Cities Mission with central funds claimed and used and their projects (total, completed, under way; Rs crore), as on 1 March 2026, from a Rajya Sabha answer on data.gov.in; the table also lists Sultanpur Lodhi, funded outside the 100 cities. Each city is a point from Wikidata (CC0), found by its name in its state; drawn_as names the Wikidata item and note records a name looked up another way. A mission area can be smaller than the city (an area-based development zone) or a new town. A compilation for reference: the government's own list prevails. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.66dafa66.parquet",
           "bytes": 13234
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.0d0aafdc.pmtiles",
-          "bytes": 3210
+          "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.b28998b8.pmtiles",
+          "bytes": 105008
         },
         "geojson": {
           "url": "https://data.bharatlas.com/boundaries/designations/smart_cities.b8cf2122.geojson",
@@ -6444,15 +6444,15 @@
         },
         "publisher": null
       },
-      "notes": "The 12 heritage cities of the National Heritage City Development and Augmentation Yojana (HRIDAY, 2015 to 2019), with funds allocated, released and used (Rs crore), from a Rajya Sabha answer on data.gov.in. Each city is a point from Wikidata (CC0), found by its name in its state. A compilation for reference: the government's own list prevails.",
+      "notes": "The 12 heritage cities of the National Heritage City Development and Augmentation Yojana (HRIDAY, 2015 to 2019), with funds allocated, released and used (Rs crore), from a Rajya Sabha answer on data.gov.in. Each city is a point from Wikidata (CC0), found by its name in its state. A compilation for reference: the government's own list prevails. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.db1a3851.parquet",
           "bytes": 3649
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.ddb75557.pmtiles",
-          "bytes": 1127
+          "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.eab9113c.pmtiles",
+          "bytes": 17356
         },
         "geojson": {
           "url": "https://data.bharatlas.com/boundaries/designations/hriday_cities.6f5e1c65.geojson",
@@ -6628,15 +6628,15 @@
         },
         "publisher": null
       },
-      "notes": "Towns covered by the Multi-sectoral Development Programme for minority concentration areas in the 12th Five Year Plan (2013), from a Rajya Sabha answer (9 August 2016) on data.gov.in. Each town is a point from Wikidata (CC0), found by its name in its state. 1 listed places with no boundary found are rows without geometry; why_unmapped says why. A compilation for reference: the government's own list prevails.",
+      "notes": "Towns covered by the Multi-sectoral Development Programme for minority concentration areas in the 12th Five Year Plan (2013), from a Rajya Sabha answer (9 August 2016) on data.gov.in. Each town is a point from Wikidata (CC0), found by its name in its state. 1 listed places with no boundary found are rows without geometry; why_unmapped says why. A compilation for reference: the government's own list prevails. Map tiles rebaked by bharatlas with the popup fields only; every column is in the parquet and the downloads.",
       "downloads": {
         "parquet": {
           "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.a3dd9bf5.parquet",
           "bytes": 7870
         },
         "pmtiles": {
-          "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.65e0e3d1.pmtiles",
-          "bytes": 2601
+          "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.8dc45c62.pmtiles",
+          "bytes": 51240
         },
         "geojson": {
           "url": "https://data.bharatlas.com/boundaries/designations/minority_towns.b7af7b3e.geojson",
@@ -7185,6 +7185,57 @@
         "unit": "districts",
         "description": "What each district grew in 2023-24: area, production and yield of 22 main crops, from the crop statistics of the Ministry of Agriculture. Tables beside the map hold every year from 1997-98 to 2024-25."
       }
+    },
+    {
+      "id": "mandis",
+      "level": "mandis",
+      "source": "Agmarknet, India Data Portal, Bhuvan and state boards",
+      "category": "agriculture",
+      "realm": "ground",
+      "rows": 3434,
+      "provenance": "curated",
+      "licence": "NRSC terms",
+      "attribution": {
+        "primary": {
+          "name": "NRSC, ISRO/DOS",
+          "url": "https://www.nrsc.gov.in/"
+        },
+        "publisher": {
+          "name": "India Data Portal (ISB)",
+          "url": "https://indiadataportal.com/"
+        }
+      },
+      "notes": "3,434 mandis with a location we could check. 3,051 of them are among the 4,179 markets Agmarknet listed on 2026-12-27; the rest are names from older lists or state boards and may be closed or renamed (on_agmarknet says which). This is not every mandi in India: those with no location we could trust are left out, and so are older names with nothing to confirm them. The map holds no prices, because they change every day: look a mandi up by its name on Agmarknet (https://agmarknet.gov.in/). Locations: 2,840 from India Data Portal (APMC arrivals and prices, ODC-By), 164 published by the state marketing boards of Himachal Pradesh and Tamil Nadu (All rights reserved on their sites) and by Telangana's open data site (no licence stated), used with credit, and 430 from Bhuvan (Source: NRSC, ISRO/DOS), compiled by ramSeraph (DataMeet) and used under the NRSC terms: non-commercial only. point_from and point_licence say which applies to each mandi. India Data Portal's older price file (2021 onwards) is very large and was read in part. Older names also come from Gramhal (CC0). A location is used only when it is in the mandi's district (or one split off from it) and agrees with the town or village of its name, within 10 km, where we could find one: 1,900 of them had that second check. location says how sure it is: at the town (1,895, within 5 km of a town or village of that name), two sources agree (716), one source (790), sources differ (33, by differ_km).",
+      "downloads": {
+        "parquet": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.1e81b4b4.parquet",
+          "bytes": 196713
+        },
+        "pmtiles": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.66ae6be7.pmtiles",
+          "bytes": 2713252
+        },
+        "geojson": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.db2a891d.geojson",
+          "bytes": 1944120
+        },
+        "kml": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.e5c7baec.kml",
+          "bytes": 3477160
+        },
+        "shapefile": {
+          "url": "https://data.bharatlas.com/agriculture/mandis/Mandis.c8a4ec14.shp.zip",
+          "bytes": 214959
+        }
+      },
+      "schema_url": "/api/v1/layers/mandis/schema",
+      "level_meta": {
+        "label": "Mandis (agricultural markets)",
+        "unit": "mandis",
+        "description": "Where India's mandis are: wholesale and farmers' markets for farm produce, and which of them you can look up on Agmarknet, the government price site."
+      },
+      "non_commercial": true,
+      "licence_notice": "Non-commercial use only: this layer's licence does not allow commercial use. Check its licence before using it in a product, for a client or in paid work."
     }
   ]
 }
