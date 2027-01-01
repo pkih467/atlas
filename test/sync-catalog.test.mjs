@@ -50,17 +50,24 @@ test("fetchCatalog surfaces HTTP and invalid response errors", async () => {
   }), /must include a data array/);
 });
 
-test("syncCatalog omits excluded layers from the local snapshot", async (t) => {
+test("syncCatalog excludes hidden layers and preserves supplemental layers", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "atlas-catalog-sync-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const outputPath = join(directory, "catalog.json");
   const excludedLayerIdsPath = join(directory, "excluded-layer-ids.json");
+  const supplementalLayersPath = join(directory, "supplemental-layers.json");
   await writeFile(excludedLayerIdsPath, JSON.stringify(["remove_me"]));
+  await writeFile(supplementalLayersPath, JSON.stringify([
+    { id: "local_only" },
+    { id: "remove_me" },
+    { id: "keep_me", source: "local copy" },
+  ]));
 
   const count = await syncCatalog({
     url: "https://example.test/layers",
     outputPath,
     excludedLayerIdsPath,
+    supplementalLayersPath,
     fetchImpl: async () => Response.json({
       data: [{ id: "keep_me" }, { id: "remove_me" }],
       total: 2,
@@ -68,6 +75,9 @@ test("syncCatalog omits excluded layers from the local snapshot", async (t) => {
   });
 
   const saved = JSON.parse(await readFile(outputPath, "utf8"));
-  assert.equal(count, 1);
-  assert.deepEqual(saved.layers.map((layer) => layer.id), ["keep_me"]);
+  assert.equal(count, 2);
+  assert.deepEqual(saved.layers, [
+    { id: "keep_me" },
+    { id: "local_only" },
+  ]);
 });

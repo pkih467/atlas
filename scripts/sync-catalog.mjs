@@ -1,10 +1,12 @@
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { mergeCatalogLayers, parseSupplementalLayers } from "../catalog-utils.mjs";
 
 export const DEFAULT_CATALOG_URL = "https://bharatlas.com/api/v1/layers";
 export const OUTPUT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../data/catalog.json");
 export const EXCLUDED_LAYER_IDS_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../data/excluded-layer-ids.json");
+export const SUPPLEMENTAL_LAYERS_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../data/supplemental-layers.json");
 const PAGE_SIZE = 500;
 
 function assertCatalogPage(page, url) {
@@ -70,6 +72,10 @@ export async function readExcludedLayerIds(path = EXCLUDED_LAYER_IDS_PATH) {
   return new Set(excludedIds);
 }
 
+export async function readSupplementalLayers(path = SUPPLEMENTAL_LAYERS_PATH) {
+  return parseSupplementalLayers(JSON.parse(await readFile(path, "utf8")));
+}
+
 export function excludeLayers(layers, excludedIds) {
   return layers.filter((layer) => !excludedIds.has(layer.id));
 }
@@ -78,13 +84,15 @@ export async function syncCatalog({
   url = process.env.BHARATLAS_CATALOG_URL || DEFAULT_CATALOG_URL,
   outputPath = OUTPUT_PATH,
   excludedLayerIdsPath = EXCLUDED_LAYER_IDS_PATH,
+  supplementalLayersPath = SUPPLEMENTAL_LAYERS_PATH,
   fetchImpl = fetch,
 } = {}) {
-  const [catalog, excludedIds] = await Promise.all([
+  const [catalog, excludedIds, supplementalLayers] = await Promise.all([
     fetchCatalog({ url, fetchImpl }),
     readExcludedLayerIds(excludedLayerIdsPath),
+    readSupplementalLayers(supplementalLayersPath),
   ]);
-  const layers = excludeLayers(catalog.layers, excludedIds);
+  const layers = mergeCatalogLayers(catalog.layers, supplementalLayers, excludedIds);
   const output = `${JSON.stringify({ layers }, null, 2)}\n`;
   const temporaryPath = `${outputPath}.${process.pid}.tmp`;
   await mkdir(dirname(outputPath), { recursive: true });

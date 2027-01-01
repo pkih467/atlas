@@ -38,6 +38,7 @@ async function getApi(path, parameters = {}) {
 function renderMetadata(layer) {
   const primary = layer.attribution?.primary;
   const publisher = layer.attribution?.publisher;
+  const sourceRepository = layer.attribution?.source;
   const metadata = [
     ["Layer ID", layer.id],
     ["Category", pretty(layer.category)],
@@ -52,12 +53,14 @@ function renderMetadata(layer) {
     ["Geometry", layer.geometry_type || layer.geometryType || "Not provided by source"],
     ["Coverage", layer.coverage || "Not provided by source"],
   ];
+  if (sourceRepository) metadata.push(["Source repository", sourceRepository.name]);
   document.querySelector("#layer-meta").innerHTML = metadata.map(([label, value]) =>
     `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
 
   const links = [
     ["Primary source", safeUrl(primary?.url)],
     ["Publisher", safeUrl(publisher?.url)],
+    ["Source repository", safeUrl(sourceRepository?.url)],
   ].filter(([, url]) => url);
   const attribution = document.createElement("p");
   attribution.className = "inline-status";
@@ -73,34 +76,56 @@ function renderMetadata(layer) {
   document.querySelector("#download-empty").hidden = downloads.length > 0;
 }
 
-async function loadSchema(layerId) {
+async function loadSchema(layer) {
   const schemaStatus = document.querySelector("#schema-status");
   const table = document.querySelector("#schema-table");
   schemaStatus.textContent = "Loading schema…";
   schemaStatus.classList.remove("error");
   table.replaceChildren();
   try {
-    const response = await getApi(`layers/${encodeURIComponent(layerId)}/schema`);
-    const columns = response.data?.columns;
+    let columns;
+    let rowCount;
+    if (layer.query_supported === false) {
+      let fields = layer.fields;
+      if (!fields && layer.downloads?.pmtiles?.url) {
+        if (!window.pmtiles) throw new Error("The PMTiles library could not be loaded.");
+        const archive = new window.pmtiles.PMTiles(layer.map_url || layer.downloads.pmtiles.url);
+        const metadata = await archive.getMetadata();
+        fields = Object.assign({}, ...metadata.vector_layers.map((vectorLayer) => vectorLayer.fields ?? {}));
+      }
+      columns = Object.entries(fields ?? {}).map(([name, type]) => ({ name, type }));
+      if (columns.length === 0) throw new Error("The supplemental layer does not include field metadata.");
+      rowCount = layer.rows;
+    } else {
+      const response = await getApi(`layers/${encodeURIComponent(layer.id)}/schema`);
+      columns = response.data?.columns;
+      rowCount = response.data.row_count;
+    }
     if (!Array.isArray(columns)) throw new Error("The API response did not contain a columns list.");
     table.innerHTML = `<table><thead><tr><th>Column</th><th>Type</th><th>Values</th></tr></thead><tbody>${columns.map((column) =>
       `<tr><td>${escapeHtml(column.name)}</td><td>${escapeHtml(column.type)}</td><td>${escapeHtml((column.distinct_values ?? []).join(", ") || (column.distinct_count ?? ""))}</td></tr>`).join("")}</tbody></table>`;
-    schemaStatus.textContent = `${columns.length} columns · ${Number(response.data.row_count).toLocaleString()} rows`;
+    schemaStatus.textContent = Number.isFinite(rowCount)
+      ? `${columns.length} columns · ${rowCount.toLocaleString()} rows`
+      : `${columns.length} columns`;
   } catch (error) {
     schemaStatus.textContent = error.message;
     schemaStatus.classList.add("error");
   }
 }
 
-async function runQuery(layerId, form) {
+async function runQuery(layer, form) {
   const queryStatus = document.querySelector("#query-status");
   const output = document.querySelector("#query-result");
+  if (layer.query_supported === false) {
+    queryStatus.textContent = "This source does not publish an Atlas query endpoint.";
+    return;
+  }
   queryStatus.textContent = "Running query…";
   queryStatus.classList.remove("error");
   output.hidden = true;
   const parameters = Object.fromEntries(new FormData(form));
   try {
-    const response = await getApi(`layers/${encodeURIComponent(layerId)}/query`, parameters);
+    const response = await getApi(`layers/${encodeURIComponent(layer.id)}/query`, parameters);
     output.textContent = JSON.stringify(response, null, 2);
     output.hidden = false;
     queryStatus.textContent = "Query complete.";
@@ -122,7 +147,9 @@ if (!layerId) {
     .then((catalog) => {
       const layer = catalog.layers.find((item) => item.id === layerId);
       if (!layer) throw new Error(`Layer "${layerId}" was not found in the local catalog snapshot.`);
-      const name = layer.name || layer.level_meta?.label || pretty(layer.id);
+      const name = layer.id === "gs_highways"
+        ? "NHAI Highways"
+        : layer.name || layer.level_meta?.label || pretty(layer.id);
       document.title = `${name} — Atlas`;
       document.querySelector("#layer-title").textContent = name;
       document.querySelector("#layer-category").textContent = pretty(layer.category);
@@ -130,11 +157,17 @@ if (!layerId) {
       document.querySelector("#open-map-explorer").href = `index.html?layer=${encodeURIComponent(layer.id)}`;
       renderMetadata(layer);
       window.initializeAtlasMap(layer);
-      document.querySelector("#load-schema").addEventListener("click", () => loadSchema(layerId));
-      document.querySelector("#query-form").addEventListener("submit", (event) => {
-        event.preventDefault();
-        runQuery(layerId, event.currentTarget);
-      });
+      document.querySelector("#load-schema").addEventListener("click", () => loadSchema(layer));
+      const queryForm = document.querySelector("#query-form");
+      if (layer.query_supported === false) {
+        queryForm.hidden = true;
+        document.querySelector("#query-status").textContent = "This source does not publish an Atlas query endpoint.";
+      } else {
+        queryForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          runQuery(layer, event.currentTarget);
+        });
+      }
       content.hidden = false;
       status.textContent = "";
       status.hidden = true;

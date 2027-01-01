@@ -283,20 +283,24 @@ function createOverlayLayers(vectorLayers, {
   color = "#645de2",
   fillOpacity = 0.3,
   outlinePolygons = false,
+  sourceType = "vector",
+  featureFilter = null,
+  pointRadius = 5,
 } = {}) {
   const layers = [];
+  const withFeatureFilter = (geometryFilter) => (
+    featureFilter ? ["all", featureFilter, geometryFilter] : geometryFilter
+  );
   for (const [index, vectorLayer] of vectorLayers.entries()) {
-    const shared = {
-      source: sourceId,
-      "source-layer": vectorLayer.id,
-    };
+    const shared = { source: sourceId };
+    if (sourceType === "vector") shared["source-layer"] = vectorLayer.id;
     const layerPrefix = `${prefix}-${index}`;
     layers.push(
       {
         ...shared,
         id: `${layerPrefix}-fill`,
         type: "fill",
-        filter: ["==", ["geometry-type"], "Polygon"],
+        filter: withFeatureFilter(["==", ["geometry-type"], "Polygon"]),
         paint: {
           "fill-color": color,
           "fill-opacity": fillOpacity,
@@ -307,9 +311,9 @@ function createOverlayLayers(vectorLayers, {
         ...shared,
         id: `${layerPrefix}-line`,
         type: "line",
-        filter: outlinePolygons
+        filter: withFeatureFilter(outlinePolygons
           ? ["any", ["==", ["geometry-type"], "LineString"], ["==", ["geometry-type"], "Polygon"]]
-          : ["==", ["geometry-type"], "LineString"],
+          : ["==", ["geometry-type"], "LineString"]),
         paint: {
           "line-color": color,
           "line-width": outlinePolygons ? 1 : 2,
@@ -319,9 +323,9 @@ function createOverlayLayers(vectorLayers, {
         ...shared,
         id: `${layerPrefix}-point`,
         type: "circle",
-        filter: ["==", ["geometry-type"], "Point"],
+        filter: withFeatureFilter(["==", ["geometry-type"], "Point"]),
         paint: {
-          "circle-radius": 5,
+          "circle-radius": pointRadius,
           "circle-color": color,
           "circle-stroke-color": "#fff",
           "circle-stroke-width": 1.5,
@@ -362,6 +366,8 @@ function installVectorOverlay(map, protocol, {
   color,
   fillOpacity,
   outlinePolygons,
+  featureFilter,
+  pointRadius,
 }) {
   const styles = createOverlayLayers(metadata.vector_layers, {
     sourceId,
@@ -369,6 +375,8 @@ function installVectorOverlay(map, protocol, {
     color,
     fillOpacity,
     outlinePolygons,
+    featureFilter,
+    pointRadius,
   });
   protocol.add(archive);
   try {
@@ -392,12 +400,63 @@ function installVectorOverlay(map, protocol, {
   return styles;
 }
 
+function installGeoJsonOverlay(map, {
+  dataUrl,
+  metadata,
+  sourceId,
+  color,
+  fillOpacity,
+  outlinePolygons,
+  featureFilter,
+  pointRadius,
+  attribution,
+}) {
+  if (!Array.isArray(metadata.vector_layers) || metadata.vector_layers.length === 0) {
+    throw new Error("This GeoJSON layer has no feature schema supported by the map viewer.");
+  }
+  const styles = createOverlayLayers(metadata.vector_layers, {
+    sourceId,
+    prefix: sourceId,
+    color,
+    fillOpacity,
+    outlinePolygons,
+    sourceType: "geojson",
+    featureFilter,
+    pointRadius,
+  });
+  try {
+    map.addSource(sourceId, {
+      type: "geojson",
+      data: dataUrl,
+      attribution: attribution || "© Layer data providers",
+    });
+    const firstBasemapLabel = map.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
+    for (const style of styles) {
+      map.addLayer(style, style.type === "symbol" ? undefined : firstBasemapLabel);
+    }
+  } catch (error) {
+    for (const style of [...styles].reverse()) {
+      if (map.getLayer(style.id)) map.removeLayer(style.id);
+    }
+    if (map.getSource(sourceId)) map.removeSource(sourceId);
+    throw error;
+  }
+  return styles;
+}
+
 function uninstallVectorOverlay(map, protocol, { archive, sourceId, styles }) {
   for (const style of [...styles].reverse()) {
     if (map.getLayer(style.id)) map.removeLayer(style.id);
   }
   if (map.getSource(sourceId)) map.removeSource(sourceId);
   protocol.remove?.(archive);
+}
+
+function uninstallGeoJsonOverlay(map, { sourceId, styles }) {
+  for (const style of [...styles].reverse()) {
+    if (map.getLayer(style.id)) map.removeLayer(style.id);
+  }
+  if (map.getSource(sourceId)) map.removeSource(sourceId);
 }
 
 function setVectorOverlayVisible(map, styles, visible) {
@@ -494,7 +553,7 @@ function featurePopup(feature, layer, locality = null, localityStatus = "") {
     return root;
   }
 
-  const preferred = ["school_nam", "school_name", "name", "Name", "NAME", "dtname", "stname", "district", "place"];
+  const preferred = ["school_nam", "school_name", "ps", "name", "Name", "NAME", "dtname", "stname", "district", "place"];
   const titleKey = preferred.find((key) => properties[key] != null);
   const root = document.createElement("div");
   root.className = "map-popup";
@@ -520,27 +579,41 @@ function featurePopup(feature, layer, locality = null, localityStatus = "") {
 
 async function initializeAtlasMap(layer) {
   const mapElement = document.querySelector("#map");
-  const tileUrl = layer.downloads?.pmtiles?.url;
-  if (!tileUrl) {
+  const tileUrl = layer.map_url || layer.downloads?.pmtiles?.url;
+  const geojsonUrl = layer.downloads?.geojson?.url;
+  if (!tileUrl && !geojsonUrl) {
     mapElement.hidden = true;
-    showMapMessage("No vector map is published for this layer. Use one of the available downloads below.");
+    showMapMessage("No interactive map is published for this layer. Use one of the available downloads below.");
     return;
   }
 
   try {
-    if (!window.maplibregl || !window.pmtiles) {
+    if (!window.maplibregl || (tileUrl && !window.pmtiles)) {
       throw new Error("The interactive map libraries could not be loaded. Check your connection and reload.");
     }
 
-    showMapMessage("Reading vector map metadata…");
-    const archive = new window.pmtiles.PMTiles(tileUrl);
-    const metadata = await archive.getMetadata();
+    let archive;
+    let metadata;
+    if (tileUrl) {
+      showMapMessage("Reading vector map metadata…");
+      archive = new window.pmtiles.PMTiles(tileUrl);
+      metadata = await archive.getMetadata();
+    } else {
+      showMapMessage("Loading GeoJSON map data…");
+      metadata = {
+        bounds: layer.bounds,
+        vector_layers: [{ id: layer.id, fields: layer.fields ?? {} }],
+      };
+    }
     const vectorLayers = metadata.vector_layers;
     if (!Array.isArray(vectorLayers) || vectorLayers.length === 0) {
-      throw new Error("This PMTiles file does not contain vector layers supported by the map viewer.");
+      throw new Error("This map source does not contain vector layers supported by the map viewer.");
     }
-    const protocol = new window.pmtiles.Protocol();
-    window.maplibregl.addProtocol("pmtiles", protocol.tile);
+    let protocol;
+    if (tileUrl) {
+      protocol = new window.pmtiles.Protocol();
+      window.maplibregl.addProtocol("pmtiles", protocol.tile);
+    }
     const map = new window.maplibregl.Map({
       container: mapElement,
       style: MAP_STYLE,
@@ -554,7 +627,7 @@ async function initializeAtlasMap(layer) {
     let usingNeutralStyle = false;
     map.on("error", (event) => {
       if (event.sourceId === "atlas-layer") {
-        showMapMessage(`Unable to load vector tiles: ${event.error?.message || "request failed"}`, true);
+        showMapMessage(`Unable to load layer data: ${event.error?.message || "request failed"}`, true);
       } else if (!map.isStyleLoaded() && !usingNeutralStyle) {
         usingNeutralStyle = true;
         showMapMessage("Basemap unavailable. Showing layer data on a neutral map background.");
@@ -567,13 +640,25 @@ async function initializeAtlasMap(layer) {
         hideIndiaCountryLabels(map);
         prioritizeMajorPlaceLabels(map);
         prioritizeMajorPlaceLabels(map);
-        const styles = installVectorOverlay(map, protocol, {
-          archive,
-          tileUrl,
-          metadata,
-          sourceId: "atlas-layer",
-          color: "#645de2",
-        });
+        const styles = tileUrl
+          ? installVectorOverlay(map, protocol, {
+            archive,
+            tileUrl,
+            metadata,
+            sourceId: "atlas-layer",
+            color: "#645de2",
+            featureFilter: layer.feature_filter,
+            pointRadius: layer.point_radius,
+          })
+          : installGeoJsonOverlay(map, {
+            dataUrl: geojsonUrl,
+            metadata,
+            sourceId: "atlas-layer",
+            color: "#645de2",
+            featureFilter: layer.feature_filter,
+            pointRadius: layer.point_radius,
+            attribution: layer.attribution?.primary?.name,
+          });
 
         map.on("click", styles.map((style) => style.id), (event) => {
           const feature = event.features?.[0];
@@ -623,7 +708,9 @@ window.atlasMapUtils = {
   parseSavedPlaces,
   createOverlayLayers,
   installVectorOverlay,
+  installGeoJsonOverlay,
   uninstallVectorOverlay,
+  uninstallGeoJsonOverlay,
   setVectorOverlayVisible,
   featurePopup,
   schoolFeatureDetails,
