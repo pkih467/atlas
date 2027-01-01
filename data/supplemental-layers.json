@@ -1,0 +1,196 @@
+[
+  {
+    "id": "all_india_police_station",
+    "name": "All India Police Station",
+    "level": "police-stations",
+    "level_meta": {
+      "label": "India-wide police station locations"
+    },
+    "category": "people",
+    "realm": "ground",
+    "rows": 16459,
+    "geometry_type": "Point",
+    "coverage": "India",
+    "source": "Bureau of Police Research and Development (BPR&D), via India Geodata",
+    "provenance": "curated",
+    "licence": "Unspecified",
+    "query_supported": false,
+    "attribution": {
+      "primary": {
+        "name": "Bureau of Police Research and Development (BPR&D)",
+        "url": "https://bprd.nic.in/"
+      },
+      "publisher": {
+        "name": "yashveeeeeeer/india-geodata",
+        "url": "https://github.com/yashveeeeeeer/india-geodata"
+      },
+      "source": {
+        "name": "datta07/INDIAN-SHAPEFILES",
+        "url": "https://github.com/datta07/INDIAN-SHAPEFILES"
+      }
+    },
+    "notes": "16,459 police-station points; source vintage 2019. Upstream dataset metadata lists the licence as unspecified. Atlas reads the original GeoJSON directly rather than bundling a copy.",
+    "bounds": [
+      68.53847,
+      7.01653,
+      97.006616,
+      34.84755
+    ],
+    "fields": {
+      "state": "String",
+      "state_cd": "String",
+      "district": "String",
+      "district_c": "String",
+      "ps": "String",
+      "ps_cd": "String",
+      "latitude": "Number",
+      "longitude": "Number"
+    },
+    "state_aliases": {
+      "DADRA,NAGAR HAVELI,DAMAN & DIU": "DADRA AND NAGAR HAVELI AND DAMAN AND DIU"
+    },
+    "point_radius": [
+      "interpolate",
+      [
+        "linear"
+      ],
+      [
+        "zoom"
+      ],
+      3,
+      1.4,
+      8,
+      3.2,
+      14,
+      5
+    ],
+    "downloads": {
+      "geojson": {
+        "url": "https://raw.githubusercontent.com/yashveeeeeeer/india-geodata/a9705fab4989c0d4a6fc4d7d93d33e324387476e/data/police/stations/INDIA_POLICE_STATIONS.geojson",
+        "bytes": 5269146
+      }
+    }
+  },
+  {
+    "id": "state_highways",
+    "name": "State Highways",
+    "level": "state-highway",
+    "category": "transport",
+    "realm": "ground",
+    "geometry_type": "LineString",
+    "coverage": "India",
+    "source": "National Informatics Centre (NIC) Bharatmaps, via India Geodata",
+    "provenance": "curated",
+    "licence": "CC0-1.0",
+    "query_supported": false,
+    "attribution": {
+      "primary": {
+        "name": "National Informatics Centre (NIC) Bharatmaps",
+        "url": "https://bharatmaps.gov.in/"
+      },
+      "publisher": {
+        "name": "yashveeeeeeer/india-geodata",
+        "url": "https://github.com/yashveeeeeeer/india-geodata"
+      },
+      "source": {
+        "name": "ramSeraph/indian_transport",
+        "url": "https://github.com/ramSeraph/indian_transport"
+      }
+    },
+    "notes": "Filtered from the NIC Roads 2024 PMTiles to show State Highway classifications only. The source also contains national and district roads. The archive is 1.45 GB; Atlas requests bounded byte ranges through its same-origin Vercel endpoint.",
+    "map_url": "/api/nic-roads",
+    "feature_filter": [
+      "any",
+      [
+        "==",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "Class"
+            ]
+          ]
+        ],
+        "state highway"
+      ],
+      [
+        "==",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "class"
+            ]
+          ]
+        ],
+        "state highway"
+      ],
+      [
+        "==",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "CLASS"
+            ]
+          ]
+        ],
+        "state highway"
+      ],
+      [
+        "==",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "road_type"
+            ]
+          ]
+        ],
+        "sh"
+      ],
+      [
+        "==",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "Road_type"
+            ]
+          ]
+        ],
+        "sh"
+      ],
+      [
+        "==",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "road_type_1"
+            ]
+          ]
+        ],
+        "sh"
+      ]
+    ],
+    "downloads": {
+      "pmtiles": {
+        "url": "https://github.com/yashveeeeeeer/india-geodata/releases/download/infra/nic-roads/NIC_Roads.pmtiles",
+        "bytes": 1448365321
+      }
+    }
+  }
+]

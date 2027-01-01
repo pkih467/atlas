@@ -185,7 +185,15 @@ const pretty = (value) => String(value ?? "")
   .replaceAll("-", " ")
   .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-const layerName = (layer) => layer.name || layer.level_meta?.label || pretty(layer.id);
+const LAYER_NAME_OVERRIDES = new Map([
+  ["gs_highways", "NHAI Highways"],
+]);
+const layerName = (layer) => LAYER_NAME_OVERRIDES.get(layer.id)
+  || layer.name
+  || layer.level_meta?.label
+  || pretty(layer.id);
+const hasMapData = (layer) => Boolean(layer.map_url || layer.downloads?.pmtiles?.url || layer.downloads?.geojson?.url);
+
 function layerGroupFor(layer) {
   const preferredGroup = PREFERRED_LAYER_GROUP.get(layer.id);
   if (preferredGroup) return preferredGroup;
@@ -580,7 +588,7 @@ function renderAvailable() {
       button.className = "add-layer-button";
       button.type = "button";
       button.dataset.layerId = layer.id;
-      const hasMap = Boolean(layer.downloads?.pmtiles?.url);
+      const hasMap = hasMapData(layer);
       const isSelected = selected.has(layer.id);
       const isPending = pending.has(layer.id);
       button.disabled = !hasMap || !mapReady || catalogRefreshing || isPending;
@@ -629,6 +637,7 @@ function createLayerDetails(layer, isOpen = false) {
 
   const primary = layer.attribution?.primary;
   const publisher = layer.attribution?.publisher;
+  const sourceRepository = layer.attribution?.source;
   const metadata = [
     ["Layer ID", layer.id],
     ["Theme", pretty(layer.category) || "Unknown"],
@@ -644,6 +653,7 @@ function createLayerDetails(layer, isOpen = false) {
     ["Provenance", layer.provenance || "Not provided"],
     ["Tags", Array.isArray(layer.tags) && layer.tags.length ? layer.tags.join(", ") : "None listed"],
   ];
+  if (sourceRepository) metadata.push(["Source repository", sourceRepository.name]);
   const list = document.createElement("dl");
   list.className = "available-layer-meta";
   for (const [label, value] of metadata) {
@@ -658,6 +668,7 @@ function createLayerDetails(layer, isOpen = false) {
   const attributionLinks = [
     ["Primary source", primary?.url],
     ["Publisher", publisher?.url],
+    ["Source repository", sourceRepository?.url],
   ].map(([label, url]) => [label, safeHttpsUrl(url)]).filter(([, url]) => url);
   if (attributionLinks.length) {
     const links = document.createElement("p");
@@ -753,7 +764,9 @@ function applyVisibility(entry) {
   const utils = mapUtils();
   for (const sublayer of entry.metadata.vector_layers) {
     const enabled = entry.visible && entry.enabledSublayers.has(sublayer.id);
-    const styles = entry.styles.filter((style) => style["source-layer"] === sublayer.id);
+    const styles = entry.sourceType === "geojson"
+      ? entry.styles
+      : entry.styles.filter((style) => style["source-layer"] === sublayer.id);
     utils.setVectorOverlayVisible(map, styles, enabled);
   }
 }
@@ -854,10 +867,11 @@ function fitToLayer(entry) {
 
 function applyStateFilter(entry, stateName = selectedStateName) {
   for (const style of entry.styles) {
-    const vectorLayer = entry.metadata.vector_layers.find(
-      (candidate) => candidate.id === style["source-layer"],
-    );
-    const stateFilter = mapUtils().stateFilterForVectorLayer(vectorLayer, stateName);
+    const vectorLayer = entry.sourceType === "geojson"
+      ? entry.metadata.vector_layers[0]
+      : entry.metadata.vector_layers.find((candidate) => candidate.id === style["source-layer"]);
+    const selectedState = entry.layer.state_aliases?.[stateName] || stateName;
+    const stateFilter = mapUtils().stateFilterForVectorLayer(vectorLayer, selectedState);
     map.setFilter(style.id, stateFilter
       ? ["all", ...(style.filter ? [style.filter] : []), stateFilter]
       : style.filter ?? null);
@@ -1127,13 +1141,25 @@ function detachFeatureInteractions(entry) {
 function restoreSelectedLayers() {
   for (const entry of selected.values()) {
     try {
-      entry.styles = mapUtils().installVectorOverlay(map, protocol, {
-        archive: entry.archive,
-        tileUrl: entry.tileUrl,
-        metadata: entry.metadata,
-        sourceId: entry.sourceId,
-        color: entry.color,
-      });
+      entry.styles = entry.sourceType === "geojson"
+        ? mapUtils().installGeoJsonOverlay(map, {
+          dataUrl: entry.geojsonUrl,
+          metadata: entry.metadata,
+          sourceId: entry.sourceId,
+          color: entry.color,
+          featureFilter: entry.layer.feature_filter,
+          pointRadius: entry.layer.point_radius,
+          attribution: entry.layer.attribution?.primary?.name,
+        })
+        : mapUtils().installVectorOverlay(map, protocol, {
+          archive: entry.archive,
+          tileUrl: entry.tileUrl,
+          metadata: entry.metadata,
+          sourceId: entry.sourceId,
+          color: entry.color,
+          featureFilter: entry.layer.feature_filter,
+          pointRadius: entry.layer.point_radius,
+        });
       applyStateFilter(entry, selectedStateName);
       attachFeatureInteractions(entry);
     } catch (error) {
@@ -1179,7 +1205,11 @@ function removeLayer(layerId) {
   const entry = selected.get(layerId);
   if (!entry) return;
   detachFeatureInteractions(entry);
-  mapUtils().uninstallVectorOverlay(map, protocol, entry);
+  if (entry.sourceType === "geojson") {
+    mapUtils().uninstallGeoJsonOverlay(map, entry);
+  } else {
+    mapUtils().uninstallVectorOverlay(map, protocol, entry);
+  }
   selected.delete(layerId);
   renderAvailable();
   setStatus(`${layerName(entry.layer)} removed from the map.`);
@@ -1202,41 +1232,64 @@ function clearSelectedLayers() {
 
 async function addLayer(layer) {
   if (!mapReady || selected.has(layer.id) || pending.has(layer.id)) return;
-  const tileUrl = layer.downloads?.pmtiles?.url;
-  if (!tileUrl) return;
+  const tileUrl = layer.map_url || layer.downloads?.pmtiles?.url;
+  const geojsonUrl = layer.downloads?.geojson?.url;
+  const sourceType = tileUrl ? "vector" : geojsonUrl ? "geojson" : "";
+  if (!sourceType) return;
 
   const currentGeneration = generation;
   pending.add(layer.id);
   renderAvailable();
-  setStatus(`Loading ${layerName(layer)} vector map…`);
+  setStatus(`Loading ${layerName(layer)} map data…`);
   let archive;
+  let metadata;
   let sourceId;
   let styles;
   try {
-    archive = new window.pmtiles.PMTiles(tileUrl);
-    const metadata = await archive.getMetadata();
+    if (sourceType === "vector") {
+      archive = new window.pmtiles.PMTiles(tileUrl);
+      metadata = await archive.getMetadata();
+    } else {
+      metadata = {
+        bounds: layer.bounds,
+        vector_layers: [{ id: layer.id, fields: layer.fields ?? {} }],
+      };
+    }
     if (currentGeneration !== generation) return;
     if (!Array.isArray(metadata.vector_layers) || metadata.vector_layers.length === 0) {
-      throw new Error("This PMTiles archive has no vector sublayers.");
+      throw new Error("This map source has no feature layers.");
     }
 
     const slug = layer.id.replace(/[^a-zA-Z0-9_-]/g, "-");
     sourceId = `atlas-${slug}-${currentGeneration}-${colorIndex}`;
     const color = LAYER_COLORS[colorIndex % LAYER_COLORS.length];
-    styles = mapUtils().installVectorOverlay(map, protocol, {
-      archive,
-      tileUrl,
+    const overlayOptions = {
       metadata,
       sourceId,
       color,
       fillOpacity: layer.category === "boundaries" ? 0.02 : undefined,
       outlinePolygons: layer.category === "boundaries",
-    });
+      featureFilter: layer.feature_filter,
+      pointRadius: layer.point_radius,
+    };
+    styles = sourceType === "geojson"
+      ? mapUtils().installGeoJsonOverlay(map, {
+        ...overlayOptions,
+        dataUrl: geojsonUrl,
+        attribution: layer.attribution?.primary?.name,
+      })
+      : mapUtils().installVectorOverlay(map, protocol, {
+        ...overlayOptions,
+        archive,
+        tileUrl,
+      });
     orderIndiaMaskLayers();
     const entry = {
       layer,
+      sourceType,
       archive,
       tileUrl,
+      geojsonUrl,
       metadata,
       sourceId,
       styles,
@@ -1275,7 +1328,11 @@ async function addLayer(layer) {
     }
   } catch (error) {
     if (sourceId && styles) {
-      mapUtils().uninstallVectorOverlay(map, protocol, { archive, sourceId, styles });
+      if (sourceType === "geojson") {
+        mapUtils().uninstallGeoJsonOverlay(map, { sourceId, styles });
+      } else {
+        mapUtils().uninstallVectorOverlay(map, protocol, { archive, sourceId, styles });
+      }
     }
     if (currentGeneration === generation) setStatus(`Could not add ${layerName(layer)}: ${error.message}`, true);
   } finally {
@@ -1328,7 +1385,16 @@ async function fetchLiveCatalog() {
     throw new Error("The excluded-layer list is invalid.");
   }
   const excluded = new Set(excludedIds);
-  return layers.filter((layer) => !excluded.has(layer.id));
+  const supplementalResponse = await fetch("./data/supplemental-layers.json", {
+    cache: "no-cache",
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!supplementalResponse.ok) {
+    throw new Error(`The supplemental-layer list request failed (${supplementalResponse.status}).`);
+  }
+  const supplementalLayers = await supplementalResponse.json();
+  const { mergeCatalogLayers } = await import("./catalog-utils.mjs");
+  return mergeCatalogLayers(layers, supplementalLayers, excluded);
 }
 
 async function refreshCatalog({ reloadSelected = true, showStatus = true } = {}) {
@@ -1353,9 +1419,9 @@ async function refreshCatalog({ reloadSelected = true, showStatus = true } = {})
     let restored = 0;
     let unavailable = 0;
     const toRestore = selectedIds.map((id) => catalogLayers.find((layer) => layer.id === id));
-    unavailable = toRestore.filter((layer) => !layer?.downloads?.pmtiles?.url).length;
+    unavailable = toRestore.filter((layer) => !layer || !hasMapData(layer)).length;
     await Promise.all(toRestore
-      .filter((layer) => layer?.downloads?.pmtiles?.url)
+      .filter((layer) => layer && hasMapData(layer))
       .map((layer) => addLayer(layer)));
     restored = selectedIds.filter((id) => selected.has(id)).length;
     if (previousView) map.jumpTo(previousView);
@@ -1363,7 +1429,7 @@ async function refreshCatalog({ reloadSelected = true, showStatus = true } = {})
     const updatedAt = new Date().toLocaleTimeString();
     if (showStatus) {
       const failures = selectedIds.length - restored;
-      setStatus(`Updated ${catalogLayers.length} layers at ${updatedAt}.${failures ? ` ${failures} selected layer(s) could not be restored.` : ""}${unavailable ? ` ${unavailable} no longer have vector maps.` : ""}`, failures > 0);
+      setStatus(`Updated ${catalogLayers.length} layers at ${updatedAt}.${failures ? ` ${failures} selected layer(s) could not be restored.` : ""}${unavailable ? ` ${unavailable} no longer have map data.` : ""}`, failures > 0);
     }
     return true;
   } catch (error) {
@@ -1461,7 +1527,7 @@ function initializeMap() {
       } else if (event.sourceId === INDIA_MASK_SOURCE) {
         setStatus("The India-only boundary mask could not be loaded.", true);
       } else if (event.sourceId && [...selected.values()].some((entry) => entry.sourceId === event.sourceId)) {
-        setStatus(`A vector tile could not be loaded: ${event.error?.message || "request failed"}`, true);
+        setStatus(`Map layer data could not be loaded: ${event.error?.message || "request failed"}`, true);
       } else if (!mapReady && !usingNeutralStyle) {
         usingNeutralStyle = true;
         setStatus("Basemap unavailable. Continuing with a neutral background; vector layers remain available.");

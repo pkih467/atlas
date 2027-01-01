@@ -237,6 +237,57 @@ test("school overlays show school names as zoom-dependent point labels", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(label.layout["text-field"])), ["get", "school_nam"]);
 });
 
+test("feature filters compose with geometry filters on vector overlays", () => {
+  const featureFilter = ["==", ["get", "Class"], "State Highway"];
+  const [, line] = context.createOverlayLayers([{ id: "roads" }], {
+    featureFilter,
+  });
+
+  assert.deepEqual(JSON.parse(JSON.stringify(line.filter)), [
+    "all",
+    featureFilter,
+    ["==", ["geometry-type"], "LineString"],
+  ]);
+});
+
+test("GeoJSON overlays use GeoJSON sources without vector source-layer fields", () => {
+  const sources = new Map();
+  const layers = new Map();
+  const map = {
+    addSource: (id, source) => sources.set(id, source),
+    getSource: (id) => sources.get(id),
+    removeSource: (id) => sources.delete(id),
+    getStyle: () => ({ layers: [{ id: "road-label", type: "symbol" }] }),
+    addLayer: (layer) => layers.set(layer.id, layer),
+    getLayer: (id) => layers.get(id),
+    removeLayer: (id) => layers.delete(id),
+  };
+  const styles = context.window.atlasMapUtils.installGeoJsonOverlay(map, {
+    dataUrl: "https://data.example/police-stations.geojson",
+    metadata: { vector_layers: [{ id: "stations", fields: { state: "String" } }] },
+    sourceId: "stations",
+    color: "#645de2",
+    pointRadius: 3,
+    attribution: "BPR&D",
+  });
+
+  assert.deepEqual(JSON.parse(JSON.stringify(sources.get("stations"))), {
+    type: "geojson",
+    data: "https://data.example/police-stations.geojson",
+    attribution: "BPR&D",
+  });
+  assert.equal(styles.length, 3);
+  assert.ok(styles.every((style) => !("source-layer" in style)));
+  assert.equal(styles.find((style) => style.type === "circle").paint["circle-radius"], 3);
+
+  context.window.atlasMapUtils.uninstallGeoJsonOverlay(map, {
+    sourceId: "stations",
+    styles,
+  });
+  assert.equal(sources.size, 0);
+  assert.equal(layers.size, 0);
+});
+
 test("school geometry stays below basemap labels while school names remain above", () => {
   const additions = [];
   const map = {
