@@ -209,6 +209,20 @@ test("map overlay styles cover polygon, line and point vector layers", () => {
   );
 });
 
+test("boundary overlays keep polygon interiors transparent", () => {
+  const [fill, line] = context.createOverlayLayers([{ id: "districts" }], {
+    fillOpacity: 0.02,
+    outlinePolygons: true,
+  });
+  assert.equal(fill.paint["fill-opacity"], 0.02);
+  assert.equal(fill.paint["fill-outline-color"], "#645de2");
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(line.filter)),
+    ["any", ["==", ["geometry-type"], "LineString"], ["==", ["geometry-type"], "Polygon"]],
+  );
+  assert.equal(line.paint["line-width"], 1);
+});
+
 test("school overlays show school names as zoom-dependent point labels", () => {
   const [fill, line, point, label] = context.createOverlayLayers([{
     id: "schools",

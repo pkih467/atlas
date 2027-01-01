@@ -8,6 +8,7 @@
   },
   "scripts": {
     "sync": "node scripts/sync-catalog.mjs",
+    "sync:aiwatchdogs": "node scripts/sync-aiwatchdogs.mjs",
     "test": "node --test",
     "start:mcp": "node mcp/server.mjs"
   },

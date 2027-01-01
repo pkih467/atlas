@@ -1,17 +1,21 @@
-const CACHE_NAME = "atlas-pwa-v49";
+const CACHE_NAME = "atlas-pwa-v54";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./audits.html",
   "./layers.html",
   "./map.html",
   "./styles.css",
   "./app.js",
+  "./audits.js",
   "./map-view.js",
   "./map-explorer.js",
   "./view.html",
   "./view.js",
   "./pwa.js",
   "./data/catalog.json",
+  "./data/excluded-layer-ids.json",
+  "./data/aiwatchdogs.json",
   "./data/india-map-mask.geojson",
   "./favicon.svg",
   "./manifest.webmanifest",
@@ -63,6 +67,24 @@ self.addEventListener("fetch", (event) => {
           status: 503,
           headers: { "content-type": "text/plain; charset=utf-8" },
         });
+      }
+    })());
+    return;
+  }
+
+  if (url.pathname.endsWith("/data/aiwatchdogs.json")) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        throw new Error("Civic audit data is unavailable offline.");
       }
     })());
     return;

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Civic audits — Atlas</title>
+  <meta name="description" content="Browse AI Watchdogs India civic-audit projects, public findings and government releases.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/atlas-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>atlas</span></a>
+    <a class="audits-nav active" href="audits.html" aria-current="page">CIVIC AUDITS</a>
+    <nav aria-label="Main navigation">
+      <a class="map-nav" href="index.html">MAP</a>
+    </nav>
+  </header>
+  <main class="page audits-page">
+    <section class="audits-hero" aria-labelledby="audits-title">
+      <div class="audits-hero-copy">
+        <p class="audit-eyebrow">AI WATCHDOGS INDIA</p>
+        <h1 id="audits-title">Civic audits,<br><span>easy to follow.</span></h1>
+        <p class="lead">Explore projects, published findings, and official releases. Each record links back to its source.</p>
+        <div class="audits-actions">
+          <a class="audit-button primary" href="#findings">Explore findings <span aria-hidden="true">→</span></a>
+          <a class="audit-button" href="#projects">Browse projects</a>
+        </div>
+      </div>
+      <aside class="audits-featured" aria-labelledby="featured-finding-heading">
+        <p class="audit-eyebrow" id="featured-finding-heading">LATEST FINDING</p>
+        <time id="featured-date"></time>
+        <h2 id="featured-title">Loading the latest finding…</h2>
+        <div id="featured-links" class="featured-links"></div>
+      </aside>
+    </section>
+
+    <nav class="audit-section-nav" aria-label="Civic audit sections">
+      <a href="#findings">Findings <span id="findings-nav-count"></span></a>
+      <a href="#projects">Projects <span id="projects-nav-count"></span></a>
+      <a href="#public-findings-section" id="ledger-nav">Public ledger <span id="ledger-nav-count"></span></a>
+      <a href="#releases">Official releases <span id="releases-nav-count"></span></a>
+    </nav>
+
+    <div class="audits-tools">
+      <p id="audits-status" class="catalog-status" role="status">Loading civic audit data…</p>
+      <label class="audit-search">Search all audits
+        <input id="audit-search" type="search" placeholder="Search projects, findings, or releases">
+      </label>
+    </div>
+
+    <div id="audit-summary" class="audit-summary" aria-label="AI Watchdogs activity summary"></div>
+
+    <section id="findings" class="audit-section">
+      <div class="section-heading">
+        <div>
+          <p class="audit-eyebrow">LATEST REPORTS</p>
+          <h2>Latest findings</h2>
+        </div>
+        <span id="finding-count"></span>
+      </div>
+      <div id="latest-findings" class="latest-findings"></div>
+      <p id="findings-empty" class="audit-empty" hidden>No findings match this search.</p>
+      <details id="all-findings-details" class="audit-expand">
+        <summary>Browse all findings <span id="findings-archive-count"></span></summary>
+        <ol id="audit-findings" class="audit-records"></ol>
+      </details>
+    </section>
+
+    <section id="projects" class="audit-section">
+      <div class="section-heading">
+        <div>
+          <p class="audit-eyebrow">ONGOING WORK</p>
+          <h2>Projects</h2>
+        </div>
+        <span id="project-count"></span>
+      </div>
+      <div id="audit-projects" class="table-wrap" role="region" aria-label="Civic audit projects" tabindex="0"></div>
+      <p id="projects-empty" class="empty" hidden>No projects match this search.</p>
+    </section>
+
+    <section id="public-findings-section" class="audit-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="audit-eyebrow">PUBLIC RECORD</p>
+          <h2>Public findings ledger</h2>
+        </div>
+        <span id="public-finding-count"></span>
+      </div>
+      <div id="public-findings" class="table-wrap" role="region" aria-label="Public findings ledger" tabindex="0"></div>
+      <p id="public-findings-empty" class="audit-empty" hidden>No public findings match this search.</p>
+    </section>
+
+    <section id="releases" class="audit-section">
+      <div class="section-heading">
+        <div>
+          <p class="audit-eyebrow">GOVERNMENT SOURCES</p>
+          <h2>Official releases</h2>
+        </div>
+        <span id="release-count"></span>
+      </div>
+      <div id="audit-releases" class="table-wrap" role="region" aria-label="Official government releases" tabindex="0"></div>
+      <p id="releases-empty" class="audit-empty" hidden>No releases match this search.</p>
+    </section>
+
+    <footer class="audit-attribution">
+      <span>Source: <a id="source-home" href="https://aiwatchdogs.in/" target="_blank" rel="noopener noreferrer">AI Watchdogs India</a>.</span>
+      <span><a id="source-projects" href="https://aiwatchdogs.in/projects.md" target="_blank" rel="noopener noreferrer">Projects</a> ·
+        <a id="source-findings" href="https://aiwatchdogs.in/findings.md" target="_blank" rel="noopener noreferrer">Findings</a> ·
+        <a id="source-releases" href="https://aiwatchdogs.in/releases.md" target="_blank" rel="noopener noreferrer">Official releases</a></span>
+    </footer>
+  </main>
+  <script src="audits.js" defer></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>

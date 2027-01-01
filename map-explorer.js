@@ -8,26 +8,82 @@ const LIVE_CATALOG_URL = "https://bharatlas.com/api/v1/layers";
 const SCHOOL_LOCALITY_URL = "https://bharatlas.com/api/v1/nearby";
 const CATALOG_PAGE_SIZE = 500;
 const LAYER_GROUPS = [
-  { id: "national", label: "National", order: 0 },
-  { id: "state", label: "State / Union territory", order: 1 },
-  { id: "district", label: "District", order: 2 },
-  { id: "city", label: "City / urban local body", order: 3 },
-  { id: "subdistrict", label: "Subdistrict", order: 4 },
-  { id: "block", label: "Block", order: 5 },
-  { id: "ward", label: "Ward", order: 6 },
-  { id: "panchayat", label: "Panchayat", order: 7 },
-  { id: "village", label: "Village / habitation", order: 8 },
-  { id: "admin-areas", label: "Other administrative areas", order: 9 },
-  { id: "agriculture", label: "Agriculture", order: 10 },
-  { id: "environment", label: "Environment", order: 11 },
-  { id: "water", label: "Water", order: 12 },
-  { id: "infrastructure", label: "Infrastructure", order: 13 },
-  { id: "transport", label: "Transport", order: 14 },
-  { id: "economy", label: "Economy", order: 15 },
-  { id: "people", label: "People & government", order: 16 },
-  { id: "health-edu", label: "Health & education", order: 17 },
-  { id: "other", label: "Other layers", order: 18 },
+  { id: "state", label: "State / Union Territory" },
+  { id: "district", label: "District" },
+  { id: "subdistrict", label: "Subdistrict" },
+  { id: "block", label: "Block" },
+  { id: "panchayat", label: "Panchayat" },
+  { id: "village", label: "Village / Habitation" },
+  { id: "city", label: "City / Urban Local Body" },
+  { id: "ward", label: "Ward" },
+  { id: "admin-areas", label: "Other Administrative Areas" },
+  { id: "health-edu", label: "Health & Education" },
+  { id: "water", label: "Water" },
+  { id: "transport", label: "Transport" },
+  { id: "environment", label: "Environment" },
+  { id: "national", label: "National" },
+  { id: "agriculture", label: "Agriculture" },
+  { id: "infrastructure", label: "Infrastructure" },
+  { id: "economy", label: "Economy" },
+  { id: "people", label: "People & Government" },
+  { id: "other", label: "Other Layers" },
 ];
+const PREFERRED_LAYER_ORDER = {
+  state: [
+    "lgd_parliament", "lgd_assembly", "bhuvan_states", "gb_adm1", "soi_states",
+    "state_finance", "all_india_police_station", "all_india_police_stations",
+    "overture_places_india", "bharatviz_pincodes", "datagov_pincodes",
+  ],
+  district: [
+    "lgd_districts", "aspirational_districts", "bbbp_districts", "bhuvan_districts",
+    "crop_apy_districts", "landslide_districts", "gb_adm2", "district_geology",
+    "lwe_districts", "mgnrega_districts", "ncr_districts", "odop_districts",
+    "soi_districts", "police_stations_district",
+  ],
+  subdistrict: ["lgd_subdistricts", "gb_adm3", "soi_subdistricts"],
+  block: [
+    "lgd_blocks", "minority_blocks", "pmgsy_blocks", "bhuvan_blocks", "gb_adm4",
+    "corestack_lulc_blocks", "police_stations_block",
+  ],
+  panchayat: ["lgd_panchayats"],
+  village: [
+    "lgd_villages", "sagy_panchayats", "dajgua_villages", "pmgsy_habitations",
+    "soi_village_points", "vibrant_village_blocks", "police_stations_village",
+  ],
+  city: ["minority_towns", "smart_cities", "sbm_ulbs", "police_stations_city"],
+  ward: [
+    "sbm_wards", "livingatlas_wards", "wards_ahmedabad", "wards_bengaluru_bbmp_2022",
+    "wards_bhopal", "wards_bhubaneshwar", "wards_chandigarh", "wards_chennai",
+    "wards_coimbatore", "wards_delhi", "wards_faridabad", "wards_bengaluru_gba",
+    "wards_gurugram", "wards_guwahati", "wards_hyderabad", "wards_hyderabad_osm",
+    "wards_indore", "wards_jaipur", "wards_kalyan_dombivli", "wards_kanpur",
+    "wards_kochi", "wards_kolkata", "wards_lucknow", "wards_madurai", "wards_mumbai",
+    "electoral_wards_mumbai_2017", "wards_mysuru", "wards_navi_mumbai", "wards_patna",
+    "wards_pcmc", "wards_pune_2025", "wards_pune", "wards_surat", "wards_thane",
+    "wb_amrut_wards", "wards_vadodara", "wards_vijayawada", "wards_vizag",
+  ],
+  "admin-areas": [
+    "scheduled_areas_fifth", "scheduled_areas_sixth", "tribal_development_areas",
+    "autonomous_councils", "asi_monuments", "subsidence_megacities",
+  ],
+  "health-edu": ["udise_schools", "nin_health_facilities", "nhp_hospitals", "nic_health"],
+  water: [
+    "jjm_facilities", "amrit_sarovar_ponds", "cgwb_aquifers", "cgwb_gw_extraction",
+    "atal_bhujal_wells", "wris_groundwater_levels", "wris_lakes", "wris_waterbodies",
+    "wris_dams", "wris_reservoirs", "wris_rivers",
+  ],
+  transport: [
+    "gs_highways", "state_highways", "pmgsy_roads", "ir_stations", "ir_tracks",
+    "intercity_bus_stands", "urban_rail_lines", "urban_rail_stations",
+  ],
+  environment: [
+    "fsi_divisions", "fsi_ranges", "fsi_recorded_forest_area", "soi_forests",
+    "wildlife_corridors", "ngt_zones",
+  ],
+};
+const PREFERRED_LAYER_GROUP = new Map(
+  Object.entries(PREFERRED_LAYER_ORDER).flatMap(([groupId, layerIds]) => layerIds.map((id) => [id, groupId])),
+);
 const STATE_LAYER_ID = "lgd_states";
 const HIDDEN_LAYER_IDS = new Set(["india_boundary", STATE_LAYER_ID]);
 const STATE_OPTIONS = [
@@ -131,6 +187,9 @@ const pretty = (value) => String(value ?? "")
 
 const layerName = (layer) => layer.name || layer.level_meta?.label || pretty(layer.id);
 function layerGroupFor(layer) {
+  const preferredGroup = PREFERRED_LAYER_GROUP.get(layer.id);
+  if (preferredGroup) return preferredGroup;
+
   const text = [
     layer.level,
     layer.level_meta?.label,
@@ -140,6 +199,9 @@ function layerGroupFor(layer) {
   const category = String(layer.category ?? "").toLocaleLowerCase();
 
   if (layer.level === "country" || /(?:^|\s)(?:country|national boundary|india boundary)(?:\s|$)/.test(text)) return "national";
+  if (/\ball india\b.*\bpolice stations?\b/.test(text)) return "state";
+  if (["lgd_parliament", "lgd_assembly", "overture_places_india", "bharatviz_pincodes", "datagov_pincodes"].includes(layer.id)) return "state";
+  if (layer.id === "ngt_zones") return "environment";
   if (/\bstate\b|\bstates\b|\bunion territories?\b/.test(text)) return "state";
   if (/\bpanchayat\b/.test(text)) return "panchayat";
   if (/\bvillages?\b|\bhabitations?\b/.test(text)) return "village";
@@ -499,7 +561,17 @@ function renderAvailable() {
     heading.textContent = group.label;
     section.append(heading);
 
-    for (const layer of groupedLayers.get(group.id).sort((a, b) => layerName(a).localeCompare(layerName(b), undefined, { sensitivity: "base" }))) {
+    const preferredOrder = PREFERRED_LAYER_ORDER[group.id] ?? [];
+    for (const layer of groupedLayers.get(group.id).sort((a, b) => {
+      const aIndex = preferredOrder.indexOf(a.id);
+      const bIndex = preferredOrder.indexOf(b.id);
+      if (aIndex !== -1 || bIndex !== -1) {
+        if (aIndex === -1) return 1;
+        if (bIndex === -1) return -1;
+        if (aIndex !== bIndex) return aIndex - bIndex;
+      }
+      return layerName(a).localeCompare(layerName(b), undefined, { sensitivity: "base" });
+    })) {
       const item = document.createElement("article");
       item.className = "available-layer";
       const details = createLayerDetails(layer, openLayerIds.has(layer.id));
@@ -1157,6 +1229,8 @@ async function addLayer(layer) {
       metadata,
       sourceId,
       color,
+      fillOpacity: layer.category === "boundaries" ? 0.02 : undefined,
+      outlinePolygons: layer.category === "boundaries",
     });
     orderIndiaMaskLayers();
     const entry = {
@@ -1240,7 +1314,21 @@ async function fetchLiveCatalog() {
   if (layers.length !== total || new Set(layers.map((layer) => layer.id)).size !== layers.length) {
     throw new Error("The catalog service returned an incomplete or duplicate catalog.");
   }
-  return layers;
+  const exclusionsResponse = await fetch("./data/excluded-layer-ids.json", {
+    cache: "no-cache",
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!exclusionsResponse.ok) {
+    throw new Error(`The excluded-layer list request failed (${exclusionsResponse.status}).`);
+  }
+  const excludedIds = await exclusionsResponse.json();
+  if (!Array.isArray(excludedIds)
+    || excludedIds.some((id) => typeof id !== "string" || !id.trim())
+    || new Set(excludedIds).size !== excludedIds.length) {
+    throw new Error("The excluded-layer list is invalid.");
+  }
+  const excluded = new Set(excludedIds);
+  return layers.filter((layer) => !excluded.has(layer.id));
 }
 
 async function refreshCatalog({ reloadSelected = true, showStatus = true } = {}) {
