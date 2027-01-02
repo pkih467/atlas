@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-pwa-v54";
+const CACHE_NAME = "atlas-pwa-v56";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -69,6 +69,11 @@ self.addEventListener("fetch", (event) => {
         });
       }
     })());
+    return;
+  }
+
+  if (url.pathname.endsWith("/api/nic-roads")) {
+    event.respondWith(fetch(request));
     return;
   }
 

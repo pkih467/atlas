@@ -4,8 +4,61 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const source = await readFile(new URL("../map-view.js", import.meta.url), "utf8");
-const context = vm.createContext({ window: {}, document: {}, setTimeout });
+const context = vm.createContext({ window: {}, document: {}, setTimeout, clearTimeout });
 new vm.Script(source).runInContext(context);
+
+function dispatchPointer(target, type, properties) {
+  const event = new Event(type);
+  for (const [key, value] of Object.entries(properties)) {
+    Object.defineProperty(event, key, { value });
+  }
+  target.dispatchEvent(event);
+}
+
+test("long press places a stationary touch pointer and releases click suppression", async () => {
+  const target = new EventTarget();
+  const placements = [];
+  let releases = 0;
+  const unbind = context.window.atlasMapUtils.bindLongPress(
+    target,
+    (point) => placements.push(point),
+    () => { releases += 1; },
+    { delay: 5 },
+  );
+
+  dispatchPointer(target, "pointerdown", {
+    pointerId: 1, pointerType: "touch", isPrimary: true, button: 0, clientX: 40, clientY: 75,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 15));
+  assert.deepEqual(JSON.parse(JSON.stringify(placements)), [{ x: 40, y: 75 }]);
+  dispatchPointer(target, "pointerup", { pointerId: 1 });
+  assert.equal(releases, 1);
+  unbind();
+});
+
+test("long press ignores mouse input and cancels when a touch moves", async () => {
+  const target = new EventTarget();
+  const placements = [];
+  const unbind = context.window.atlasMapUtils.bindLongPress(
+    target,
+    (point) => placements.push(point),
+    undefined,
+    { delay: 10, movementThreshold: 8 },
+  );
+
+  dispatchPointer(target, "pointerdown", {
+    pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, clientX: 40, clientY: 75,
+  });
+  dispatchPointer(target, "pointerdown", {
+    pointerId: 2, pointerType: "touch", isPrimary: true, button: 0, clientX: 40, clientY: 75,
+  });
+  dispatchPointer(target, "pointermove", {
+    pointerId: 2, pointerType: "touch", isPrimary: true, button: 0, clientX: 50, clientY: 75,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.deepEqual(placements, []);
+  unbind();
+});
 
 test("map bounds parse PMTiles metadata and reject invalid extents", () => {
   assert.deepEqual(
@@ -56,8 +109,12 @@ test("feature bounds combine matching state polygons and ignore other features",
   assert.equal(featureBounds([], "STNAME", "ASSAM"), null);
 });
 
-test("state filters use published state-name fields and leave unsupported layers unchanged", () => {
+test("state filters recognize state-name fields and hide layers without one", () => {
   const filterFor = context.window.atlasMapUtils.stateFilterForVectorLayer;
+  const geometry = {
+    type: "MultiPolygon",
+    coordinates: [[[[94, 25], [95, 25], [95, 27], [94, 27], [94, 25]]]],
+  };
   assert.deepEqual(
     JSON.parse(JSON.stringify(filterFor({ fields: { state_name: "String" } }, "JHARKHAND"))),
     ["==", ["upcase", ["to-string", ["get", "state_name"]]], "JHARKHAND"],
@@ -66,8 +123,46 @@ test("state filters use published state-name fields and leave unsupported layers
     JSON.parse(JSON.stringify(filterFor({ fields: { STNAME: "String" } }, "JHARKHAND"))),
     ["==", ["upcase", ["to-string", ["get", "STNAME"]]], "JHARKHAND"],
   );
-  assert.equal(filterFor({ fields: { district: "String" } }, "JHARKHAND"), null);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(filterFor({ fields: { st_name: "String" } }, "NAGALAND"))),
+    ["==", ["upcase", ["to-string", ["get", "st_name"]]], "NAGALAND"],
+  );
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(filterFor({ fields: { district: "String" } }, "JHARKHAND", geometry))),
+    ["within", geometry],
+  );
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(filterFor({ fields: { district: "String" } }, "JHARKHAND"))),
+    ["==", 0, 1],
+  );
   assert.equal(filterFor({ fields: { state_name: "String" } }, ""), null);
+});
+
+test("selected-state geometry combines matching polygon features only", () => {
+  const geometryFor = context.window.atlasMapUtils.stateGeometryForFeatures;
+  const geometry = geometryFor([
+    {
+      properties: { STNAME: "NAGALAND" },
+      geometry: { type: "Polygon", coordinates: [[[94, 25], [95, 25], [95, 27], [94, 25]]] },
+    },
+    {
+      properties: { STNAME: "NAGALAND" },
+      geometry: { type: "MultiPolygon", coordinates: [[[[94, 26], [95, 26], [95, 27], [94, 26]]]] },
+    },
+    {
+      properties: { STNAME: "ASSAM" },
+      geometry: { type: "Polygon", coordinates: [[[90, 24], [91, 24], [91, 25], [90, 24]]] },
+    },
+  ], "STNAME", "NAGALAND");
+
+  assert.deepEqual(JSON.parse(JSON.stringify(geometry)), {
+    type: "MultiPolygon",
+    coordinates: [
+      [[[94, 25], [95, 25], [95, 27], [94, 25]]],
+      [[[94, 26], [95, 26], [95, 27], [94, 26]]],
+    ],
+  });
+  assert.equal(geometryFor([], "STNAME", "NAGALAND"), null);
 });
 
 test("country label filters hide India by ISO code without removing state labels", () => {
@@ -209,12 +304,13 @@ test("map overlay styles cover polygon, line and point vector layers", () => {
   );
 });
 
-test("boundary overlays keep polygon interiors transparent", () => {
+test("outline-only overlays keep polygon interiors transparent and outline polygons", () => {
   const [fill, line] = context.createOverlayLayers([{ id: "districts" }], {
-    fillOpacity: 0.02,
+    fillOpacity: 0,
     outlinePolygons: true,
+    lineWidth: 1,
   });
-  assert.equal(fill.paint["fill-opacity"], 0.02);
+  assert.equal(fill.paint["fill-opacity"], 0);
   assert.equal(fill.paint["fill-outline-color"], "#645de2");
   assert.deepEqual(
     JSON.parse(JSON.stringify(line.filter)),
