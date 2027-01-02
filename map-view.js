@@ -169,14 +169,25 @@ function featureBounds(features, propertyName, propertyValue) {
   return [[west, south], [east, north]];
 }
 
-function stateFilterForVectorLayer(vectorLayer, stateName) {
+function stateFilterForVectorLayer(vectorLayer, stateName, stateGeometry) {
   if (!stateName) return null;
   const fields = vectorLayer?.fields ?? {};
-  const stateField = Object.keys(fields).find(
-    (name) => !/lgd|code|_id$/i.test(name) && /state|stname/i.test(name),
-  );
-  if (!stateField) return null;
+  const stateField = Object.keys(fields).find((name) => {
+    const normalized = name.toLowerCase().replace(/[\s_-]/g, "");
+    return ["state", "statename", "stname", "stnm"].includes(normalized);
+  });
+  if (!stateField) return stateGeometry ? ["within", stateGeometry] : ["==", 0, 1];
   return ["==", ["upcase", ["to-string", ["get", stateField]]], String(stateName).toUpperCase()];
+}
+
+function stateGeometryForFeatures(features, propertyName, propertyValue) {
+  const polygons = [];
+  for (const feature of features) {
+    if (feature.properties?.[propertyName] !== propertyValue) continue;
+    if (feature.geometry?.type === "Polygon") polygons.push(feature.geometry.coordinates);
+    if (feature.geometry?.type === "MultiPolygon") polygons.push(...feature.geometry.coordinates);
+  }
+  return polygons.length ? { type: "MultiPolygon", coordinates: polygons } : null;
 }
 
 function hasCountryClassFilter(expression) {
@@ -277,6 +288,64 @@ function parseSavedPlaces(serialized) {
   });
 }
 
+function bindLongPress(target, onLongPress, onRelease = () => {}, {
+  delay = 600,
+  movementThreshold = 10,
+} = {}) {
+  let timer = null;
+  let activePointer = null;
+  let triggered = false;
+  const eventRoot = target.ownerDocument?.defaultView ?? target;
+
+  const reset = (notifyRelease = false) => {
+    if (timer !== null) clearTimeout(timer);
+    timer = null;
+    activePointer = null;
+    const wasTriggered = triggered;
+    triggered = false;
+    if (notifyRelease && wasTriggered) onRelease();
+  };
+  const start = (event) => {
+    if (!["touch", "pen"].includes(event.pointerType)
+      || event.isPrimary === false
+      || (event.button !== undefined && event.button !== 0)) return;
+    reset(true);
+    activePointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    timer = setTimeout(() => {
+      timer = null;
+      if (!activePointer) return;
+      triggered = true;
+      onLongPress({ x: activePointer.x, y: activePointer.y });
+    }, delay);
+  };
+  const move = (event) => {
+    if (!activePointer || event.pointerId !== activePointer.id || triggered) return;
+    if (Math.hypot(event.clientX - activePointer.x, event.clientY - activePointer.y) > movementThreshold) {
+      reset();
+    }
+  };
+  const finish = (event) => {
+    if (!activePointer || event.pointerId !== activePointer.id) return;
+    reset(true);
+  };
+
+  target.addEventListener("pointerdown", start);
+  eventRoot.addEventListener("pointermove", move);
+  eventRoot.addEventListener("pointerup", finish);
+  eventRoot.addEventListener("pointercancel", finish);
+  return () => {
+    target.removeEventListener("pointerdown", start);
+    eventRoot.removeEventListener("pointermove", move);
+    eventRoot.removeEventListener("pointerup", finish);
+    eventRoot.removeEventListener("pointercancel", finish);
+    reset(true);
+  };
+}
+
 function createOverlayLayers(vectorLayers, {
   sourceId = "atlas-layer",
   prefix = "atlas-feature",
@@ -286,6 +355,7 @@ function createOverlayLayers(vectorLayers, {
   sourceType = "vector",
   featureFilter = null,
   pointRadius = 5,
+  lineWidth = 2,
 } = {}) {
   const layers = [];
   const withFeatureFilter = (geometryFilter) => (
@@ -316,7 +386,7 @@ function createOverlayLayers(vectorLayers, {
           : ["==", ["geometry-type"], "LineString"]),
         paint: {
           "line-color": color,
-          "line-width": outlinePolygons ? 1 : 2,
+          "line-width": lineWidth,
         },
       },
       {
@@ -699,6 +769,7 @@ window.atlasMapUtils = {
   renderedFeaturesInView,
   featureBounds,
   stateFilterForVectorLayer,
+  stateGeometryForFeatures,
   indiaCountryLabelFilter,
   hideIndiaCountryLabels,
   majorPlaceLabelStyle,
@@ -706,6 +777,7 @@ window.atlasMapUtils = {
   localPlaceLabelStyle,
   prioritizeLocalPlaceLabels,
   parseSavedPlaces,
+  bindLongPress,
   createOverlayLayers,
   installVectorOverlay,
   installGeoJsonOverlay,

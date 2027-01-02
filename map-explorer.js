@@ -10,47 +10,40 @@ const CATALOG_PAGE_SIZE = 500;
 const LAYER_GROUPS = [
   { id: "state", label: "State / Union Territory" },
   { id: "district", label: "District" },
-  { id: "subdistrict", label: "Subdistrict" },
-  { id: "block", label: "Block" },
-  { id: "panchayat", label: "Panchayat" },
-  { id: "village", label: "Village / Habitation" },
+  { id: "subdistrict-block", label: "Subdistrict / Block" },
+  { id: "panchayat-village", label: "Panchayat / Village / Habitation" },
   { id: "city", label: "City / Urban Local Body" },
   { id: "ward", label: "Ward" },
-  { id: "admin-areas", label: "Other Administrative Areas" },
+  { id: "tribal", label: "Tribal Areas" },
   { id: "health-edu", label: "Health & Education" },
   { id: "water", label: "Water" },
   { id: "transport", label: "Transport" },
   { id: "environment", label: "Environment" },
-  { id: "national", label: "National" },
-  { id: "agriculture", label: "Agriculture" },
-  { id: "infrastructure", label: "Infrastructure" },
-  { id: "economy", label: "Economy" },
-  { id: "people", label: "People & Government" },
-  { id: "other", label: "Other Layers" },
 ];
 const PREFERRED_LAYER_ORDER = {
   state: [
     "lgd_parliament", "lgd_assembly", "bhuvan_states", "gb_adm1", "soi_states",
-    "state_finance", "all_india_police_station", "all_india_police_stations",
+    "gs_highways", "state_finance", "all_india_police_station",
     "overture_places_india", "bharatviz_pincodes", "datagov_pincodes",
   ],
   district: [
-    "lgd_districts", "aspirational_districts", "bbbp_districts", "bhuvan_districts",
-    "crop_apy_districts", "landslide_districts", "gb_adm2", "district_geology",
-    "lwe_districts", "mgnrega_districts", "ncr_districts", "odop_districts",
-    "soi_districts", "police_stations_district",
+    "state_highways", "lgd_districts", "soi_districts", "aspirational_districts",
+    "bbbp_districts", "bhuvan_districts", "mgnrega_districts", "odop_districts",
+    "police_stations_district",
   ],
-  subdistrict: ["lgd_subdistricts", "gb_adm3", "soi_subdistricts"],
-  block: [
-    "lgd_blocks", "minority_blocks", "pmgsy_blocks", "bhuvan_blocks", "gb_adm4",
-    "corestack_lulc_blocks", "police_stations_block",
+  "subdistrict-block": [
+    "lgd_subdistricts", "gb_adm3", "soi_subdistricts", "lgd_blocks", "minority_blocks",
+    "pmgsy_blocks", "bhuvan_blocks", "gb_adm4", "police_stations_block",
   ],
-  panchayat: ["lgd_panchayats"],
-  village: [
-    "lgd_villages", "sagy_panchayats", "dajgua_villages", "pmgsy_habitations",
-    "soi_village_points", "vibrant_village_blocks", "police_stations_village",
+  "panchayat-village": [
+    "pmgsy_roads", "lgd_panchayats", "lgd_villages", "sagy_panchayats",
+    "soi_village_points", "dajgua_villages", "pmgsy_habitations",
+    "vibrant_village_blocks", "police_stations_village",
   ],
-  city: ["minority_towns", "smart_cities", "sbm_ulbs", "police_stations_city"],
+  city: [
+    "minority_towns", "smart_cities", "sbm_ulbs", "police_stations_city",
+    "asi_monuments", "subsidence_megacities",
+  ],
   ward: [
     "sbm_wards", "livingatlas_wards", "wards_ahmedabad", "wards_bengaluru_bbmp_2022",
     "wards_bhopal", "wards_bhubaneshwar", "wards_chandigarh", "wards_chennai",
@@ -62,19 +55,18 @@ const PREFERRED_LAYER_ORDER = {
     "wards_pcmc", "wards_pune_2025", "wards_pune", "wards_surat", "wards_thane",
     "wb_amrut_wards", "wards_vadodara", "wards_vijayawada", "wards_vizag",
   ],
-  "admin-areas": [
-    "scheduled_areas_fifth", "scheduled_areas_sixth", "tribal_development_areas",
-    "autonomous_councils", "asi_monuments", "subsidence_megacities",
+  tribal: [
+    "scheduled_areas_fifth", "scheduled_areas_sixth", "autonomous_councils",
+    "tribal_development_areas",
   ],
   "health-edu": ["udise_schools", "nin_health_facilities", "nhp_hospitals", "nic_health"],
   water: [
     "jjm_facilities", "amrit_sarovar_ponds", "cgwb_aquifers", "cgwb_gw_extraction",
-    "atal_bhujal_wells", "wris_groundwater_levels", "wris_lakes", "wris_waterbodies",
-    "wris_dams", "wris_reservoirs", "wris_rivers",
+    "atal_bhujal_wells", "wris_dams", "wris_reservoirs", "wris_rivers",
   ],
   transport: [
-    "gs_highways", "state_highways", "pmgsy_roads", "ir_stations", "ir_tracks",
-    "intercity_bus_stands", "urban_rail_lines", "urban_rail_stations",
+    "ir_stations", "ir_tracks", "intercity_bus_stands", "urban_rail_lines",
+    "urban_rail_stations",
   ],
   environment: [
     "fsi_divisions", "fsi_ranges", "fsi_recorded_forest_area", "soi_forests",
@@ -84,6 +76,7 @@ const PREFERRED_LAYER_ORDER = {
 const PREFERRED_LAYER_GROUP = new Map(
   Object.entries(PREFERRED_LAYER_ORDER).flatMap(([groupId, layerIds]) => layerIds.map((id) => [id, groupId])),
 );
+const VISIBLE_LAYER_IDS = new Set(PREFERRED_LAYER_GROUP.keys());
 const STATE_LAYER_ID = "lgd_states";
 const HIDDEN_LAYER_IDS = new Set(["india_boundary", STATE_LAYER_ID]);
 const STATE_OPTIONS = [
@@ -126,7 +119,6 @@ const STATE_OPTIONS = [
 ];
 
 const availableElement = document.querySelector("#available-layers");
-const searchElement = document.querySelector("#map-layer-search");
 const catalogStatus = document.querySelector("#catalog-status");
 const mapStatus = document.querySelector("#explorer-status");
 const mapElement = document.querySelector("#explorer-map");
@@ -165,11 +157,13 @@ let colorIndex = 0;
 let catalogRefreshing = false;
 let catalogRefreshError = "";
 let selectedStateName = "";
+let selectedStateGeometry = null;
 let placesStorageError = "";
 let indiaLabelGeometry = null;
 let indiaLabelGeometryPromise = null;
 let pinPlacementActive = false;
 let pinPlacementClick = false;
+let pinHoldTriggered = false;
 let editingPlaceId = null;
 let draftCoordinates = null;
 let placePopup;
@@ -193,34 +187,6 @@ const layerName = (layer) => LAYER_NAME_OVERRIDES.get(layer.id)
   || layer.level_meta?.label
   || pretty(layer.id);
 const hasMapData = (layer) => Boolean(layer.map_url || layer.downloads?.pmtiles?.url || layer.downloads?.geojson?.url);
-
-function layerGroupFor(layer) {
-  const preferredGroup = PREFERRED_LAYER_GROUP.get(layer.id);
-  if (preferredGroup) return preferredGroup;
-
-  const text = [
-    layer.level,
-    layer.level_meta?.label,
-    layer.id,
-    layerName(layer),
-  ].filter(Boolean).join(" ").replaceAll(/[_-]+/g, " ").toLocaleLowerCase();
-  const category = String(layer.category ?? "").toLocaleLowerCase();
-
-  if (layer.level === "country" || /(?:^|\s)(?:country|national boundary|india boundary)(?:\s|$)/.test(text)) return "national";
-  if (/\ball india\b.*\bpolice stations?\b/.test(text)) return "state";
-  if (["lgd_parliament", "lgd_assembly", "overture_places_india", "bharatviz_pincodes", "datagov_pincodes"].includes(layer.id)) return "state";
-  if (layer.id === "ngt_zones") return "environment";
-  if (/\bstate\b|\bstates\b|\bunion territories?\b/.test(text)) return "state";
-  if (/\bpanchayat\b/.test(text)) return "panchayat";
-  if (/\bvillages?\b|\bhabitations?\b/.test(text)) return "village";
-  if (/\bdistricts?\b/.test(text)) return "district";
-  if (/\bwards?\b/.test(text)) return "ward";
-  if (/\bsubdistricts?\b|\btehsils?\b|\btalukas?\b|\btaluks?\b|\bmandals?\b/.test(text)) return "subdistrict";
-  if (/\bblocks?\b/.test(text)) return "block";
-  if (category === "city-wards" || /\bcities\b|\bcity\b|\bulbs?\b|\btowns?\b|\bmunicipal(?:ities|ity| corporations?)\b|\bcorporations?\b/.test(text)) return "city";
-  if (category === "boundaries") return "admin-areas";
-  return LAYER_GROUPS.some((group) => group.id === category) ? category : "other";
-}
 
 const safeHttpsUrl = (value) => {
   try {
@@ -390,7 +356,7 @@ function setPinPlacement(active) {
   if (mapReady) map.getCanvas().style.cursor = active ? "crosshair" : "";
   if (active) {
     placePopup?.remove();
-    setStatus("Click the map where you want to place a pin.");
+    setStatus("Tap or press and hold the map to place a pin.");
   }
 }
 
@@ -500,45 +466,9 @@ function createStatePicker() {
 }
 
 function renderAvailable() {
-  const query = searchElement.value.trim().toLocaleLowerCase();
-  const aliasGroups = [
-    ["bengaluru", "bangalore"],
-    ["pin code", "pincode", "postal code", "postcode"],
-    ["phc", "primary health centre", "primary health center"],
-  ];
-  const attributeNames = (layer) => [
-    ...(Array.isArray(layer.attributes) ? layer.attributes : []),
-    ...(Array.isArray(layer.fields) ? layer.fields : []),
-    ...(Array.isArray(layer.columns) ? layer.columns : []),
-  ].flatMap((field) => typeof field === "string"
-    ? [field]
-    : [field.name, field.id, field.label, field.description]);
-  const aliasTerms = (term) => aliasGroups.find((group) => group.includes(term)) ?? [term];
-  const terms = query.split(/\s+/).filter(Boolean);
-  const visibleCatalogLayers = catalogLayers.filter((layer) => !HIDDEN_LAYER_IDS.has(layer.id));
-  const layers = visibleCatalogLayers.filter((layer) => {
-    const text = [
-      layer.id,
-      layerName(layer),
-      layer.category,
-      layer.source,
-      layer.level,
-      layer.realm,
-      layer.coverage,
-      layer.notes,
-      layer.description,
-      layer.licence,
-      layer.licence_notice,
-      layer.geometry_type,
-      layer.geometryType,
-      layer.attribution?.primary?.name,
-      layer.attribution?.publisher?.name,
-      Object.keys(layer.downloads ?? {}),
-      ...(layer.tags ?? []),
-      ...attributeNames(layer),
-    ].filter(Boolean).join(" ").toLocaleLowerCase();
-    return terms.every((term) => aliasTerms(term).some((alias) => text.includes(alias)));
-  });
+  const layers = catalogLayers.filter((layer) => (
+    VISIBLE_LAYER_IDS.has(layer.id) && !HIDDEN_LAYER_IDS.has(layer.id)
+  ));
 
   if (catalogRefreshError) {
     catalogStatus.textContent = `Catalog refresh failed: ${catalogRefreshError}`;
@@ -551,26 +481,38 @@ function renderAvailable() {
   }
   const openLayerIds = new Set([...availableElement.querySelectorAll(".available-layer-details[open]")]
     .map((details) => details.dataset.layerId));
+  const openGroupIds = new Set([...availableElement.querySelectorAll(".available-layer-group[open]")]
+    .map((details) => details.dataset.groupId));
   availableElement.replaceChildren();
-  availableElement.append(createStatePicker());
 
   const groupedLayers = new Map();
   for (const layer of layers) {
-    const groupId = layerGroupFor(layer);
+    const groupId = PREFERRED_LAYER_GROUP.get(layer.id);
+    if (!groupId) continue;
     if (!groupedLayers.has(groupId)) groupedLayers.set(groupId, []);
     groupedLayers.get(groupId).push(layer);
   }
 
-  for (const group of LAYER_GROUPS.filter((entry) => groupedLayers.has(entry.id))) {
-    const section = document.createElement("section");
+  for (const group of LAYER_GROUPS) {
+    const section = document.createElement("details");
     section.className = "available-layer-group";
-    const heading = document.createElement("h3");
+    section.dataset.groupId = group.id;
+    section.open = openGroupIds.has(group.id);
+    const heading = document.createElement("summary");
     heading.className = "available-layer-group-heading";
     heading.textContent = group.label;
     section.append(heading);
+    if (group.id === "state") section.append(createStatePicker());
 
+    const groupLayers = groupedLayers.get(group.id) ?? [];
+    if (!groupLayers.length) {
+      const empty = document.createElement("p");
+      empty.className = "available-layer-group-empty";
+      empty.textContent = "No layers available in this category.";
+      section.append(empty);
+    }
     const preferredOrder = PREFERRED_LAYER_ORDER[group.id] ?? [];
-    for (const layer of groupedLayers.get(group.id).sort((a, b) => {
+    for (const layer of groupLayers.sort((a, b) => {
       const aIndex = preferredOrder.indexOf(a.id);
       const bIndex = preferredOrder.indexOf(b.id);
       if (aIndex !== -1 || bIndex !== -1) {
@@ -871,7 +813,11 @@ function applyStateFilter(entry, stateName = selectedStateName) {
       ? entry.metadata.vector_layers[0]
       : entry.metadata.vector_layers.find((candidate) => candidate.id === style["source-layer"]);
     const selectedState = entry.layer.state_aliases?.[stateName] || stateName;
-    const stateFilter = mapUtils().stateFilterForVectorLayer(vectorLayer, selectedState);
+    const stateFilter = mapUtils().stateFilterForVectorLayer(
+      vectorLayer,
+      selectedState,
+      selectedStateGeometry,
+    );
     map.setFilter(style.id, stateFilter
       ? ["all", ...(style.filter ? [style.filter] : []), stateFilter]
       : style.filter ?? null);
@@ -890,6 +836,10 @@ async function focusStateBoundary(entry, stateName) {
         const features = map.querySourceFeatures(entry.sourceId, { sourceLayer: "LGD_States" });
         const bounds = mapUtils().featureBounds(features, "STNAME", stateName);
         if (bounds) {
+          selectedStateGeometry = mapUtils().stateGeometryForFeatures(features, "STNAME", stateName);
+          if (selectedStateGeometry) {
+            for (const selectedEntry of selected.values()) applyStateFilter(selectedEntry, stateName);
+          }
           const padding = window.innerWidth > 900
             ? { top: 48, right: 24, bottom: 48, left: 300 }
             : 48;
@@ -916,6 +866,7 @@ async function selectStateBoundary(stateName) {
   }
 
   selectedStateName = stateName;
+  selectedStateGeometry = null;
   renderAvailable();
   try {
     for (const selectedEntry of selected.values()) {
@@ -1267,8 +1218,9 @@ async function addLayer(layer) {
       metadata,
       sourceId,
       color,
-      fillOpacity: layer.category === "boundaries" ? 0.02 : undefined,
-      outlinePolygons: layer.category === "boundaries",
+      fillOpacity: 0,
+      outlinePolygons: true,
+      lineWidth: layer.category === "boundaries" ? 1 : 2,
       featureFilter: layer.feature_filter,
       pointRadius: layer.point_radius,
     };
@@ -1447,7 +1399,6 @@ async function refreshCatalog({ reloadSelected = true, showStatus = true } = {})
 function resetMap() {
   selectedStateName = "";
   clearSelectedLayers();
-  searchElement.value = "";
   renderAvailable();
   fitToIndia();
   setStatus("Map reset. Pins and notes were kept.");
@@ -1471,6 +1422,22 @@ function initializeMap() {
       minZoom: 2,
       maxZoom: 18,
       attributionControl: false,
+    });
+    const canvas = map.getCanvas();
+    canvas.addEventListener("contextmenu", (event) => {
+      if (pinPlacementActive || pinHoldTriggered) event.preventDefault();
+    });
+    mapUtils().bindLongPress(canvas, ({ x, y }) => {
+      if (!pinPlacementActive) return;
+      pinHoldTriggered = true;
+      pinPlacementClick = true;
+      const bounds = canvas.getBoundingClientRect();
+      showPlaceForm(map.unproject([x - bounds.left, y - bounds.top]));
+    }, () => {
+      window.setTimeout(() => {
+        pinHoldTriggered = false;
+        pinPlacementClick = false;
+      }, 0);
     });
     map.on("click", (event) => {
       if (!pinPlacementActive) return;
@@ -1544,7 +1511,6 @@ function initializeMap() {
   }
 }
 
-searchElement.addEventListener("input", renderAvailable);
 updateSidebarSize();
 availablePanel.addEventListener("toggle", updateSidebarSize);
 document.querySelector("#reset-map").addEventListener("click", resetMap);
